@@ -6,3 +6,8 @@ pytest
 matplotlib
 jupyter
 lightgbm
+fastapi
+uvicorn
+pydantic
+httpx
+google-genai
