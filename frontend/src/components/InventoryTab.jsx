@@ -96,9 +96,9 @@ export default function InventoryTab() {
       {/* Page Header */}
       <div className="page-header">
         <div>
-          <h2 className="page-title">Quản lý & Tối ưu Tồn kho Thông minh</h2>
+          <h2 className="page-title">Tổng quan tồn kho</h2>
           <p className="page-subtitle">
-            Mô phỏng vận hành chuỗi cung ứng theo mô hình Lost Sales, đánh giá Reorder Point (ROP) và Safety Stock (SS).
+            Theo dõi ngưỡng đặt hàng, tồn kho an toàn và so sánh kết quả mô phỏng.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function InventoryTab() {
       <div className="controls-bar">
         {/* Bộ chọn SKU */}
         <div className="control-group">
-          <span className="control-label">Chọn SKU Phân tích:</span>
+          <span className="control-label">Mặt hàng</span>
           <select
             className="modern-select"
             value={selectedSku}
@@ -123,10 +123,10 @@ export default function InventoryTab() {
 
         {/* Lọc theo Ngành hàng */}
         <div className="control-group">
-          <span className="control-label">Ngành hàng:</span>
+          <span className="control-label">Ngành hàng</span>
           <div className="pill-group">
             {[
-              { id: 'ALL', label: 'Tất cả (60)' },
+              { id: 'ALL', label: 'Tất cả' },
               { id: 'FOODS', label: 'Thực phẩm' },
               { id: 'HOBBIES', label: 'Sở thích' },
               { id: 'HOUSEHOLD', label: 'Gia dụng' },
@@ -144,27 +144,27 @@ export default function InventoryTab() {
 
         {/* Chuyển đổi Kịch bản Vận hành */}
         <div className="control-group">
-          <span className="control-label">Kịch bản Stress-test:</span>
+          <span className="control-label">Kịch bản mô phỏng</span>
           <div className="pill-group">
             <button
               className={`pill-btn ${scenario === 'normal' ? 'active' : ''}`}
               onClick={() => setScenario('normal')}
             >
-              Chuẩn (L=7d)
+              Bình thường
             </button>
             <button
               className={`pill-btn ${scenario === 'demand_spike' ? 'active' : ''}`}
               onClick={() => setScenario('demand_spike')}
-              style={scenario === 'demand_spike' ? { backgroundColor: '#f59e0b', color: '#000' } : {}}
+
             >
-              Sốc Nhu cầu
+              Nhu cầu tăng
             </button>
             <button
               className={`pill-btn ${scenario === 'lead_time_extended' ? 'active' : ''}`}
               onClick={() => setScenario('lead_time_extended')}
-              style={scenario === 'lead_time_extended' ? { backgroundColor: '#f43f5e', color: '#fff' } : {}}
+
             >
-              Giao trễ (L=14d)
+              Giao hàng trễ
             </button>
           </div>
         </div>
@@ -174,11 +174,11 @@ export default function InventoryTab() {
       {currentSkuInfo && (
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <span className="tag-badge tag-sky">Mã SKU: <strong>{currentSkuInfo.item_id}</strong></span>
-          <span className="tag-badge tag-purple">Phân nhóm: <strong>{currentSkuInfo.dept_id}</strong></span>
-          <span className="tag-badge tag-amber">Mô hình bán: <strong>{currentSkuInfo.zero_tier?.toUpperCase()}</strong></span>
-          <span className="tag-badge tag-emerald">Đại lý: <strong>{currentSkuInfo.store_id} (California)</strong></span>
-          <span style={{ fontSize: '0.8rem', color: '#94a3b8', marginLeft: 'auto' }}>
-            Tổng sản lượng bán tập huấn luyện: <strong>{currentSkuInfo.total_sales_train?.toLocaleString()} đơn vị</strong>
+          <span className="tag-badge tag-purple">Nhóm hàng: <strong>{currentSkuInfo.dept_id}</strong></span>
+          <span className="tag-badge tag-amber">Nhu cầu: <strong>{currentSkuInfo.zero_tier?.toUpperCase()}</strong></span>
+          <span className="tag-badge tag-emerald">Cửa hàng: <strong>{currentSkuInfo.store_id} (California)</strong></span>
+          <span style={{ fontSize: '0.8rem', color: '#526175', marginLeft: 'auto' }}>
+            Lượng bán trong tập huấn luyện: <strong>{currentSkuInfo.total_sales_train?.toLocaleString()} đơn vị</strong>
           </span>
         </div>
       )}
@@ -189,8 +189,8 @@ export default function InventoryTab() {
           {/* Card 1: ROP */}
           <div className="kpi-tile">
             <div className="kpi-top">
-              <span className="kpi-title">Điểm đặt hàng lại (ROP)</span>
-              <div className="kpi-icon-wrap" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>
+              <span className="kpi-title">Ngưỡng đặt hàng (ROP)</span>
+              <div className="kpi-icon-wrap" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#2563eb' }}>
                 <ArrowUpRight size={18} />
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function InventoryTab() {
           <div className="kpi-tile">
             <div className="kpi-top">
               <span className="kpi-title">Tồn kho an toàn (SS)</span>
-              <div className="kpi-icon-wrap" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#818cf8' }}>
+              <div className="kpi-icon-wrap" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#64748b' }}>
                 <Boxes size={18} />
               </div>
             </div>
@@ -218,15 +218,15 @@ export default function InventoryTab() {
             </div>
             <div className="kpi-bottom">
               <span className="tag-badge tag-purple" style={{ padding: '0.15rem 0.45rem', fontSize: '0.7rem' }}>z ≈ 1.645</span>
-              <span>Đệm chống trễ hạn & tăng vọt</span>
+              <span>Dự phòng biến động nhu cầu</span>
             </div>
           </div>
 
           {/* Card 3: Order Quantity Q */}
           <div className="kpi-tile">
             <div className="kpi-top">
-              <span className="kpi-title">Lượng bổ sung mỗi lần (Q)</span>
-              <div className="kpi-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
+              <span className="kpi-title">Lượng bổ sung (Q)</span>
+              <div className="kpi-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#15803d' }}>
                 <Package size={18} />
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function InventoryTab() {
             </div>
             <div className="kpi-bottom">
               <span className="tag-badge tag-emerald" style={{ padding: '0.15rem 0.45rem', fontSize: '0.7rem' }}>Chu kỳ 14 ngày</span>
-              <span>Quy mô tối ưu chi phí đặt hàng</span>
+              <span>Lượng bổ sung theo chính sách</span>
             </div>
           </div>
 
@@ -244,16 +244,16 @@ export default function InventoryTab() {
           <div className="kpi-tile">
             <div className="kpi-top">
               <span className="kpi-title">Tỷ lệ phục vụ (Fill Rate)</span>
-              <div className="kpi-icon-wrap" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b' }}>
+              <div className="kpi-icon-wrap" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#a16207' }}>
                 <CheckCircle size={18} />
               </div>
             </div>
-            <div className="kpi-main-val" style={{ color: recommendation.expected_fill_rate >= 0.9 ? '#10b981' : '#f59e0b' }}>
+            <div className="kpi-main-val" style={{ color: recommendation.expected_fill_rate >= 0.9 ? '#15803d' : '#a16207' }}>
               {(recommendation.expected_fill_rate * 100).toFixed(1)}%
             </div>
             <div className="kpi-bottom">
               <span className={`tag-badge ${recommendation.expected_fill_rate >= 0.9 ? 'tag-emerald' : 'tag-amber'}`} style={{ padding: '0.15rem 0.45rem', fontSize: '0.7rem' }}>
-                Target: 95%
+                Mục tiêu: 95%
               </span>
               <span>Tồn kho TB: {recommendation.avg_inventory} sp</span>
             </div>
@@ -268,17 +268,17 @@ export default function InventoryTab() {
           <div className="card-header-row">
             <div>
               <div className="card-heading">
-                <DollarSign size={18} style={{ color: '#38bdf8' }} />
-                <span>Cơ cấu Chi phí Vận hành theo Chính sách</span>
+                <DollarSign size={18} style={{ color: '#2563eb' }} />
+                <span>Chi phí theo chính sách</span>
               </div>
               <p className="card-description">
-                Tổng hợp chi phí Lưu kho (Holding) + Đặt hàng (Ordering) + Phạt thiếu hàng (Shortage)
+                So sánh chi phí lưu kho, đặt hàng và thiếu hàng trong mô phỏng.
               </p>
             </div>
-            <span className="tag-badge tag-sky">Kịch bản: {scenario.toUpperCase()}</span>
+            <span className="tag-badge tag-sky">Kịch bản: {{ normal: 'Bình thường', demand_spike: 'Nhu cầu tăng', lead_time_extended: 'Giao hàng trễ' }[scenario]}</span>
           </div>
 
-          <div style={{ background: '#0a0f1d', borderRadius: '12px', padding: '0.75rem', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ background: '#ffffff', borderRadius: '12px', padding: '0.75rem', border: '1px solid #e5e9ef' }}>
             <Plot
               data={[
                 {
@@ -286,21 +286,21 @@ export default function InventoryTab() {
                   y: holdingCosts,
                   name: 'Lưu kho (h=0.002/ngày)',
                   type: 'bar',
-                  marker: { color: '#38bdf8' },
+                  marker: { color: '#2563eb' },
                 },
                 {
                   x: policyLabels,
                   y: orderingCosts,
                   name: 'Đặt hàng (K=$5/lần)',
                   type: 'bar',
-                  marker: { color: '#10b981' },
+                  marker: { color: '#15803d' },
                 },
                 {
                   x: policyLabels,
                   y: shortageCosts,
                   name: 'Thiếu hàng (p=$2/sp)',
                   type: 'bar',
-                  marker: { color: '#f43f5e' },
+                  marker: { color: '#be123c' },
                 },
               ]}
               layout={{
@@ -308,9 +308,9 @@ export default function InventoryTab() {
                 paper_bgcolor: 'transparent',
                 plot_bgcolor: 'transparent',
                 margin: { l: 45, r: 20, t: 15, b: 65 },
-                font: { color: '#94a3b8', family: 'Plus Jakarta Sans, sans-serif', size: 11 },
-                xaxis: { tickangle: -20, gridcolor: 'rgba(255,255,255,0.05)' },
-                yaxis: { gridcolor: 'rgba(255,255,255,0.05)', title: { text: 'Chi phí ($)', font: { size: 11 } } },
+                font: { color: '#526175', family: 'Arial, sans-serif', size: 11 },
+                xaxis: { tickangle: -20, gridcolor: '#e5e9ef' },
+                yaxis: { gridcolor: '#e5e9ef', title: { text: 'Chi phí ($)', font: { size: 11 } } },
                 legend: { orientation: 'h', y: 1.15, x: 0 },
                 autosize: true,
               }}
@@ -326,14 +326,14 @@ export default function InventoryTab() {
           <div className="card-header-row">
             <div>
               <div className="card-heading">
-                <ShieldAlert size={18} style={{ color: '#f43f5e' }} />
-                <span>Theo dõi Nguy cơ Hết hàng (Stockout Watchlist)</span>
+                <ShieldAlert size={18} style={{ color: '#be123c' }} />
+                <span>Mặt hàng có nguy cơ thiếu hàng</span>
               </div>
               <p className="card-description">
-                Top 5 SKU có tỷ lệ đáp ứng Fill Rate thấp nhất trong điều kiện thử thách
+                Các mặt hàng có tỷ lệ đáp ứng thấp nhất trong kịch bản đã chọn.
               </p>
             </div>
-            <span className="tag-badge tag-rose">Critical</span>
+            <span className="tag-badge tag-rose">Cần theo dõi</span>
           </div>
 
           <div className="modern-table-container">
@@ -350,15 +350,15 @@ export default function InventoryTab() {
               <tbody>
                 {risks.map((r) => (
                   <tr key={r.item_id}>
-                    <td style={{ fontWeight: 700, color: '#f8fafc' }}>{r.item_id}</td>
+                    <td style={{ fontWeight: 700, color: '#1e293b' }}>{r.item_id}</td>
                     <td><span className="tag-badge tag-purple">{r.zero_tier}</span></td>
-                    <td style={{ color: r.fill_rate < 0.7 ? '#f43f5e' : '#f59e0b', fontWeight: 700 }}>
+                    <td style={{ color: r.fill_rate < 0.7 ? '#be123c' : '#a16207', fontWeight: 700 }}>
                       {(r.fill_rate * 100).toFixed(1)}%
                     </td>
                     <td>{(r.stockout_rate * 100).toFixed(1)}%</td>
                     <td>
                       <span className={`tag-badge ${r.risk_level === 'Cao' ? 'tag-rose' : 'tag-amber'}`}>
-                        {r.risk_level === 'Cao' ? '🚨 Rủi ro Cao' : '⚠️ Theo dõi'}
+                        {r.risk_level === 'Cao' ? 'Rủi ro cao' : 'Theo dõi'}
                       </span>
                     </td>
                   </tr>
@@ -367,8 +367,8 @@ export default function InventoryTab() {
             </table>
           </div>
 
-          <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'rgba(244, 63, 94, 0.08)', borderRadius: '8px', border: '1px solid rgba(244, 63, 94, 0.2)', fontSize: '0.78rem', color: '#fda4af' }}>
-            💡 <strong>Khuyến nghị vận hành:</strong> Các mặt hàng trên chủ yếu thuộc nhóm nhu cầu gián đoạn (nhiều ngày doanh số = 0). Để hạn chế đứt hàng trong mùa cao điểm, cần tăng hệ số an toàn z hoặc nâng chu kỳ đặt hàng Q.
+          <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'rgba(244, 63, 94, 0.08)', borderRadius: '8px', border: '1px solid rgba(244, 63, 94, 0.2)', fontSize: '0.78rem', color: '#9f1239' }}>
+            <strong>Lưu ý:</strong> Đây là kết quả mô phỏng. Cần xem đồng thời tỷ lệ đáp ứng và chi phí khi lựa chọn chính sách.
           </div>
         </div>
       </div>
@@ -378,11 +378,11 @@ export default function InventoryTab() {
         <div className="card-header-row">
           <div>
             <div className="card-heading">
-              <Layers size={18} style={{ color: '#10b981' }} />
-              <span>Ma trận So sánh Chính sách Tồn kho Đầy đủ (Phase 5)</span>
+              <Layers size={18} style={{ color: '#15803d' }} />
+              <span>Kết quả mô phỏng tồn kho</span>
             </div>
             <p className="card-description">
-              Tổng hợp số liệu từ 13 chu kỳ backtesting cho tất cả các biến thể chính sách ROP
+              Đối chiếu tỷ lệ đáp ứng và chi phí của từng mô hình, chính sách.
             </p>
           </div>
         </div>
@@ -391,20 +391,20 @@ export default function InventoryTab() {
           <table className="modern-table">
             <thead>
               <tr>
-                <th>Mô hình Nguồn</th>
-                <th>Chính sách Tồn kho</th>
-                <th>Fill Rate Gộp</th>
-                <th>Tỷ lệ Hết hàng</th>
-                <th>Chi phí Lưu kho</th>
-                <th>Chi phí Đặt hàng</th>
-                <th>Chi phí Thiếu hàng</th>
-                <th>Tổng Chi phí</th>
+                <th>Mô hình</th>
+                <th>Chính sách</th>
+                <th>Fill Rate</th>
+                <th>Tỷ lệ thiếu hàng</th>
+                <th>Lưu kho</th>
+                <th>Đặt hàng</th>
+                <th>Thiếu hàng</th>
+                <th>Tổng chi phí</th>
               </tr>
             </thead>
             <tbody>
               {simSummary.slice(0, 10).map((row, idx) => (
                 <tr key={`${row.model}-${row.policy}-${idx}`}>
-                  <td style={{ fontWeight: 700, color: '#f8fafc' }}>{row.model}</td>
+                  <td style={{ fontWeight: 700, color: '#1e293b' }}>{row.model}</td>
                   <td>
                     <span className="tag-badge tag-sky" style={{ fontFamily: 'var(--font-mono)' }}>
                       {row.policy}
@@ -418,8 +418,8 @@ export default function InventoryTab() {
                   <td>{(row.stockout_rate * 100).toFixed(2)}%</td>
                   <td>${row.cost_holding.toLocaleString()}</td>
                   <td>${row.cost_ordering.toLocaleString()}</td>
-                  <td style={{ color: '#f43f5e', fontWeight: 600 }}>${row.cost_shortage.toLocaleString()}</td>
-                  <td style={{ fontWeight: 800, color: '#38bdf8', fontSize: '0.95rem' }}>
+                  <td style={{ color: '#be123c', fontWeight: 600 }}>${row.cost_shortage.toLocaleString()}</td>
+                  <td style={{ fontWeight: 800, color: '#2563eb', fontSize: '0.95rem' }}>
                     ${row.cost_total.toLocaleString()}
                   </td>
                 </tr>

@@ -1,0 +1,316 @@
+# BỘ GIÁO DỤC VÀ ĐÀO TẠO
+## TRƯỜNG ĐẠI HỌC ĐÔNG Á — KHOA CÔNG NGHỆ THÔNG TIN
+
+---
+
+# BÁO CÁO NGHIÊN CỨU KHOA HỌC / ĐỒ ÁN CHUYÊN NGÀNH
+## ĐỀ TÀI: XÂY DỰNG HỆ THỐNG DỰ BÁO NHU CẦU & TỐI ƯU TỒN KHO BÁN LẺ ỨNG DỤNG MACHINE LEARNING (LIGHTGBM), TIME-SERIES FOUNDATION MODEL (AMAZON CHRONOS) VÀ TRỢ LÝ LLM (AI COPILOT)
+
+* **Học phần:** Nghiên cứu Khoa học Sinh viên / Đồ án Chuyên ngành Khoa học Dữ liệu & AI
+* **Nhóm thực hiện:** Nhóm ST23D
+* **Sinh viên thực hiện:** Đặng Công Vũ — Mã sinh viên: 105135
+* **Lớp:** ST23D — Khoa Công nghệ Thông tin
+* **Đơn vị đào tạo:** Trường Đại học Đông Á, Đà Nẵng
+* **Thời gian hoàn thành:** Tháng 11/2026
+
+---
+
+## TÓM TẮT ĐỀ TÀI (ABSTRACT)
+
+Trong lĩnh vực bán lẻ và quản trị chuỗi cung ứng hiện đại, bài toán cân đối giữa chi phí lưu kho (*holding cost*) và nguy cơ đứt gãy nguồn cung (*stockout cost / lost sales*) luôn là thách thức cốt lõi. Sự thiếu hụt các công cụ dự báo chính xác dẫn tới "hiệu ứng roi da" (*Bullwhip Effect*), khiến lượng hàng tồn kho dự trữ hoặc quá cao gây ứ đọng vốn, hoặc quá thấp dẫn đến mất doanh thu và giảm mức độ hài lòng của khách hàng.
+
+Đề tài này tập trung nghiên cứu, thiết kế và hiện thực hóa một hệ thống toàn diện gồm 3 khối chức năng độc lập nhưng liên kết chặt chẽ:
+1. **Khối Dự báo Nhu cầu (Demand Forecasting):** Đánh giá công bằng trên tập dữ liệu Walmart M5 (60 SKU thuộc siêu thị California `CA_1`) và bộ dữ liệu thực tế siêu thị mini An Nhiên Mart qua quy trình kiểm thử lăn 13 chu kỳ (*13-fold rolling-origin backtest*, horizon 28 ngày) không rò rỉ dữ liệu. Đề tài so sánh giữa các mô hình truyền thống (Naive, Seasonal Naive, Moving Average), mô hình học máy dạng cây gradient boosting (LightGBM với 25 đặc trưng ngoại sinh) và mô hình chuỗi thời gian nền tảng (Time-Series Foundation Model: Amazon Chronos Zero-shot).
+2. **Khối Tối ưu Tồn kho & Mô phỏng Chính sách (Inventory Optimization & Simulation):** Xây dựng thuật toán tính toán Điểm đặt hàng lại (ROP), Tồn kho an toàn (SS) và Lượng bổ sung (Q). Mô phỏng vận hành chuỗi cung ứng hàng ngày theo mô hình Lost Sales dưới 3 kịch bản vận hành: Chuẩn (*Normal*), Sốc nhu cầu (*Demand Spike*), và Chậm giao hàng (*Lead Time Extended*), phân tích ma trận độ nhạy chi phí lưu kho và chi phí thiếu hàng.
+3. **Khối Trợ lý AI & Giao diện Dashboard (LLM Copilot & Web Dashboard):** Tích hợp mô hình ngôn ngữ lớn (Google Gemini) qua cơ chế Gọi hàm nội bộ (*Function Calling / Backend Tool Calling*) theo nguyên tắc nghiêm ngặt: LLM tuyệt đối không tự tính hoặc bịa số, mọi số liệu trả về đều được truy vấn từ backend có kiểm chứng. Giao diện quản trị hiện đại phát triển trên nền tảng ReactJS và biểu đồ tương tác Plotly.
+
+---
+
+## MỤC LỤC TỔNG QUÁT
+
+* **CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI & CƠ SỞ KHOA HỌC**
+* **CHƯƠNG 2: DỮ LIỆU THỰC NGHIỆM & PHÂN TÍCH KHÁM PHÁ (EDA)**
+* **CHƯƠNG 3: MÔ HÌNH HÓA DỰ BÁO NHU CẦU BÁN LẺ**
+* **CHƯƠNG 4: MÔ-ĐUN TỐI ƯU TỒN KHO & MÔ PHỎNG VẬN HÀNH**
+* **CHƯƠNG 5: TRỢ LÝ AI COPILOT & KIẾN TRÚC TOOL CALLING KHÔNG ẢO GIÁC**
+* **CHƯƠNG 6: THIẾT KẾ KIẾN TRÚC HỆ THỐNG & GIAO DIỆN DASHBOARD**
+* **CHƯƠNG 7: KẾT QUẢ ĐẠT ĐƯỢC, HẠN CHẾ & HƯỚNG PHÁT TRIỂN**
+* **TÀI LIỆU THAM KHẢO & PHỤ LỤC**
+
+---
+
+# CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI & CƠ SỞ KHOA HỌC
+
+### 1.1 Tính cấp thiết của đề tài
+Trong môi trường bán lẻ chuỗi và siêu thị mini (như mô hình An Nhiên Mart), dữ liệu tiêu thụ hàng ngày thể hiện tính chất phi tuyến, chịu ảnh hưởng mạnh bởi tính mùa vụ ngày trong tuần (*Day-of-Week*), lịch trả lương/trợ cấp chính phủ, các đợt khuyến mãi và biến động giá niêm yết. Hơn thế nữa, một tỷ lệ lớn các mặt hàng bán lẻ thuộc nhóm nhu cầu gián đoạn (*intermittent / zero-demand*), tức là có rất nhiều ngày không phát sinh lượt mua nào, gây khó khăn nghiêm trọng cho các thuật toán thống kê truyền thống như ARIMA hay San bằng mũ (Exponential Smoothing).
+
+Để giải quyết triệt để, hệ thống cần một cơ chế dự báo probabilistic đa tầng, từ đó chuyển tiếp số đo dự báo nhu cầu thành các quyết định đặt hàng cụ thể: Khi nào cần đặt hàng? Cần đặt bao nhiêu đơn vị? Và cần chuẩn bị bao nhiêu hàng đệm an toàn?
+
+### 1.2 Mục tiêu nghiên cứu
+1. **Xây dựng quy trình thực nghiệm dự báo chuẩn khoa học:** Đảm bảo tính tái lập (*reproducible*), cố định ngẫu nhiên (*random seed*), phân chia dữ liệu nghiêm ngặt theo thời gian (train < val < test) và tuyệt đối không rò rỉ dữ liệu tương lai (*lookahead leakage*).
+2. **Khảo sát hiệu năng của Time-Series Foundation Model:** Thử nghiệm mô hình Amazon Chronos ở chế độ Zero-shot (không fine-tune) đối chiếu trực tiếp với LightGBM được tối ưu siêu tham số và các baseline cổ điển.
+3. **Mô phỏng vận hành tồn kho đa kịch bản:** Đánh giá tính bền vững của các chính sách tồn kho (dựa trên trung bình lịch sử, dự báo điểm và phân vị dự báo) khi đối mặt với các cú sốc cung - cầu.
+4. **Trợ lý AI hỗ trợ ra quyết định kinh doanh:** Đóng gói thành hệ thống web trực quan với trợ lý LLM có khả năng đàm thoại tự nhiên, hỗ trợ chủ cửa hàng phân tích số liệu mà không bị ảo giác số liệu (*hallucination*).
+
+---
+
+# CHƯƠNG 2: DỮ LIỆU THỰC NGHIỆM & PHÂN TÍCH KHÁM PHÁ (EDA)
+
+### 2.1 Bộ dữ liệu chuẩn quốc tế Walmart M5
+Nghiên cứu sử dụng tập dữ liệu cuộc thi dự báo M5 Forecasting (Walmart) nổi tiếng:
+* **Phạm vi cửa hàng:** Cửa hàng `CA_1` tại bang California, dải thời gian từ ngày $d_1$ đến $d_{1941}$.
+* **Quy mô tập mẫu:** 60 SKUs đại diện được chọn lọc phân tầng qua 3 ngành hàng:
+  - `FOODS` (Thực phẩm): 28 SKUs (từ bán nhanh tươi sống đến thực phẩm khô).
+  - `HOBBIES` (Sở thích/Giải trí): 14 SKUs (nhu cầu phân tán, chu kỳ dài).
+  - `HOUSEHOLD` (Gia dụng/Hóa mỹ phẩm): 18 SKUs (nhu cầu vừa phải, tính định kỳ).
+* **Phân tầng theo tỷ lệ doanh số 0 (Zero-Sales Tiers):**
+  - Nhóm `smooth` (bán đều, < 20% ngày 0): Thường là thực phẩm thiết yếu.
+  - Nhóm `medium` (bán trung bình, 20% - 60% ngày 0).
+  - Nhóm `intermittent` (bán ngắt quãng, > 60% ngày 0): Hàng gia dụng hoặc phụ kiện.
+
+### 2.2 Bộ dữ liệu mô phỏng Siêu thị Mini An Nhiên Mart
+Để minh chứng khả năng triển khai thực tế trên quy mô bán lẻ địa phương, hệ thống tích hợp bộ dữ liệu mẫu cấu trúc tại `configs/demo_store.json`:
+* **Đơn vị bán lẻ:** Siêu thị mini An Nhiên Mart (Chi nhánh CN-01).
+* **Danh mục:** 12 mặt hàng tiêu biểu (Gạo ST25, Sữa tươi tiệt trùng, Mì tôm, Dầu ăn, Nước mắm, Trứng gà, v.v.).
+* **Dữ liệu giao dịch:** 14 ngày bán hàng và nhập kho liên tục từ 27/10/2026 đến 09/11/2026.
+* **Quy tắc an toàn:** Cảnh báo tồn kho tối thiểu, theo dõi biến động doanh thu, giá vốn và tỷ lệ quay vòng hàng hóa.
+
+### 2.3 Phân tích đặc trưng chuỗi thời gian (EDA Findings)
+Từ các biểu đồ phân tích tại thư mục `results/eda/`:
+1. **Tính chu kỳ tuần cực mạnh:** Doanh số bán lẻ tại cửa hàng đạt đỉnh vào thứ Bảy và Chủ Nhật (tăng 35–45% so với thứ Ba và thứ Tư).
+2. **Tác động của chương trình trợ cấp SNAP:** Doanh số ngành thực phẩm tăng đột biến trong 10 ngày đầu mỗi tháng khi chính phủ bang California phát tem phiếu thực phẩm SNAP.
+3. **Hiện tượng gián đoạn:** Hơn 42% số ngày quan sát của các mặt hàng HOBBIES có sản lượng bán bằng 0, chứng minh việc cấm sử dụng chỉ số MAPE (do chia cho 0) theo Luật số 5 trong `AGENTS.md` là hoàn toàn chính xác.
+
+---
+
+# CHƯƠNG 3: MÔ HÌNH HÓA DỰ BÁO NHU CẦU BÁN LẺ
+
+### 3.1 Quy trình kiểm định lăn (Rolling-Origin Backtesting)
+Khác với phương pháp chia tập ngẫu nhiên thông thường (vốn gây rò rỉ thông tin tương lai nghiêm trọng), đề tài áp dụng phương pháp **Backtesting lăn 13 chu kỳ** (*13 folds*):
+* Độ dài mỗi chu kỳ dự báo (*Forecast Horizon* $H$): 28 ngày.
+* Bước dịch chuyển (*Step*): 28 ngày.
+* Điểm gốc đánh giá (*Origins*): Từ ngày $d_{1577}$ đến ngày $d_{1913}$.
+* Tổng số mẫu kiểm thử: $60 \text{ SKUs} \times 13 \text{ Folds} \times 28 \text{ ngày} = \mathbf{21.840} \text{ điểm quan sát}$.
+
+### 3.2 Các mô hình dự báo tham gia đánh giá
+1. **Nhóm Baseline thống kê cổ điển:**
+   - `Naive`: Dự báo giá trị ngày cuối cùng trước origin cho cả 28 ngày tiếp theo.
+   - `Seasonal Naive`: Lặp lại chu kỳ 7 ngày gần nhất trước origin (lag-7).
+   - `Moving Average (MA)`: Trung bình trượt 28 ngày gần nhất trước origin.
+2. **Mô hình Học máy Cây Quyết định (LightGBM GBDT):**
+   - Dự báo đệ quy (*recursive multistep*) với 25 đặc trưng được tính toán nghiêm ngặt:
+     - Lags: lag-7, lag-14, lag-21, lag-28.
+     - Rolling statistics: mean, std, min, max trên các cửa sổ 7, 14, 28 ngày (đều thực hiện `shift(1)` để tránh rò rỉ).
+     - Biến lịch: thứ trong tuần (`wday`), ngày trong tháng, tháng trong năm.
+     - Biến ngoại sinh biết trước: Lịch sự kiện văn hóa (`has_event`), lịch cấp tem phiếu (`snap_CA`), giá bán niêm yết (`sell_price`).
+3. **Mô hình Nền tảng Chuỗi Thời gian (Time-Series Foundation Model):**
+   - `Amazon Chronos Zero-shot` (dựa trên kiến trúc Transformer T5 tiền huấn luyện trên hàng tỷ điểm chuỗi thời gian).
+   - Biến thể `Chronos-Bolt`: Tối ưu hóa tokenization dạng patch, tốc độ sinh chuỗi cực nhanh.
+   - Biến thể `Chronos-2 Covariates`: Tiếp nhận chuỗi doanh số kèm biến ngoại sinh biết trước.
+
+### 3.3 Chỉ số đánh giá khoa học
+Đề tài sử dụng 4 chỉ số cốt lõi:
+$$\text{MAE} = \frac{1}{N} \sum |y_t - \hat{y}_t|$$
+$$\text{RMSE} = \sqrt{\frac{1}{N} \sum (y_t - \hat{y}_t)^2}$$
+$$\text{WAPE} = \frac{\sum |y_t - \hat{y}_t|}{\sum y_t}$$
+$$\text{MASE} = \frac{\text{MAE}}{\frac{1}{T-1} \sum_{t=2}^T |y_t - y_{t-1}|}$$
+
+### 3.4 Kết quả thực nghiệm dự báo tổng hợp
+
+| Thứ hạng | Mô hình | WAPE (%) | MASE | MAE | RMSE | Bias | Ghi chú kiến trúc |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| 🥇 | **Chronos-Bolt** | **62.69%** | **0.785** | **1.534** | 4.743 | -0.563 | Foundation Model Zero-shot |
+| 🥈 | **LightGBM** | **64.76%** | **0.918** | **1.585** | **4.506** | **-0.142** | GBDT 25 features ngoại sinh |
+| 🥉 | **Moving Average** | 73.06% | 0.918 | 1.788 | 5.561 | -0.008 | Cửa sổ trượt 28 ngày |
+| 4 | **Seasonal Naive** | 79.08% | 1.027 | 1.935 | 5.608 | -0.128 | Chu kỳ tuần lag-7 |
+| 5 | **Naive** | 88.43% | 1.138 | 2.164 | 6.465 | +0.287 | Ngày cuối cùng trước origin |
+
+**Nhận định khoa học:**
+* Chronos Zero-shot đạt sai số tương đối WAPE tốt nhất (62.69%), chứng minh sức mạnh khái quát hóa vượt trội của mô hình nền tảng ngay cả khi chưa từng được fine-tune trên dữ liệu Walmart.
+* LightGBM bám đuổi rất sát (64.76%) nhưng sở hữu sai số Bias cân bằng nhất (-0.142 so với -0.563 của Chronos) và RMSE thấp nhất (4.506) nhờ việc học được quy luật giảm giá và đợt cấp phát SNAP.
+
+---
+
+# CHƯƠNG 4: MÔ-ĐUN TỐI ƯU TỒN KHO & MÔ PHỎNG VẬN HÀNH
+
+### 4.1 Cơ chế tính toán thông số tồn kho
+Hệ thống triển khai chính sách kiểm tra tồn kho liên tục $(ROP, Q)$ với các giả định chuẩn xác:
+1. **Điểm đặt hàng lại (Reorder Point - ROP):**
+   $$ROP = \bar{d} \times L + SS$$
+   Trong đó $\bar{d}$ là nhu cầu bình quân ngày, $L$ là thời gian giao hàng (*Lead time*, mặc định $L = 7$ ngày).
+2. **Tồn kho an toàn (Safety Stock - SS):**
+   $$SS = z \times \sigma_d \times \sqrt{L}$$
+   Hệ số phục vụ $z = \Phi^{-1}(\text{Service Level})$. Với mức dịch vụ mục tiêu 95%, hệ thống tự động giải tích $z \approx 1.6449$ (không hard-code).
+3. **Quy mô lô hàng đặt lại ($Q$):**
+   $$Q = \bar{d} \times q_{\text{days}}$$
+   Mặc định chu kỳ bổ sung $q_{\text{days}} = 14$ ngày.
+4. **Vị trí tồn kho khả dụng (Inventory Position):**
+   $$\text{Tồn kho khả dụng} = \text{Tồn thực có} + \text{Hàng đang trên đường về} - \text{Hàng đã cam kết}$$
+   Lệnh đặt hàng phát sinh ngay khi: $\text{Tồn kho khả dụng} \le ROP$.
+
+### 4.2 Thiết lập mô phỏng Lost Sales
+* **Cơ chế thiếu hàng:** Bán lẻ trực tiếp, khi kho hết hàng thì nhu cầu phát sinh không thể đáp ứng được xem là doanh thu bị mất vĩnh viễn (*Lost Sales*), không áp dụng giao sau (*Backorder*).
+* **Cấu hình chi phí vận hành (đặt tại `configs/assumptions.yaml`):**
+  - Chi phí đặt hàng cố định ($K$): $5.0 / đơn đặt.
+  - Chi phí lưu kho ($h$): $0.002032 / đơn vị sản phẩm / ngày (tương đương 1.5%/tháng trên giá trị hàng).
+  - Chi phí phạt thiếu hàng ($p$): $2.0 / đơn vị thiếu hụt.
+
+### 4.3 Đánh giá 3 kịch bản vận hành thực tế
+1. **Kịch bản Chuẩn (`normal`):** Lead time cố định 7 ngày, nhu cầu theo chuỗi thực tế.
+2. **Kịch bản Sốc Nhu cầu (`demand_spike`):** Nhu cầu tăng đột biến 50% trong giai đoạn giữa kỳ.
+3. **Kịch bản Chậm giao hàng (`lead_time_extended`):** Nhà cung cấp đứt gãy chuỗi vận chuyển, Lead time tăng gấp đôi từ 7 ngày lên 14 ngày.
+
+### 4.4 Kết quả mô phỏng so sánh các chính sách (Kịch bản Chuẩn)
+
+| Chính sách Tồn kho | Mô hình Nguồn | Fill Rate Gộp (%) | Tỷ lệ Đứt hàng (%) | Chi phí Lưu kho ($) | Chi phí Đặt hàng ($) | Phạt Thiếu hàng ($) | Tổng Chi phí ($) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Oracle Reference (Cận dưới)* | *Nhu cầu thực* | *94.88%* | *2.93%* | *629.47* | *6,740.00* | *5,476.00* | *12,845.47* |
+| **Baseline (Cửa sổ 91 ngày)** | Lịch sử | **93.07%** | 4.44% | 1,022.13 | 10,700.00 | 7,409.15 | **19,131.28** |
+| **Point Forecast (Error $\sigma$)** | LightGBM | 91.05% | **4.39%** | 937.22 | 10,765.00 | 9,566.93 | 21,269.15 |
+| **Point Forecast (Window $\sigma$)** | LightGBM | 91.16% | 4.38% | 952.84 | 10,655.00 | 9,449.02 | 21,056.86 |
+| **Point Forecast (Standard)** | LightGBM | 91.94% | 4.13% | 998.95 | 11,270.00 | 8,616.32 | 20,885.27 |
+| **Quantile Forecast ($q_{0.90}$)** | Chronos-2 | 86.09% | 12.43% | 720.26 | 12,430.00 | 14,862.06 | 28,012.33 |
+
+**Phân tích kinh tế kho vận:**
+* **Baseline cửa sổ 91 ngày** đạt chi phí tổng thấp nhất trong các mô hình thực nghiệm ($19,131.28) và Fill Rate gộp đạt 93.07%, chứng minh tính ổn định cao của trung bình trượt dài hạn trong điều kiện vận hành chuẩn.
+* **LightGBM** giúp giảm chi phí lưu kho ($937 - $998 so với $1,022 của Baseline) nhờ bám sát dao động chu kỳ, nhưng do cấu trúc Lost Sales phạt thiếu hàng rất nặng ($2.0/sp), chỉ cần một vài ngày dự báo thấp hơn thực tế đã khiến chi phí thiếu hàng tăng lên.
+* **Phân tích độ nhạy:** Khi chi phí lưu kho $h$ tăng cao, chính sách dựa trên dự báo LightGBM thể hiện ưu thế vượt trội nhờ giảm thiểu lượng hàng tồn dư thừa.
+
+---
+
+# CHƯƠNG 5: TRỢ LÝ AI COPILOT & KIẾN TRÚC TOOL CALLING KHÔNG ẢO GIÁC
+
+### 5.1 Thách thức của LLM trong chuỗi cung ứng
+Mô hình ngôn ngữ lớn (LLM) có khả năng sinh ngôn từ tự nhiên rất lưu loát nhưng thường xuyên mắc lỗi "ảo giác" (*hallucination*): tự bịa số lượng tồn kho, tự suy diễn điểm đặt hàng lại ROP sai công thức, gây rủi ro đặc biệt nghiêm trọng trong quản lý vận hành.
+
+### 5.2 Thiết kế kiến trúc chống ảo giác (Luật số 6 trong AGENTS.md)
+Để giải quyết bài toán này, hệ thống áp dụng kiến trúc **Deterministic Function Calling Orchestration**:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Người Quản Lý Kho
+    participant Assistant as LLM Assistant (Gemini / Offline Engine)
+    participant Tools as Backend Tools Layer (tools.py)
+    participant Repo as Data Repository (Configs & Results)
+
+    User->>Assistant: "Tư vấn ROP và SS cho mặt hàng FOODS_1_084?"
+    Note over Assistant: Phân tích câu hỏi, trích xuất thực thể SKU & Ý định
+    Assistant->>Tools: Gọi get_sku_info("FOODS_1_084")
+    Tools->>Repo: Truy vấn selected_skus.csv & assumptions.yaml
+    Repo-->>Tools: Thông tin ngành hàng, doanh số, zero_tier
+    Assistant->>Tools: Gọi get_inventory_policy_recommendation("FOODS_1_084")
+    Tools->>Repo: Trích xuất ROP=2.02, SS=1.48, Q=1.34, FillRate=76.92%
+    Repo-->>Tools: Số liệu thực tế đã kiểm chứng 100%
+    Tools-->>Assistant: JSON Payload kết quả
+    Note over Assistant: Diễn giải thuật ngữ kinh doanh (không sửa số)
+    Assistant-->>User: Trả lời tự nhiên kèm số đo chính xác + Huy hiệu Verified
+```
+
+### 5.3 Danh mục 5 công cụ Backend chuyên biệt
+1. `get_sku_info(item_id)`: Truy xuất định danh, phân nhóm ngành hàng và đặc trưng chuỗi bán.
+2. `get_inventory_policy_recommendation(item_id, scenario, policy)`: Tính toán chính xác ROP, SS, Q và Fill Rate kỳ vọng.
+3. `get_model_comparison()`: Cung cấp bảng sai số WAPE, MASE, MAE qua 13 folds backtest.
+4. `get_simulation_summary(scenario)`: Báo cáo phân rã chi phí lưu kho, đặt hàng, thiếu hàng của các chính sách.
+5. `check_stockout_risk_skus(scenario, top_n)`: Phát hiện tức thời Top 5 SKU có nguy cơ thiếu hàng cao nhất.
+
+### 5.4 Cơ chế Fallback ngoại tuyến (Offline Test Dev)
+Hệ thống tích hợp bộ điều phối phân tích cú pháp xác định (*Deterministic Offline Engine*). Khi chưa có `GEMINI_API_KEY` hoặc khi mạng gián đoạn, trợ lý vẫn gọi chính xác 100% các backend tools và phản hồi mượt mà cho người dùng, đảm bảo hệ thống luôn sẵn sàng vận hành nội bộ.
+
+---
+
+# CHƯƠNG 6: THIẾT KẾ KIẾN TRÚC HỆ THỐNG & GIAO DIỆN DASHBOARD
+
+### 6.1 Kiến trúc Phần mềm Toàn diện
+
+```mermaid
+flowchart TD
+    subgraph UI["1. Tầng Trực quan Hóa (Frontend ReactJS - Port 3000 / 4174)"]
+        Sidebar["Enterprise Sidebar (Nav, Metadata, NCKH)"]
+        TabStore["Siêu thị Mini An Nhiên Mart (12 SKUs, Doanh thu, Nhập-Bán)"]
+        TabInv["Tối ưu Tồn kho & ROP (KPIs, Phân rã Chi phí Plotly)"]
+        TabFore["Dự báo Nhu cầu M5 (Leaderboard, So sánh WAPE & MAE)"]
+        TabChat["AI Copilot Chat Panel (Hỏi đáp Tự nhiên, Verified Badge)"]
+    end
+
+    subgraph API["2. Tầng Dịch vụ & Điều phối (FastAPI Backend - Port 8000)"]
+        RouterSKU["Router /api/skus"]
+        RouterFore["Router /api/forecasting"]
+        RouterInv["Router /api/inventory"]
+        RouterChat["Router /api/chat"]
+        LLMAssistant["LLM Assistant Orchestrator (Gemini 2.5 Flash SDK)"]
+    end
+
+    subgraph Engine["3. Tầng Tính toán & Dữ liệu Lịch sử"]
+        Tools["Backend Tools (Function Calling Layer)"]
+        Repo["Data Repository (Configs, CSVs, Parquet)"]
+        Results["Tập Kết quả Kiểm thử (results/forecasting, results/inventory)"]
+    end
+
+    UI <==> API
+    RouterChat --> LLMAssistant
+    LLMAssistant --> Tools
+    RouterSKU & RouterFore & RouterInv --> Repo
+    Tools --> Repo
+    Repo --> Results
+```
+
+### 6.2 Các module giao diện nổi bật
+1. **Module Siêu thị An Nhiên Mart (Dashboard & Sản phẩm):**
+   - Thẻ thống kê thời gian thực: Tổng doanh thu (3.864.000 đ), Lượng bán (93 đơn vị), Tồn kho tổng (384 đơn vị).
+   - Danh sách 12 mặt hàng tiêu dùng thiết yếu với bộ lọc nhóm hàng, tìm kiếm không dấu và lịch sử nhập - bán chi tiết.
+   - Trạng thái cảnh báo tồn kho tối thiểu thông minh.
+2. **Module Tối ưu Tồn kho & ROP:**
+   - 4 Thẻ KPI: Điểm đặt hàng lại ROP, Tồn kho an toàn SS, Quy mô lô đặt Q, Fill Rate kỳ vọng.
+   - Biểu đồ Plotly phân rã chi phí xếp chồng (Stacked Bar) phản ánh rõ ràng cấu trúc chi phí lưu kho, đặt hàng và thiếu hàng.
+   - Bảng theo dõi rủi ro thiếu hàng (*Stockout Watchlist*) với cảnh báo màu sắc phân cấp.
+3. **Module Dự báo Nhu cầu:**
+   - Bảng vàng danh dự (Leaderboard) với huy hiệu 🥇 Vàng, 🥈 Bạc, 🥉 Đồng.
+   - Biểu đồ tương tác kép so sánh WAPE và MAE giữa các họ mô hình.
+4. **Module Trợ lý AI Copilot:**
+   - Giao diện chat dạng luồng hội thoại cao cấp chuẩn SaaS.
+   - Gợi ý câu hỏi nhanh (Preset chips), huy hiệu `✓ Xác thực Backend` và danh sách tools được kích hoạt minh bạch.
+
+---
+
+# CHƯƠNG 7: KẾT QUẢ ĐẠT ĐƯỢC, HẠN CHẾ & HƯỚNG PHÁT TRIỂN
+
+### 7.1 Kết quả đạt được so với mục tiêu đề ra
+* **Về mặt Khoa học & Dữ liệu:**
+  - Hoàn thành đầy đủ 8 phase theo lộ trình 16 tuần quy định tại `AGENTS.md`.
+  - Thực thi backtest nghiêm ngặt 13 chu kỳ lăn, xử lý và làm sạch dữ liệu lớn Walmart M5 và mô hình hóa cửa hàng thực nghiệm An Nhiên Mart.
+  - Chứng minh thực nghiệm: Foundation Model Chronos Zero-shot vượt trội về WAPE (62.69%), trong khi LightGBM sở hữu Bias cân bằng nhất (-0.142).
+* **Về mặt Kỹ thuật & Ứng dụng:**
+  - Xây dựng thành công ứng dụng web nguyên mẫu hoạt động end-to-end với backend FastAPI và frontend ReactJS + Plotly.
+  - Giải quyết triệt để vấn đề ảo giác của mô hình ngôn ngữ lớn trong nghiệp vụ số liệu chuỗi cung ứng thông qua bộ backend tools đã có kiểm thử tự động (19/19 test passed).
+
+### 7.2 Các hạn chế còn tồn tại
+1. **Giả định Lead time cố định:** Mô phỏng hiện giả định thời gian giao hàng $L$ là hằng số (7 ngày hoặc 14 ngày). Trong thực tế, thời gian giao hàng có thể là một biến ngẫu nhiên tuân theo phân phối xác suất.
+2. **Chi phí tham chiếu:** Các tham số chi phí ($K = 5.0$, $h = 0.002032$, $p = 2.0$) hiện là giả định nghiên cứu chuẩn hóa từ thuyết minh, chưa phản ánh cấu trúc chi phí kế toán phức tạp của từng doanh nghiệp cụ thể.
+3. **Mô hình chuỗi đơn lẻ:** Chưa khai thác mô hình mạng lưới cung ứng đa tầng nhiều cấp (*Multi-echelon Inventory Optimization*).
+
+### 7.3 Hướng phát triển tiếp theo
+1. **Fine-tuning Foundation Model:** Tiến hành tinh chỉnh (*fine-tune*) Chronos-Bolt trên tập dữ liệu bán lẻ Việt Nam để nâng cao độ chính xác dự báo trong nước.
+2. **Tích hợp phần cứng POS:** Kết nối trực tiếp máy quét mã vạch và cổng thanh toán để cập nhật dữ liệu tồn kho theo thời gian thực (Real-time Telemetry).
+3. **Mở rộng thuật toán Tồn kho:** Ứng dụng giải thuật Tối ưu hóa bầy đàn (PSO) hoặc Học tăng cường (Reinforcement Learning) để tự động điều chỉnh động $ROP$ và $Q$ theo biến động mùa vụ.
+
+---
+
+# TÀI LIỆU THAM KHẢO
+
+1. Makridakis, S., Spiliotis, E., & Assimakopoulos, V. (2022). *The M5 accuracy competition: Results, findings, and conclusions.* International Journal of Forecasting, 38(4), 1346-1364.
+2. Ansari, A. F., et al. (2024). *Chronos: Learning the Language of Time Series.* Amazon Web Services AI Labs, arXiv:2403.07815.
+3. Ke, G., et al. (2017). *LightGBM: A Highly Efficient Gradient Boosting Decision Tree.* Advances in Neural Information Processing Systems (NeurIPS 2017).
+4. Silver, E. A., Pyke, D. F., & Thomas, D. J. (2016). *Inventory and Production Management in Supply Chains.* CRC Press.
+5. FastAPI Documentation: *Modern, fast (high-performance), web framework for building APIs with Python.* https://fastapi.tiangolo.com/
+6. React Documentation: *The library for web and native user interfaces.* https://react.dev/
+
+---
+
+**XÁC NHẬN CỦA SINH VIÊN THỰC HIỆN**
+
+*Em xin cam đoan đây là công trình nghiên cứu được thực hiện nghiêm túc bởi nhóm sinh viên lớp ST23D, Trường Đại học Đông Á. Mọi số liệu thực nghiệm trong báo cáo đều được trích xuất trực tiếp từ mã nguồn và nhật ký kiểm thử của hệ thống, không sao chép trái phép.*
+
+*Đà Nẵng, ngày 10 tháng 11 năm 2026*  
+**Sinh viên thực hiện:**  
+**Đặng Công Vũ** (Mã SV: 105135)

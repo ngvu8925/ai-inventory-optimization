@@ -1,0 +1,1694 @@
+{
+  "source": "Dữ liệu tổng hợp tự dựng để minh họa giao diện; không đại diện doanh nghiệp hoặc sản phẩm thực.",
+  "license": "CC0-1.0",
+  "storeName": "An Nhiên Mart",
+  "storeCode": "CN-01",
+  "startDate": "2026-10-27",
+  "asOf": "2026-11-09",
+  "currency": "VND",
+  "stockRule": "Cảnh báo khi tồn cuối kỳ <= mức tối thiểu cấu hình theo từng mặt hàng; đây không phải ROP từ mô hình.",
+  "products": [
+    {
+      "id": "TP001",
+      "name": "Gạo thơm ST25",
+      "category": "Thực phẩm",
+      "unit": "Túi 5 kg",
+      "price": 125000,
+      "cost": 105000,
+      "openingStock": 25,
+      "minimumStock": 12,
+      "group": "Gạo & ngũ cốc",
+      "supplier": "Phân phối An Việt"
+    },
+    {
+      "id": "DU001",
+      "name": "Sữa tươi ít đường",
+      "category": "Đồ uống",
+      "unit": "Hộp 1 lít",
+      "price": 34000,
+      "cost": 27500,
+      "openingStock": 117,
+      "minimumStock": 20,
+      "group": "Sữa & dinh dưỡng",
+      "supplier": "Phân phối Minh An"
+    },
+    {
+      "id": "TP002",
+      "name": "Mì ăn liền tôm chua cay",
+      "category": "Thực phẩm",
+      "unit": "Gói 75 g",
+      "price": 4500,
+      "cost": 3400,
+      "openingStock": 60,
+      "minimumStock": 12,
+      "group": "Thực phẩm khô",
+      "supplier": "Phân phối An Việt"
+    },
+    {
+      "id": "DU002",
+      "name": "Nước khoáng thiên nhiên",
+      "category": "Đồ uống",
+      "unit": "Chai 500 ml",
+      "price": 6000,
+      "cost": 3500,
+      "openingStock": 62,
+      "minimumStock": 10,
+      "group": "Nước đóng chai",
+      "supplier": "Phân phối Minh An"
+    },
+    {
+      "id": "TP003",
+      "name": "Dầu đậu nành",
+      "category": "Thực phẩm",
+      "unit": "Chai 1 lít",
+      "price": 52000,
+      "cost": 43000,
+      "openingStock": 42,
+      "minimumStock": 10,
+      "group": "Gia vị & nấu ăn",
+      "supplier": "Phân phối An Việt"
+    },
+    {
+      "id": "GD001",
+      "name": "Nước giặt hương hoa",
+      "category": "Gia dụng",
+      "unit": "Túi 2,4 lít",
+      "price": 135000,
+      "cost": 110000,
+      "openingStock": 53,
+      "minimumStock": 15,
+      "group": "Chăm sóc quần áo",
+      "supplier": "Hàng tiêu dùng Gia Hưng"
+    },
+    {
+      "id": "TP004",
+      "name": "Trứng gà tươi",
+      "category": "Thực phẩm",
+      "unit": "Hộp 10 quả",
+      "price": 32000,
+      "cost": 25000,
+      "openingStock": 37,
+      "minimumStock": 10,
+      "group": "Thực phẩm tươi",
+      "supplier": "Phân phối An Việt"
+    },
+    {
+      "id": "CS001",
+      "name": "Dầu gội dưỡng tóc",
+      "category": "Chăm sóc cá nhân",
+      "unit": "Chai 350 ml",
+      "price": 89000,
+      "cost": 70000,
+      "openingStock": 17,
+      "minimumStock": 8,
+      "group": "Chăm sóc tóc",
+      "supplier": "Hàng tiêu dùng Gia Hưng"
+    },
+    {
+      "id": "DU003",
+      "name": "Cà phê sữa hòa tan",
+      "category": "Đồ uống",
+      "unit": "Hộp 20 gói",
+      "price": 65000,
+      "cost": 51000,
+      "openingStock": 42,
+      "minimumStock": 10,
+      "group": "Trà & cà phê",
+      "supplier": "Phân phối Minh An"
+    },
+    {
+      "id": "GD002",
+      "name": "Khăn giấy gia đình",
+      "category": "Gia dụng",
+      "unit": "Lốc 6 cuộn",
+      "price": 42000,
+      "cost": 31000,
+      "openingStock": 21,
+      "minimumStock": 8,
+      "group": "Giấy & vệ sinh",
+      "supplier": "Hàng tiêu dùng Gia Hưng"
+    },
+    {
+      "id": "TP005",
+      "name": "Bánh quy bơ",
+      "category": "Thực phẩm",
+      "unit": "Hộp 200 g",
+      "price": 38000,
+      "cost": 28500,
+      "openingStock": 51,
+      "minimumStock": 8,
+      "group": "Bánh kẹo",
+      "supplier": "Phân phối An Việt"
+    },
+    {
+      "id": "CS002",
+      "name": "Kem đánh răng bạc hà",
+      "category": "Chăm sóc cá nhân",
+      "unit": "Tuýp 180 g",
+      "price": 35000,
+      "cost": 26000,
+      "openingStock": 34,
+      "minimumStock": 12,
+      "group": "Vệ sinh cá nhân",
+      "supplier": "Hàng tiêu dùng Gia Hưng"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "BH0000",
+      "date": "2026-10-27",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0100",
+      "date": "2026-10-28",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 125000
+    },
+    {
+      "id": "NK0200",
+      "date": "2026-10-29",
+      "productId": "TP001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 105000
+    },
+    {
+      "id": "BH0200",
+      "date": "2026-10-29",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0300",
+      "date": "2026-10-30",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0400",
+      "date": "2026-10-31",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0500",
+      "date": "2026-11-01",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0600",
+      "date": "2026-11-02",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0700",
+      "date": "2026-11-03",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 125000
+    },
+    {
+      "id": "NK0800",
+      "date": "2026-11-04",
+      "productId": "TP001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 105000
+    },
+    {
+      "id": "BH0800",
+      "date": "2026-11-04",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0900",
+      "date": "2026-11-05",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH1000",
+      "date": "2026-11-06",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH1100",
+      "date": "2026-11-07",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH1200",
+      "date": "2026-11-08",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH1300",
+      "date": "2026-11-09",
+      "productId": "TP001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 125000
+    },
+    {
+      "id": "BH0001",
+      "date": "2026-10-27",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0101",
+      "date": "2026-10-28",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 8,
+      "unitPrice": 34000
+    },
+    {
+      "id": "NK0201",
+      "date": "2026-10-29",
+      "productId": "DU001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 27500
+    },
+    {
+      "id": "BH0201",
+      "date": "2026-10-29",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0301",
+      "date": "2026-10-30",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0401",
+      "date": "2026-10-31",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 8,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0501",
+      "date": "2026-11-01",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0601",
+      "date": "2026-11-02",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0701",
+      "date": "2026-11-03",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 8,
+      "unitPrice": 34000
+    },
+    {
+      "id": "NK0801",
+      "date": "2026-11-04",
+      "productId": "DU001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 27500
+    },
+    {
+      "id": "BH0801",
+      "date": "2026-11-04",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0901",
+      "date": "2026-11-05",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH1001",
+      "date": "2026-11-06",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 8,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH1101",
+      "date": "2026-11-07",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH1201",
+      "date": "2026-11-08",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH1301",
+      "date": "2026-11-09",
+      "productId": "DU001",
+      "type": "sale",
+      "quantity": 8,
+      "unitPrice": 34000
+    },
+    {
+      "id": "BH0002",
+      "date": "2026-10-27",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0102",
+      "date": "2026-10-28",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 4500
+    },
+    {
+      "id": "NK0202",
+      "date": "2026-10-29",
+      "productId": "TP002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 3400
+    },
+    {
+      "id": "BH0202",
+      "date": "2026-10-29",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0302",
+      "date": "2026-10-30",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0402",
+      "date": "2026-10-31",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0502",
+      "date": "2026-11-01",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0602",
+      "date": "2026-11-02",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0702",
+      "date": "2026-11-03",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 4500
+    },
+    {
+      "id": "NK0802",
+      "date": "2026-11-04",
+      "productId": "TP002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 3400
+    },
+    {
+      "id": "BH0802",
+      "date": "2026-11-04",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0902",
+      "date": "2026-11-05",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH1002",
+      "date": "2026-11-06",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH1102",
+      "date": "2026-11-07",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH1202",
+      "date": "2026-11-08",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 7,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH1302",
+      "date": "2026-11-09",
+      "productId": "TP002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 4500
+    },
+    {
+      "id": "BH0003",
+      "date": "2026-10-27",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0103",
+      "date": "2026-10-28",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 6000
+    },
+    {
+      "id": "NK0203",
+      "date": "2026-10-29",
+      "productId": "DU002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 3500
+    },
+    {
+      "id": "BH0203",
+      "date": "2026-10-29",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0303",
+      "date": "2026-10-30",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0403",
+      "date": "2026-10-31",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0503",
+      "date": "2026-11-01",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0603",
+      "date": "2026-11-02",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0703",
+      "date": "2026-11-03",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 6000
+    },
+    {
+      "id": "NK0803",
+      "date": "2026-11-04",
+      "productId": "DU002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 3500
+    },
+    {
+      "id": "BH0803",
+      "date": "2026-11-04",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0903",
+      "date": "2026-11-05",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH1003",
+      "date": "2026-11-06",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH1103",
+      "date": "2026-11-07",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 6,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH1203",
+      "date": "2026-11-08",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH1303",
+      "date": "2026-11-09",
+      "productId": "DU002",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 6000
+    },
+    {
+      "id": "BH0004",
+      "date": "2026-10-27",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0104",
+      "date": "2026-10-28",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 52000
+    },
+    {
+      "id": "NK0204",
+      "date": "2026-10-29",
+      "productId": "TP003",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 43000
+    },
+    {
+      "id": "BH0204",
+      "date": "2026-10-29",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0304",
+      "date": "2026-10-30",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0404",
+      "date": "2026-10-31",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0504",
+      "date": "2026-11-01",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0604",
+      "date": "2026-11-02",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0704",
+      "date": "2026-11-03",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 52000
+    },
+    {
+      "id": "NK0804",
+      "date": "2026-11-04",
+      "productId": "TP003",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 43000
+    },
+    {
+      "id": "BH0804",
+      "date": "2026-11-04",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0904",
+      "date": "2026-11-05",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH1004",
+      "date": "2026-11-06",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH1104",
+      "date": "2026-11-07",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH1204",
+      "date": "2026-11-08",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH1304",
+      "date": "2026-11-09",
+      "productId": "TP003",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 52000
+    },
+    {
+      "id": "BH0005",
+      "date": "2026-10-27",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0105",
+      "date": "2026-10-28",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 135000
+    },
+    {
+      "id": "NK0205",
+      "date": "2026-10-29",
+      "productId": "GD001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 110000
+    },
+    {
+      "id": "BH0205",
+      "date": "2026-10-29",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0305",
+      "date": "2026-10-30",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0405",
+      "date": "2026-10-31",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0505",
+      "date": "2026-11-01",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0605",
+      "date": "2026-11-02",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0705",
+      "date": "2026-11-03",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 135000
+    },
+    {
+      "id": "NK0805",
+      "date": "2026-11-04",
+      "productId": "GD001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 110000
+    },
+    {
+      "id": "BH0805",
+      "date": "2026-11-04",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0905",
+      "date": "2026-11-05",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH1005",
+      "date": "2026-11-06",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH1105",
+      "date": "2026-11-07",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH1205",
+      "date": "2026-11-08",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH1305",
+      "date": "2026-11-09",
+      "productId": "GD001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 135000
+    },
+    {
+      "id": "BH0006",
+      "date": "2026-10-27",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0106",
+      "date": "2026-10-28",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 32000
+    },
+    {
+      "id": "NK0206",
+      "date": "2026-10-29",
+      "productId": "TP004",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 25000
+    },
+    {
+      "id": "BH0206",
+      "date": "2026-10-29",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0306",
+      "date": "2026-10-30",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0406",
+      "date": "2026-10-31",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0506",
+      "date": "2026-11-01",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0606",
+      "date": "2026-11-02",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0706",
+      "date": "2026-11-03",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 32000
+    },
+    {
+      "id": "NK0806",
+      "date": "2026-11-04",
+      "productId": "TP004",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 25000
+    },
+    {
+      "id": "BH0806",
+      "date": "2026-11-04",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0906",
+      "date": "2026-11-05",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH1006",
+      "date": "2026-11-06",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH1106",
+      "date": "2026-11-07",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH1206",
+      "date": "2026-11-08",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH1306",
+      "date": "2026-11-09",
+      "productId": "TP004",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 32000
+    },
+    {
+      "id": "BH0007",
+      "date": "2026-10-27",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0107",
+      "date": "2026-10-28",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 89000
+    },
+    {
+      "id": "NK0207",
+      "date": "2026-10-29",
+      "productId": "CS001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 70000
+    },
+    {
+      "id": "BH0207",
+      "date": "2026-10-29",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0307",
+      "date": "2026-10-30",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0407",
+      "date": "2026-10-31",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0507",
+      "date": "2026-11-01",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0607",
+      "date": "2026-11-02",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0707",
+      "date": "2026-11-03",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 89000
+    },
+    {
+      "id": "NK0807",
+      "date": "2026-11-04",
+      "productId": "CS001",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 70000
+    },
+    {
+      "id": "BH0807",
+      "date": "2026-11-04",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0907",
+      "date": "2026-11-05",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH1007",
+      "date": "2026-11-06",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH1107",
+      "date": "2026-11-07",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH1207",
+      "date": "2026-11-08",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH1307",
+      "date": "2026-11-09",
+      "productId": "CS001",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 89000
+    },
+    {
+      "id": "BH0008",
+      "date": "2026-10-27",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0108",
+      "date": "2026-10-28",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 65000
+    },
+    {
+      "id": "NK0208",
+      "date": "2026-10-29",
+      "productId": "DU003",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 51000
+    },
+    {
+      "id": "BH0208",
+      "date": "2026-10-29",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0308",
+      "date": "2026-10-30",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0408",
+      "date": "2026-10-31",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0508",
+      "date": "2026-11-01",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0608",
+      "date": "2026-11-02",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0708",
+      "date": "2026-11-03",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 65000
+    },
+    {
+      "id": "NK0808",
+      "date": "2026-11-04",
+      "productId": "DU003",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 51000
+    },
+    {
+      "id": "BH0808",
+      "date": "2026-11-04",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0908",
+      "date": "2026-11-05",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH1008",
+      "date": "2026-11-06",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH1108",
+      "date": "2026-11-07",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH1208",
+      "date": "2026-11-08",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH1308",
+      "date": "2026-11-09",
+      "productId": "DU003",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 65000
+    },
+    {
+      "id": "BH0009",
+      "date": "2026-10-27",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0109",
+      "date": "2026-10-28",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 42000
+    },
+    {
+      "id": "NK0209",
+      "date": "2026-10-29",
+      "productId": "GD002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 31000
+    },
+    {
+      "id": "BH0209",
+      "date": "2026-10-29",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0309",
+      "date": "2026-10-30",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0409",
+      "date": "2026-10-31",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0509",
+      "date": "2026-11-01",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0609",
+      "date": "2026-11-02",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0709",
+      "date": "2026-11-03",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 42000
+    },
+    {
+      "id": "NK0809",
+      "date": "2026-11-04",
+      "productId": "GD002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 31000
+    },
+    {
+      "id": "BH0809",
+      "date": "2026-11-04",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0909",
+      "date": "2026-11-05",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH1009",
+      "date": "2026-11-06",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH1109",
+      "date": "2026-11-07",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH1209",
+      "date": "2026-11-08",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH1309",
+      "date": "2026-11-09",
+      "productId": "GD002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 42000
+    },
+    {
+      "id": "BH0010",
+      "date": "2026-10-27",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0110",
+      "date": "2026-10-28",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 38000
+    },
+    {
+      "id": "NK0210",
+      "date": "2026-10-29",
+      "productId": "TP005",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 28500
+    },
+    {
+      "id": "BH0210",
+      "date": "2026-10-29",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0310",
+      "date": "2026-10-30",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0410",
+      "date": "2026-10-31",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0510",
+      "date": "2026-11-01",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0610",
+      "date": "2026-11-02",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0710",
+      "date": "2026-11-03",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 38000
+    },
+    {
+      "id": "NK0810",
+      "date": "2026-11-04",
+      "productId": "TP005",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 28500
+    },
+    {
+      "id": "BH0810",
+      "date": "2026-11-04",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0910",
+      "date": "2026-11-05",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH1010",
+      "date": "2026-11-06",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH1110",
+      "date": "2026-11-07",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH1210",
+      "date": "2026-11-08",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 4,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH1310",
+      "date": "2026-11-09",
+      "productId": "TP005",
+      "type": "sale",
+      "quantity": 5,
+      "unitPrice": 38000
+    },
+    {
+      "id": "BH0011",
+      "date": "2026-10-27",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0111",
+      "date": "2026-10-28",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 35000
+    },
+    {
+      "id": "NK0211",
+      "date": "2026-10-29",
+      "productId": "CS002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 26000
+    },
+    {
+      "id": "BH0211",
+      "date": "2026-10-29",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0311",
+      "date": "2026-10-30",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0411",
+      "date": "2026-10-31",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0511",
+      "date": "2026-11-01",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0611",
+      "date": "2026-11-02",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0711",
+      "date": "2026-11-03",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 35000
+    },
+    {
+      "id": "NK0811",
+      "date": "2026-11-04",
+      "productId": "CS002",
+      "type": "receipt",
+      "quantity": 12,
+      "unitPrice": 26000
+    },
+    {
+      "id": "BH0811",
+      "date": "2026-11-04",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH0911",
+      "date": "2026-11-05",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH1011",
+      "date": "2026-11-06",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH1111",
+      "date": "2026-11-07",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 2,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH1211",
+      "date": "2026-11-08",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 3,
+      "unitPrice": 35000
+    },
+    {
+      "id": "BH1311",
+      "date": "2026-11-09",
+      "productId": "CS002",
+      "type": "sale",
+      "quantity": 1,
+      "unitPrice": 35000
+    }
+  ]
+}

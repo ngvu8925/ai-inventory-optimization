@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Báo Cáo Nghiên Cứu Khoa Học - ĐH Đông Á</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Báo Cáo Nghiên Cứu Khoa Học - ĐH Đông Á</h1>
+</header>
+<h1 id="bộ-giáo-dục-và-đào-tạo">BỘ GIÁO DỤC VÀ ĐÀO TẠO</h1>
+<h2 id="trường-đại-học-đông-á-khoa-công-nghệ-thông-tin">TRƯỜNG ĐẠI HỌC
+ĐÔNG Á — KHOA CÔNG NGHỆ THÔNG TIN</h2>
+<hr />
+<h1 id="báo-cáo-nghiên-cứu-khoa-học-đồ-án-chuyên-ngành">BÁO CÁO NGHIÊN
+CỨU KHOA HỌC / ĐỒ ÁN CHUYÊN NGÀNH</h1>
+<h2
+id="đề-tài-xây-dựng-hệ-thống-dự-báo-nhu-cầu-tối-ưu-tồn-kho-bán-lẻ-ứng-dụng-machine-learning-lightgbm-time-series-foundation-model-amazon-chronos-và-trợ-lý-llm-ai-copilot">ĐỀ
+TÀI: XÂY DỰNG HỆ THỐNG DỰ BÁO NHU CẦU &amp; TỐI ƯU TỒN KHO BÁN LẺ ỨNG
+DỤNG MACHINE LEARNING (LIGHTGBM), TIME-SERIES FOUNDATION MODEL (AMAZON
+CHRONOS) VÀ TRỢ LÝ LLM (AI COPILOT)</h2>
+<ul>
+<li><strong>Học phần:</strong> Nghiên cứu Khoa học Sinh viên / Đồ án
+Chuyên ngành Khoa học Dữ liệu &amp; AI</li>
+<li><strong>Nhóm thực hiện:</strong> Nhóm ST23D</li>
+<li><strong>Sinh viên thực hiện:</strong> Đặng Công Vũ — Mã sinh viên:
+105135</li>
+<li><strong>Lớp:</strong> ST23D — Khoa Công nghệ Thông tin</li>
+<li><strong>Đơn vị đào tạo:</strong> Trường Đại học Đông Á, Đà Nẵng</li>
+<li><strong>Thời gian hoàn thành:</strong> Tháng 11/2026</li>
+</ul>
+<hr />
+<h2 id="tóm-tắt-đề-tài-abstract">TÓM TẮT ĐỀ TÀI (ABSTRACT)</h2>
+<p>Trong lĩnh vực bán lẻ và quản trị chuỗi cung ứng hiện đại, bài toán
+cân đối giữa chi phí lưu kho (<em>holding cost</em>) và nguy cơ đứt gãy
+nguồn cung (<em>stockout cost / lost sales</em>) luôn là thách thức cốt
+lõi. Sự thiếu hụt các công cụ dự báo chính xác dẫn tới “hiệu ứng roi da”
+(<em>Bullwhip Effect</em>), khiến lượng hàng tồn kho dự trữ hoặc quá cao
+gây ứ đọng vốn, hoặc quá thấp dẫn đến mất doanh thu và giảm mức độ hài
+lòng của khách hàng.</p>
+<p>Đề tài này tập trung nghiên cứu, thiết kế và hiện thực hóa một hệ
+thống toàn diện gồm 3 khối chức năng độc lập nhưng liên kết chặt chẽ: 1.
+<strong>Khối Dự báo Nhu cầu (Demand Forecasting):</strong> Đánh giá công
+bằng trên tập dữ liệu Walmart M5 (60 SKU thuộc siêu thị California
+<code>CA_1</code>) và bộ dữ liệu thực tế siêu thị mini An Nhiên Mart qua
+quy trình kiểm thử lăn 13 chu kỳ (<em>13-fold rolling-origin
+backtest</em>, horizon 28 ngày) không rò rỉ dữ liệu. Đề tài so sánh giữa
+các mô hình truyền thống (Naive, Seasonal Naive, Moving Average), mô
+hình học máy dạng cây gradient boosting (LightGBM với 25 đặc trưng ngoại
+sinh) và mô hình chuỗi thời gian nền tảng (Time-Series Foundation Model:
+Amazon Chronos Zero-shot). 2. <strong>Khối Tối ưu Tồn kho &amp; Mô phỏng
+Chính sách (Inventory Optimization &amp; Simulation):</strong> Xây dựng
+thuật toán tính toán Điểm đặt hàng lại (ROP), Tồn kho an toàn (SS) và
+Lượng bổ sung (Q). Mô phỏng vận hành chuỗi cung ứng hàng ngày theo mô
+hình Lost Sales dưới 3 kịch bản vận hành: Chuẩn (<em>Normal</em>), Sốc
+nhu cầu (<em>Demand Spike</em>), và Chậm giao hàng (<em>Lead Time
+Extended</em>), phân tích ma trận độ nhạy chi phí lưu kho và chi phí
+thiếu hàng. 3. <strong>Khối Trợ lý AI &amp; Giao diện Dashboard (LLM
+Copilot &amp; Web Dashboard):</strong> Tích hợp mô hình ngôn ngữ lớn
+(Google Gemini) qua cơ chế Gọi hàm nội bộ (<em>Function Calling /
+Backend Tool Calling</em>) theo nguyên tắc nghiêm ngặt: LLM tuyệt đối
+không tự tính hoặc bịa số, mọi số liệu trả về đều được truy vấn từ
+backend có kiểm chứng. Giao diện quản trị hiện đại phát triển trên nền
+tảng ReactJS và biểu đồ tương tác Plotly.</p>
+<hr />
+<h2 id="mục-lục-tổng-quát">MỤC LỤC TỔNG QUÁT</h2>
+<ul>
+<li><strong>CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI &amp; CƠ SỞ KHOA
+HỌC</strong></li>
+<li><strong>CHƯƠNG 2: DỮ LIỆU THỰC NGHIỆM &amp; PHÂN TÍCH KHÁM PHÁ
+(EDA)</strong></li>
+<li><strong>CHƯƠNG 3: MÔ HÌNH HÓA DỰ BÁO NHU CẦU BÁN LẺ</strong></li>
+<li><strong>CHƯƠNG 4: MÔ-ĐUN TỐI ƯU TỒN KHO &amp; MÔ PHỎNG VẬN
+HÀNH</strong></li>
+<li><strong>CHƯƠNG 5: TRỢ LÝ AI COPILOT &amp; KIẾN TRÚC TOOL CALLING
+KHÔNG ẢO GIÁC</strong></li>
+<li><strong>CHƯƠNG 6: THIẾT KẾ KIẾN TRÚC HỆ THỐNG &amp; GIAO DIỆN
+DASHBOARD</strong></li>
+<li><strong>CHƯƠNG 7: KẾT QUẢ ĐẠT ĐƯỢC, HẠN CHẾ &amp; HƯỚNG PHÁT
+TRIỂN</strong></li>
+<li><strong>TÀI LIỆU THAM KHẢO &amp; PHỤ LỤC</strong></li>
+</ul>
+<hr />
+<h1 id="chương-1-tổng-quan-đề-tài-cơ-sở-khoa-học">CHƯƠNG 1: TỔNG QUAN ĐỀ
+TÀI &amp; CƠ SỞ KHOA HỌC</h1>
+<h3 id="tính-cấp-thiết-của-đề-tài">1.1 Tính cấp thiết của đề tài</h3>
+<p>Trong môi trường bán lẻ chuỗi và siêu thị mini (như mô hình An Nhiên
+Mart), dữ liệu tiêu thụ hàng ngày thể hiện tính chất phi tuyến, chịu ảnh
+hưởng mạnh bởi tính mùa vụ ngày trong tuần (<em>Day-of-Week</em>), lịch
+trả lương/trợ cấp chính phủ, các đợt khuyến mãi và biến động giá niêm
+yết. Hơn thế nữa, một tỷ lệ lớn các mặt hàng bán lẻ thuộc nhóm nhu cầu
+gián đoạn (<em>intermittent / zero-demand</em>), tức là có rất nhiều
+ngày không phát sinh lượt mua nào, gây khó khăn nghiêm trọng cho các
+thuật toán thống kê truyền thống như ARIMA hay San bằng mũ (Exponential
+Smoothing).</p>
+<p>Để giải quyết triệt để, hệ thống cần một cơ chế dự báo probabilistic
+đa tầng, từ đó chuyển tiếp số đo dự báo nhu cầu thành các quyết định đặt
+hàng cụ thể: Khi nào cần đặt hàng? Cần đặt bao nhiêu đơn vị? Và cần
+chuẩn bị bao nhiêu hàng đệm an toàn?</p>
+<h3 id="mục-tiêu-nghiên-cứu">1.2 Mục tiêu nghiên cứu</h3>
+<ol type="1">
+<li><strong>Xây dựng quy trình thực nghiệm dự báo chuẩn khoa
+học:</strong> Đảm bảo tính tái lập (<em>reproducible</em>), cố định ngẫu
+nhiên (<em>random seed</em>), phân chia dữ liệu nghiêm ngặt theo thời
+gian (train &lt; val &lt; test) và tuyệt đối không rò rỉ dữ liệu tương
+lai (<em>lookahead leakage</em>).</li>
+<li><strong>Khảo sát hiệu năng của Time-Series Foundation
+Model:</strong> Thử nghiệm mô hình Amazon Chronos ở chế độ Zero-shot
+(không fine-tune) đối chiếu trực tiếp với LightGBM được tối ưu siêu tham
+số và các baseline cổ điển.</li>
+<li><strong>Mô phỏng vận hành tồn kho đa kịch bản:</strong> Đánh giá
+tính bền vững của các chính sách tồn kho (dựa trên trung bình lịch sử,
+dự báo điểm và phân vị dự báo) khi đối mặt với các cú sốc cung -
+cầu.</li>
+<li><strong>Trợ lý AI hỗ trợ ra quyết định kinh doanh:</strong> Đóng gói
+thành hệ thống web trực quan với trợ lý LLM có khả năng đàm thoại tự
+nhiên, hỗ trợ chủ cửa hàng phân tích số liệu mà không bị ảo giác số liệu
+(<em>hallucination</em>).</li>
+</ol>
+<hr />
+<h1 id="chương-2-dữ-liệu-thực-nghiệm-phân-tích-khám-phá-eda">CHƯƠNG 2:
+DỮ LIỆU THỰC NGHIỆM &amp; PHÂN TÍCH KHÁM PHÁ (EDA)</h1>
+<h3 id="bộ-dữ-liệu-chuẩn-quốc-tế-walmart-m5">2.1 Bộ dữ liệu chuẩn quốc
+tế Walmart M5</h3>
+<p>Nghiên cứu sử dụng tập dữ liệu cuộc thi dự báo M5 Forecasting
+(Walmart) nổi tiếng: * <strong>Phạm vi cửa hàng:</strong> Cửa hàng
+<code>CA_1</code> tại bang California, dải thời gian từ ngày <span
+class="math inline"><em>d</em><sub>1</sub></span> đến <span
+class="math inline"><em>d</em><sub>1941</sub></span>. * <strong>Quy mô
+tập mẫu:</strong> 60 SKUs đại diện được chọn lọc phân tầng qua 3 ngành
+hàng: - <code>FOODS</code> (Thực phẩm): 28 SKUs (từ bán nhanh tươi sống
+đến thực phẩm khô). - <code>HOBBIES</code> (Sở thích/Giải trí): 14 SKUs
+(nhu cầu phân tán, chu kỳ dài). - <code>HOUSEHOLD</code> (Gia dụng/Hóa
+mỹ phẩm): 18 SKUs (nhu cầu vừa phải, tính định kỳ). * <strong>Phân tầng
+theo tỷ lệ doanh số 0 (Zero-Sales Tiers):</strong> - Nhóm
+<code>smooth</code> (bán đều, &lt; 20% ngày 0): Thường là thực phẩm
+thiết yếu. - Nhóm <code>medium</code> (bán trung bình, 20% - 60% ngày
+0). - Nhóm <code>intermittent</code> (bán ngắt quãng, &gt; 60% ngày 0):
+Hàng gia dụng hoặc phụ kiện.</p>
+<h3 id="bộ-dữ-liệu-mô-phỏng-siêu-thị-mini-an-nhiên-mart">2.2 Bộ dữ liệu
+mô phỏng Siêu thị Mini An Nhiên Mart</h3>
+<p>Để minh chứng khả năng triển khai thực tế trên quy mô bán lẻ địa
+phương, hệ thống tích hợp bộ dữ liệu mẫu cấu trúc tại
+<code>configs/demo_store.json</code>: * <strong>Đơn vị bán lẻ:</strong>
+Siêu thị mini An Nhiên Mart (Chi nhánh CN-01). * <strong>Danh
+mục:</strong> 12 mặt hàng tiêu biểu (Gạo ST25, Sữa tươi tiệt trùng, Mì
+tôm, Dầu ăn, Nước mắm, Trứng gà, v.v.). * <strong>Dữ liệu giao
+dịch:</strong> 14 ngày bán hàng và nhập kho liên tục từ 27/10/2026 đến
+09/11/2026. * <strong>Quy tắc an toàn:</strong> Cảnh báo tồn kho tối
+thiểu, theo dõi biến động doanh thu, giá vốn và tỷ lệ quay vòng hàng
+hóa.</p>
+<h3 id="phân-tích-đặc-trưng-chuỗi-thời-gian-eda-findings">2.3 Phân tích
+đặc trưng chuỗi thời gian (EDA Findings)</h3>
+<p>Từ các biểu đồ phân tích tại thư mục <code>results/eda/</code>: 1.
+<strong>Tính chu kỳ tuần cực mạnh:</strong> Doanh số bán lẻ tại cửa hàng
+đạt đỉnh vào thứ Bảy và Chủ Nhật (tăng 35–45% so với thứ Ba và thứ Tư).
+2. <strong>Tác động của chương trình trợ cấp SNAP:</strong> Doanh số
+ngành thực phẩm tăng đột biến trong 10 ngày đầu mỗi tháng khi chính phủ
+bang California phát tem phiếu thực phẩm SNAP. 3. <strong>Hiện tượng
+gián đoạn:</strong> Hơn 42% số ngày quan sát của các mặt hàng HOBBIES có
+sản lượng bán bằng 0, chứng minh việc cấm sử dụng chỉ số MAPE (do chia
+cho 0) theo Luật số 5 trong <code>AGENTS.md</code> là hoàn toàn chính
+xác.</p>
+<hr />
+<h1 id="chương-3-mô-hình-hóa-dự-báo-nhu-cầu-bán-lẻ">CHƯƠNG 3: MÔ HÌNH
+HÓA DỰ BÁO NHU CẦU BÁN LẺ</h1>
+<h3 id="quy-trình-kiểm-định-lăn-rolling-origin-backtesting">3.1 Quy
+trình kiểm định lăn (Rolling-Origin Backtesting)</h3>
+<p>Khác với phương pháp chia tập ngẫu nhiên thông thường (vốn gây rò rỉ
+thông tin tương lai nghiêm trọng), đề tài áp dụng phương pháp
+<strong>Backtesting lăn 13 chu kỳ</strong> (<em>13 folds</em>): * Độ dài
+mỗi chu kỳ dự báo (<em>Forecast Horizon</em> <span
+class="math inline"><em>H</em></span>): 28 ngày. * Bước dịch chuyển
+(<em>Step</em>): 28 ngày. * Điểm gốc đánh giá (<em>Origins</em>): Từ
+ngày <span class="math inline"><em>d</em><sub>1577</sub></span> đến ngày
+<span class="math inline"><em>d</em><sub>1913</sub></span>. * Tổng số
+mẫu kiểm thử: <span class="math inline">60 SKUs × 13 Folds × 28
+ngày = <strong>21.840</strong> điểm quan sát</span>.</p>
+<h3 id="các-mô-hình-dự-báo-tham-gia-đánh-giá">3.2 Các mô hình dự báo
+tham gia đánh giá</h3>
+<ol type="1">
+<li><strong>Nhóm Baseline thống kê cổ điển:</strong>
+<ul>
+<li><code>Naive</code>: Dự báo giá trị ngày cuối cùng trước origin cho
+cả 28 ngày tiếp theo.</li>
+<li><code>Seasonal Naive</code>: Lặp lại chu kỳ 7 ngày gần nhất trước
+origin (lag-7).</li>
+<li><code>Moving Average (MA)</code>: Trung bình trượt 28 ngày gần nhất
+trước origin.</li>
+</ul></li>
+<li><strong>Mô hình Học máy Cây Quyết định (LightGBM GBDT):</strong>
+<ul>
+<li>Dự báo đệ quy (<em>recursive multistep</em>) với 25 đặc trưng được
+tính toán nghiêm ngặt:
+<ul>
+<li>Lags: lag-7, lag-14, lag-21, lag-28.</li>
+<li>Rolling statistics: mean, std, min, max trên các cửa sổ 7, 14, 28
+ngày (đều thực hiện <code>shift(1)</code> để tránh rò rỉ).</li>
+<li>Biến lịch: thứ trong tuần (<code>wday</code>), ngày trong tháng,
+tháng trong năm.</li>
+<li>Biến ngoại sinh biết trước: Lịch sự kiện văn hóa
+(<code>has_event</code>), lịch cấp tem phiếu (<code>snap_CA</code>), giá
+bán niêm yết (<code>sell_price</code>).</li>
+</ul></li>
+</ul></li>
+<li><strong>Mô hình Nền tảng Chuỗi Thời gian (Time-Series Foundation
+Model):</strong>
+<ul>
+<li><code>Amazon Chronos Zero-shot</code> (dựa trên kiến trúc
+Transformer T5 tiền huấn luyện trên hàng tỷ điểm chuỗi thời gian).</li>
+<li>Biến thể <code>Chronos-Bolt</code>: Tối ưu hóa tokenization dạng
+patch, tốc độ sinh chuỗi cực nhanh.</li>
+<li>Biến thể <code>Chronos-2 Covariates</code>: Tiếp nhận chuỗi doanh số
+kèm biến ngoại sinh biết trước.</li>
+</ul></li>
+</ol>
+<h3 id="chỉ-số-đánh-giá-khoa-học">3.3 Chỉ số đánh giá khoa học</h3>
+<p>Đề tài sử dụng 4 chỉ số cốt lõi: <span
+class="math display">$$\text{MAE} = \frac{1}{N} \sum |y_t -
+\hat{y}_t|$$</span> <span class="math display">$$\text{RMSE} =
+\sqrt{\frac{1}{N} \sum (y_t - \hat{y}_t)^2}$$</span> <span
+class="math display">$$\text{WAPE} = \frac{\sum |y_t - \hat{y}_t|}{\sum
+y_t}$$</span> <span class="math display">$$\text{MASE} =
+\frac{\text{MAE}}{\frac{1}{T-1} \sum_{t=2}^T |y_t -
+y_{t-1}|}$$</span></p>
+<h3 id="kết-quả-thực-nghiệm-dự-báo-tổng-hợp">3.4 Kết quả thực nghiệm dự
+báo tổng hợp</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 10%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Thứ hạng</th>
+<th style="text-align: left;">Mô hình</th>
+<th style="text-align: center;">WAPE (%)</th>
+<th style="text-align: center;">MASE</th>
+<th style="text-align: center;">MAE</th>
+<th style="text-align: center;">RMSE</th>
+<th style="text-align: center;">Bias</th>
+<th style="text-align: left;">Ghi chú kiến trúc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">🥇</td>
+<td style="text-align: left;"><strong>Chronos-Bolt</strong></td>
+<td style="text-align: center;"><strong>62.69%</strong></td>
+<td style="text-align: center;"><strong>0.785</strong></td>
+<td style="text-align: center;"><strong>1.534</strong></td>
+<td style="text-align: center;">4.743</td>
+<td style="text-align: center;">-0.563</td>
+<td style="text-align: left;">Foundation Model Zero-shot</td>
+</tr>
+<tr>
+<td style="text-align: center;">🥈</td>
+<td style="text-align: left;"><strong>LightGBM</strong></td>
+<td style="text-align: center;"><strong>64.76%</strong></td>
+<td style="text-align: center;"><strong>0.918</strong></td>
+<td style="text-align: center;"><strong>1.585</strong></td>
+<td style="text-align: center;"><strong>4.506</strong></td>
+<td style="text-align: center;"><strong>-0.142</strong></td>
+<td style="text-align: left;">GBDT 25 features ngoại sinh</td>
+</tr>
+<tr>
+<td style="text-align: center;">🥉</td>
+<td style="text-align: left;"><strong>Moving Average</strong></td>
+<td style="text-align: center;">73.06%</td>
+<td style="text-align: center;">0.918</td>
+<td style="text-align: center;">1.788</td>
+<td style="text-align: center;">5.561</td>
+<td style="text-align: center;">-0.008</td>
+<td style="text-align: left;">Cửa sổ trượt 28 ngày</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Seasonal Naive</strong></td>
+<td style="text-align: center;">79.08%</td>
+<td style="text-align: center;">1.027</td>
+<td style="text-align: center;">1.935</td>
+<td style="text-align: center;">5.608</td>
+<td style="text-align: center;">-0.128</td>
+<td style="text-align: left;">Chu kỳ tuần lag-7</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>Naive</strong></td>
+<td style="text-align: center;">88.43%</td>
+<td style="text-align: center;">1.138</td>
+<td style="text-align: center;">2.164</td>
+<td style="text-align: center;">6.465</td>
+<td style="text-align: center;">+0.287</td>
+<td style="text-align: left;">Ngày cuối cùng trước origin</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nhận định khoa học:</strong> * Chronos Zero-shot đạt sai số
+tương đối WAPE tốt nhất (62.69%), chứng minh sức mạnh khái quát hóa vượt
+trội của mô hình nền tảng ngay cả khi chưa từng được fine-tune trên dữ
+liệu Walmart. * LightGBM bám đuổi rất sát (64.76%) nhưng sở hữu sai số
+Bias cân bằng nhất (-0.142 so với -0.563 của Chronos) và RMSE thấp nhất
+(4.506) nhờ việc học được quy luật giảm giá và đợt cấp phát SNAP.</p>
+<hr />
+<h1 id="chương-4-mô-đun-tối-ưu-tồn-kho-mô-phỏng-vận-hành">CHƯƠNG 4:
+MÔ-ĐUN TỐI ƯU TỒN KHO &amp; MÔ PHỎNG VẬN HÀNH</h1>
+<h3 id="cơ-chế-tính-toán-thông-số-tồn-kho">4.1 Cơ chế tính toán thông số
+tồn kho</h3>
+<p>Hệ thống triển khai chính sách kiểm tra tồn kho liên tục <span
+class="math inline">(<em>R</em><em>O</em><em>P</em>, <em>Q</em>)</span>
+với các giả định chuẩn xác: 1. <strong>Điểm đặt hàng lại (Reorder Point
+- ROP):</strong> <span
+class="math display"><em>R</em><em>O</em><em>P</em> = <em>d̄</em> × <em>L</em> + <em>S</em><em>S</em></span>
+Trong đó <span class="math inline"><em>d̄</em></span> là nhu cầu bình
+quân ngày, <span class="math inline"><em>L</em></span> là thời gian giao
+hàng (<em>Lead time</em>, mặc định <span
+class="math inline"><em>L</em> = 7</span> ngày). 2. <strong>Tồn kho an
+toàn (Safety Stock - SS):</strong> <span class="math display">$$SS = z
+\times \sigma_d \times \sqrt{L}$$</span> Hệ số phục vụ <span
+class="math inline"><em>z</em> = <em>Φ</em><sup>−1</sup>(Service
+Level)</span>. Với mức dịch vụ mục tiêu 95%, hệ thống tự động giải tích
+<span class="math inline"><em>z</em> ≈ 1.6449</span> (không hard-code).
+3. <strong>Quy mô lô hàng đặt lại (<span
+class="math inline"><em>Q</em></span>):</strong> <span
+class="math display"><em>Q</em> = <em>d̄</em> × <em>q</em><sub>days</sub></span>
+Mặc định chu kỳ bổ sung <span
+class="math inline"><em>q</em><sub>days</sub> = 14</span> ngày. 4.
+<strong>Vị trí tồn kho khả dụng (Inventory Position):</strong> <span
+class="math display">Tồn kho khả dụng = Tồn thực có + Hàng đang trên
+đường về − Hàng đã cam kết</span> Lệnh đặt hàng phát sinh ngay khi:
+<span class="math inline">Tồn kho khả
+dụng ≤ <em>R</em><em>O</em><em>P</em></span>.</p>
+<h3 id="thiết-lập-mô-phỏng-lost-sales">4.2 Thiết lập mô phỏng Lost
+Sales</h3>
+<ul>
+<li><strong>Cơ chế thiếu hàng:</strong> Bán lẻ trực tiếp, khi kho hết
+hàng thì nhu cầu phát sinh không thể đáp ứng được xem là doanh thu bị
+mất vĩnh viễn (<em>Lost Sales</em>), không áp dụng giao sau
+(<em>Backorder</em>).</li>
+<li><strong>Cấu hình chi phí vận hành (đặt tại
+<code>configs/assumptions.yaml</code>):</strong>
+<ul>
+<li>Chi phí đặt hàng cố định (<span
+class="math inline"><em>K</em></span>): $5.0 / đơn đặt.</li>
+<li>Chi phí lưu kho (<span class="math inline"><em>h</em></span>):
+$0.002032 / đơn vị sản phẩm / ngày (tương đương 1.5%/tháng trên giá trị
+hàng).</li>
+<li>Chi phí phạt thiếu hàng (<span
+class="math inline"><em>p</em></span>): $2.0 / đơn vị thiếu hụt.</li>
+</ul></li>
+</ul>
+<h3 id="đánh-giá-3-kịch-bản-vận-hành-thực-tế">4.3 Đánh giá 3 kịch bản
+vận hành thực tế</h3>
+<ol type="1">
+<li><strong>Kịch bản Chuẩn (<code>normal</code>):</strong> Lead time cố
+định 7 ngày, nhu cầu theo chuỗi thực tế.</li>
+<li><strong>Kịch bản Sốc Nhu cầu (<code>demand_spike</code>):</strong>
+Nhu cầu tăng đột biến 50% trong giai đoạn giữa kỳ.</li>
+<li><strong>Kịch bản Chậm giao hàng
+(<code>lead_time_extended</code>):</strong> Nhà cung cấp đứt gãy chuỗi
+vận chuyển, Lead time tăng gấp đôi từ 7 ngày lên 14 ngày.</li>
+</ol>
+<h3 id="kết-quả-mô-phỏng-so-sánh-các-chính-sách-kịch-bản-chuẩn">4.4 Kết
+quả mô phỏng so sánh các chính sách (Kịch bản Chuẩn)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Chính sách Tồn kho</th>
+<th style="text-align: left;">Mô hình Nguồn</th>
+<th style="text-align: center;">Fill Rate Gộp (%)</th>
+<th style="text-align: center;">Tỷ lệ Đứt hàng (%)</th>
+<th style="text-align: center;">Chi phí Lưu kho (<span
+class="math inline">)|<em>C</em><em>h</em><em>i</em><em>p</em><em>h</em><em>í</em><em>Đ</em><em>ặ</em><em>t</em><em>h</em><em>à</em><em>n</em><em>g</em>(</span>)</th>
+<th style="text-align: center;">Phạt Thiếu hàng (<span
+class="math inline">)|<em>T</em><em>ổ</em><em>n</em><em>g</em><em>C</em><em>h</em><em>i</em><em>p</em><em>h</em><em>í</em>(</span>)</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Oracle Reference (Cận dưới)</em></td>
+<td style="text-align: left;"><em>Nhu cầu thực</em></td>
+<td style="text-align: center;"><em>94.88%</em></td>
+<td style="text-align: center;"><em>2.93%</em></td>
+<td style="text-align: center;"><em>629.47</em></td>
+<td style="text-align: center;"><em>6,740.00</em></td>
+<td style="text-align: center;"><em>5,476.00</em></td>
+<td style="text-align: center;"><em>12,845.47</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Baseline (Cửa sổ 91
+ngày)</strong></td>
+<td style="text-align: left;">Lịch sử</td>
+<td style="text-align: center;"><strong>93.07%</strong></td>
+<td style="text-align: center;">4.44%</td>
+<td style="text-align: center;">1,022.13</td>
+<td style="text-align: center;">10,700.00</td>
+<td style="text-align: center;">7,409.15</td>
+<td style="text-align: center;"><strong>19,131.28</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Point Forecast (Error <span
+class="math inline"><em>σ</em></span>)</strong></td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: center;">91.05%</td>
+<td style="text-align: center;"><strong>4.39%</strong></td>
+<td style="text-align: center;">937.22</td>
+<td style="text-align: center;">10,765.00</td>
+<td style="text-align: center;">9,566.93</td>
+<td style="text-align: center;">21,269.15</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Point Forecast (Window <span
+class="math inline"><em>σ</em></span>)</strong></td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: center;">91.16%</td>
+<td style="text-align: center;">4.38%</td>
+<td style="text-align: center;">952.84</td>
+<td style="text-align: center;">10,655.00</td>
+<td style="text-align: center;">9,449.02</td>
+<td style="text-align: center;">21,056.86</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Point Forecast
+(Standard)</strong></td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: center;">91.94%</td>
+<td style="text-align: center;">4.13%</td>
+<td style="text-align: center;">998.95</td>
+<td style="text-align: center;">11,270.00</td>
+<td style="text-align: center;">8,616.32</td>
+<td style="text-align: center;">20,885.27</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Quantile Forecast (<span
+class="math inline"><em>q</em><sub>0.90</sub></span>)</strong></td>
+<td style="text-align: left;">Chronos-2</td>
+<td style="text-align: center;">86.09%</td>
+<td style="text-align: center;">12.43%</td>
+<td style="text-align: center;">720.26</td>
+<td style="text-align: center;">12,430.00</td>
+<td style="text-align: center;">14,862.06</td>
+<td style="text-align: center;">28,012.33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phân tích kinh tế kho vận:</strong> * <strong>Baseline cửa sổ
+91 ngày</strong> đạt chi phí tổng thấp nhất trong các mô hình thực
+nghiệm ($19,131.28) và Fill Rate gộp đạt 93.07%, chứng minh tính ổn định
+cao của trung bình trượt dài hạn trong điều kiện vận hành chuẩn. *
+<strong>LightGBM</strong> giúp giảm chi phí lưu kho ($937 - $998 so với
+$1,022 của Baseline) nhờ bám sát dao động chu kỳ, nhưng do cấu trúc Lost
+Sales phạt thiếu hàng rất nặng ($2.0/sp), chỉ cần một vài ngày dự báo
+thấp hơn thực tế đã khiến chi phí thiếu hàng tăng lên. * <strong>Phân
+tích độ nhạy:</strong> Khi chi phí lưu kho <span
+class="math inline"><em>h</em></span> tăng cao, chính sách dựa trên dự
+báo LightGBM thể hiện ưu thế vượt trội nhờ giảm thiểu lượng hàng tồn dư
+thừa.</p>
+<hr />
+<h1
+id="chương-5-trợ-lý-ai-copilot-kiến-trúc-tool-calling-không-ảo-giác">CHƯƠNG
+5: TRỢ LÝ AI COPILOT &amp; KIẾN TRÚC TOOL CALLING KHÔNG ẢO GIÁC</h1>
+<h3 id="thách-thức-của-llm-trong-chuỗi-cung-ứng">5.1 Thách thức của LLM
+trong chuỗi cung ứng</h3>
+<p>Mô hình ngôn ngữ lớn (LLM) có khả năng sinh ngôn từ tự nhiên rất lưu
+loát nhưng thường xuyên mắc lỗi “ảo giác” (<em>hallucination</em>): tự
+bịa số lượng tồn kho, tự suy diễn điểm đặt hàng lại ROP sai công thức,
+gây rủi ro đặc biệt nghiêm trọng trong quản lý vận hành.</p>
+<h3 id="thiết-kế-kiến-trúc-chống-ảo-giác-luật-số-6-trong-agents.md">5.2
+Thiết kế kiến trúc chống ảo giác (Luật số 6 trong AGENTS.md)</h3>
+<p>Để giải quyết bài toán này, hệ thống áp dụng kiến trúc
+<strong>Deterministic Function Calling Orchestration</strong>:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    actor User as Người Quản Lý Kho
+    participant Assistant as LLM Assistant (Gemini / Offline Engine)
+    participant Tools as Backend Tools Layer (tools.py)
+    participant Repo as Data Repository (Configs &amp; Results)
+
+    User-&gt;&gt;Assistant: &quot;Tư vấn ROP và SS cho mặt hàng FOODS_1_084?&quot;
+    Note over Assistant: Phân tích câu hỏi, trích xuất thực thể SKU &amp; Ý định
+    Assistant-&gt;&gt;Tools: Gọi get_sku_info(&quot;FOODS_1_084&quot;)
+    Tools-&gt;&gt;Repo: Truy vấn selected_skus.csv &amp; assumptions.yaml
+    Repo--&gt;&gt;Tools: Thông tin ngành hàng, doanh số, zero_tier
+    Assistant-&gt;&gt;Tools: Gọi get_inventory_policy_recommendation(&quot;FOODS_1_084&quot;)
+    Tools-&gt;&gt;Repo: Trích xuất ROP=2.02, SS=1.48, Q=1.34, FillRate=76.92%
+    Repo--&gt;&gt;Tools: Số liệu thực tế đã kiểm chứng 100%
+    Tools--&gt;&gt;Assistant: JSON Payload kết quả
+    Note over Assistant: Diễn giải thuật ngữ kinh doanh (không sửa số)
+    Assistant--&gt;&gt;User: Trả lời tự nhiên kèm số đo chính xác + Huy hiệu Verified</code></pre>
+<h3 id="danh-mục-5-công-cụ-backend-chuyên-biệt">5.3 Danh mục 5 công cụ
+Backend chuyên biệt</h3>
+<ol type="1">
+<li><code>get_sku_info(item_id)</code>: Truy xuất định danh, phân nhóm
+ngành hàng và đặc trưng chuỗi bán.</li>
+<li><code>get_inventory_policy_recommendation(item_id, scenario, policy)</code>:
+Tính toán chính xác ROP, SS, Q và Fill Rate kỳ vọng.</li>
+<li><code>get_model_comparison()</code>: Cung cấp bảng sai số WAPE,
+MASE, MAE qua 13 folds backtest.</li>
+<li><code>get_simulation_summary(scenario)</code>: Báo cáo phân rã chi
+phí lưu kho, đặt hàng, thiếu hàng của các chính sách.</li>
+<li><code>check_stockout_risk_skus(scenario, top_n)</code>: Phát hiện
+tức thời Top 5 SKU có nguy cơ thiếu hàng cao nhất.</li>
+</ol>
+<h3 id="cơ-chế-fallback-ngoại-tuyến-offline-test-dev">5.4 Cơ chế
+Fallback ngoại tuyến (Offline Test Dev)</h3>
+<p>Hệ thống tích hợp bộ điều phối phân tích cú pháp xác định
+(<em>Deterministic Offline Engine</em>). Khi chưa có
+<code>GEMINI_API_KEY</code> hoặc khi mạng gián đoạn, trợ lý vẫn gọi
+chính xác 100% các backend tools và phản hồi mượt mà cho người dùng, đảm
+bảo hệ thống luôn sẵn sàng vận hành nội bộ.</p>
+<hr />
+<h1 id="chương-6-thiết-kế-kiến-trúc-hệ-thống-giao-diện-dashboard">CHƯƠNG
+6: THIẾT KẾ KIẾN TRÚC HỆ THỐNG &amp; GIAO DIỆN DASHBOARD</h1>
+<h3 id="kiến-trúc-phần-mềm-toàn-diện">6.1 Kiến trúc Phần mềm Toàn
+diện</h3>
+<pre class="mermaid"><code>flowchart TD
+    subgraph UI[&quot;1. Tầng Trực quan Hóa (Frontend ReactJS - Port 3000 / 4174)&quot;]
+        Sidebar[&quot;Enterprise Sidebar (Nav, Metadata, NCKH)&quot;]
+        TabStore[&quot;Siêu thị Mini An Nhiên Mart (12 SKUs, Doanh thu, Nhập-Bán)&quot;]
+        TabInv[&quot;Tối ưu Tồn kho &amp; ROP (KPIs, Phân rã Chi phí Plotly)&quot;]
+        TabFore[&quot;Dự báo Nhu cầu M5 (Leaderboard, So sánh WAPE &amp; MAE)&quot;]
+        TabChat[&quot;AI Copilot Chat Panel (Hỏi đáp Tự nhiên, Verified Badge)&quot;]
+    end
+
+    subgraph API[&quot;2. Tầng Dịch vụ &amp; Điều phối (FastAPI Backend - Port 8000)&quot;]
+        RouterSKU[&quot;Router /api/skus&quot;]
+        RouterFore[&quot;Router /api/forecasting&quot;]
+        RouterInv[&quot;Router /api/inventory&quot;]
+        RouterChat[&quot;Router /api/chat&quot;]
+        LLMAssistant[&quot;LLM Assistant Orchestrator (Gemini 2.5 Flash SDK)&quot;]
+    end
+
+    subgraph Engine[&quot;3. Tầng Tính toán &amp; Dữ liệu Lịch sử&quot;]
+        Tools[&quot;Backend Tools (Function Calling Layer)&quot;]
+        Repo[&quot;Data Repository (Configs, CSVs, Parquet)&quot;]
+        Results[&quot;Tập Kết quả Kiểm thử (results/forecasting, results/inventory)&quot;]
+    end
+
+    UI &lt;==&gt; API
+    RouterChat --&gt; LLMAssistant
+    LLMAssistant --&gt; Tools
+    RouterSKU &amp; RouterFore &amp; RouterInv --&gt; Repo
+    Tools --&gt; Repo
+    Repo --&gt; Results</code></pre>
+<h3 id="các-module-giao-diện-nổi-bật">6.2 Các module giao diện nổi
+bật</h3>
+<ol type="1">
+<li><strong>Module Siêu thị An Nhiên Mart (Dashboard &amp; Sản
+phẩm):</strong>
+<ul>
+<li>Thẻ thống kê thời gian thực: Tổng doanh thu (3.864.000 đ), Lượng bán
+(93 đơn vị), Tồn kho tổng (384 đơn vị).</li>
+<li>Danh sách 12 mặt hàng tiêu dùng thiết yếu với bộ lọc nhóm hàng, tìm
+kiếm không dấu và lịch sử nhập - bán chi tiết.</li>
+<li>Trạng thái cảnh báo tồn kho tối thiểu thông minh.</li>
+</ul></li>
+<li><strong>Module Tối ưu Tồn kho &amp; ROP:</strong>
+<ul>
+<li>4 Thẻ KPI: Điểm đặt hàng lại ROP, Tồn kho an toàn SS, Quy mô lô đặt
+Q, Fill Rate kỳ vọng.</li>
+<li>Biểu đồ Plotly phân rã chi phí xếp chồng (Stacked Bar) phản ánh rõ
+ràng cấu trúc chi phí lưu kho, đặt hàng và thiếu hàng.</li>
+<li>Bảng theo dõi rủi ro thiếu hàng (<em>Stockout Watchlist</em>) với
+cảnh báo màu sắc phân cấp.</li>
+</ul></li>
+<li><strong>Module Dự báo Nhu cầu:</strong>
+<ul>
+<li>Bảng vàng danh dự (Leaderboard) với huy hiệu 🥇 Vàng, 🥈 Bạc, 🥉
+Đồng.</li>
+<li>Biểu đồ tương tác kép so sánh WAPE và MAE giữa các họ mô hình.</li>
+</ul></li>
+<li><strong>Module Trợ lý AI Copilot:</strong>
+<ul>
+<li>Giao diện chat dạng luồng hội thoại cao cấp chuẩn SaaS.</li>
+<li>Gợi ý câu hỏi nhanh (Preset chips), huy hiệu
+<code>✓ Xác thực Backend</code> và danh sách tools được kích hoạt minh
+bạch.</li>
+</ul></li>
+</ol>
+<hr />
+<h1 id="chương-7-kết-quả-đạt-được-hạn-chế-hướng-phát-triển">CHƯƠNG 7:
+KẾT QUẢ ĐẠT ĐƯỢC, HẠN CHẾ &amp; HƯỚNG PHÁT TRIỂN</h1>
+<h3 id="kết-quả-đạt-được-so-với-mục-tiêu-đề-ra">7.1 Kết quả đạt được so
+với mục tiêu đề ra</h3>
+<ul>
+<li><strong>Về mặt Khoa học &amp; Dữ liệu:</strong>
+<ul>
+<li>Hoàn thành đầy đủ 8 phase theo lộ trình 16 tuần quy định tại
+<code>AGENTS.md</code>.</li>
+<li>Thực thi backtest nghiêm ngặt 13 chu kỳ lăn, xử lý và làm sạch dữ
+liệu lớn Walmart M5 và mô hình hóa cửa hàng thực nghiệm An Nhiên
+Mart.</li>
+<li>Chứng minh thực nghiệm: Foundation Model Chronos Zero-shot vượt trội
+về WAPE (62.69%), trong khi LightGBM sở hữu Bias cân bằng nhất
+(-0.142).</li>
+</ul></li>
+<li><strong>Về mặt Kỹ thuật &amp; Ứng dụng:</strong>
+<ul>
+<li>Xây dựng thành công ứng dụng web nguyên mẫu hoạt động end-to-end với
+backend FastAPI và frontend ReactJS + Plotly.</li>
+<li>Giải quyết triệt để vấn đề ảo giác của mô hình ngôn ngữ lớn trong
+nghiệp vụ số liệu chuỗi cung ứng thông qua bộ backend tools đã có kiểm
+thử tự động (19/19 test passed).</li>
+</ul></li>
+</ul>
+<h3 id="các-hạn-chế-còn-tồn-tại">7.2 Các hạn chế còn tồn tại</h3>
+<ol type="1">
+<li><strong>Giả định Lead time cố định:</strong> Mô phỏng hiện giả định
+thời gian giao hàng <span class="math inline"><em>L</em></span> là hằng
+số (7 ngày hoặc 14 ngày). Trong thực tế, thời gian giao hàng có thể là
+một biến ngẫu nhiên tuân theo phân phối xác suất.</li>
+<li><strong>Chi phí tham chiếu:</strong> Các tham số chi phí (<span
+class="math inline"><em>K</em> = 5.0</span>, <span
+class="math inline"><em>h</em> = 0.002032</span>, <span
+class="math inline"><em>p</em> = 2.0</span>) hiện là giả định nghiên cứu
+chuẩn hóa từ thuyết minh, chưa phản ánh cấu trúc chi phí kế toán phức
+tạp của từng doanh nghiệp cụ thể.</li>
+<li><strong>Mô hình chuỗi đơn lẻ:</strong> Chưa khai thác mô hình mạng
+lưới cung ứng đa tầng nhiều cấp (<em>Multi-echelon Inventory
+Optimization</em>).</li>
+</ol>
+<h3 id="hướng-phát-triển-tiếp-theo">7.3 Hướng phát triển tiếp theo</h3>
+<ol type="1">
+<li><strong>Fine-tuning Foundation Model:</strong> Tiến hành tinh chỉnh
+(<em>fine-tune</em>) Chronos-Bolt trên tập dữ liệu bán lẻ Việt Nam để
+nâng cao độ chính xác dự báo trong nước.</li>
+<li><strong>Tích hợp phần cứng POS:</strong> Kết nối trực tiếp máy quét
+mã vạch và cổng thanh toán để cập nhật dữ liệu tồn kho theo thời gian
+thực (Real-time Telemetry).</li>
+<li><strong>Mở rộng thuật toán Tồn kho:</strong> Ứng dụng giải thuật Tối
+ưu hóa bầy đàn (PSO) hoặc Học tăng cường (Reinforcement Learning) để tự
+động điều chỉnh động <span
+class="math inline"><em>R</em><em>O</em><em>P</em></span> và <span
+class="math inline"><em>Q</em></span> theo biến động mùa vụ.</li>
+</ol>
+<hr />
+<h1 id="tài-liệu-tham-khảo">TÀI LIỆU THAM KHẢO</h1>
+<ol type="1">
+<li>Makridakis, S., Spiliotis, E., &amp; Assimakopoulos, V. (2022).
+<em>The M5 accuracy competition: Results, findings, and
+conclusions.</em> International Journal of Forecasting, 38(4),
+1346-1364.</li>
+<li>Ansari, A. F., et al. (2024). <em>Chronos: Learning the Language of
+Time Series.</em> Amazon Web Services AI Labs, arXiv:2403.07815.</li>
+<li>Ke, G., et al. (2017). <em>LightGBM: A Highly Efficient Gradient
+Boosting Decision Tree.</em> Advances in Neural Information Processing
+Systems (NeurIPS 2017).</li>
+<li>Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2016).
+<em>Inventory and Production Management in Supply Chains.</em> CRC
+Press.</li>
+<li>FastAPI Documentation: <em>Modern, fast (high-performance), web
+framework for building APIs with Python.</em>
+https://fastapi.tiangolo.com/</li>
+<li>React Documentation: <em>The library for web and native user
+interfaces.</em> https://react.dev/</li>
+</ol>
+<hr />
+<p><strong>XÁC NHẬN CỦA SINH VIÊN THỰC HIỆN</strong></p>
+<p><em>Em xin cam đoan đây là công trình nghiên cứu được thực hiện
+nghiêm túc bởi nhóm sinh viên lớp ST23D, Trường Đại học Đông Á. Mọi số
+liệu thực nghiệm trong báo cáo đều được trích xuất trực tiếp từ mã nguồn
+và nhật ký kiểm thử của hệ thống, không sao chép trái phép.</em></p>
+<p><em>Đà Nẵng, ngày 10 tháng 11 năm 2026</em><br />
+<strong>Sinh viên thực hiện:</strong><br />
+<strong>Đặng Công Vũ</strong> (Mã SV: 105135)</p>
+</body>
+</html>

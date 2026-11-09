@@ -83,3 +83,16 @@ Trong quá trình tiền xử lý, toàn bộ 3.049 SKU tại cửa hàng `CA_1`
 3. Kaggle, [thảo luận về mô tả dữ liệu M5](https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/134910) — trường calendar, giá tuần và cấu trúc sales.
 4. Makridakis et al., [M5 accuracy competition: Results, findings, and conclusions](https://doi.org/10.1016/j.ijforecast.2021.11.013) — bối cảnh và quy mô chuỗi của cuộc thi.
 5. Makridakis et al., [Product sales probabilistic forecasting: An empirical evaluation using the M5 competition data](https://doi.org/10.1016/j.ijpe.2021.108237) — thảo luận đặc tính nhu cầu gián đoạn và các chuỗi bán hàng ở cấp sản phẩm–cửa hàng.
+
+## Dữ liệu cửa hàng demo — tách biệt với M5
+
+- File: `configs/demo_store.json`.
+- Nguồn: dữ liệu tổng hợp tự dựng cho giao diện siêu thị mini An Nhiên Mart; không lấy từ giao dịch doanh nghiệp, không đại diện mặt hàng thực của M5.
+- Giấy phép cho fixture tự dựng: CC0-1.0.
+- Phạm vi: 12 sản phẩm, 4 ngành hàng, từ 27/10/2026 đến 09/11/2026; 168 dòng bán hàng tổng hợp theo ngày và 24 dòng nhập kho.
+- Đơn vị: VNĐ; số lượng theo đơn vị bán của mỗi mặt hàng. Tổng số đơn vị giữa các mặt hàng không phải trọng lượng hoặc thể tích.
+- Tồn kho tính từ tồn đầu kỳ + nhập kho − lượng bán; doanh thu tính từ các dòng bán hàng, không gồm nhập kho. Giá trị tồn dùng giá vốn cố định của fixture.
+- Mức tồn tối thiểu cấu hình cho từng mặt hàng chỉ minh họa cảnh báo quản lý, không phải ROP hoặc tồn an toàn được mô hình dự báo.
+- Không dùng fixture để báo cáo chất lượng mô hình hoặc hiệu quả tối ưu tồn kho. Các mô-đun dự báo, mô phỏng và trợ lý nghiên cứu tiếp tục sử dụng backend M5 riêng.
+- Bản demo hiện chỉ xem; không ghi nhận đơn bán, phiếu nhập hay thay đổi dữ liệu vào DB. Bộ lọc và lựa chọn kỳ báo cáo hoạt động trong trình duyệt.
+- Chạy kiểm tra tính nhất quán: `node frontend/src/demo/store.test.mjs`.

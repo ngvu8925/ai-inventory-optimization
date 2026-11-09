@@ -1,43 +1,8 @@
 import React from 'react'
-import { CheckCircle2, AlertTriangle, ExternalLink, Activity } from 'lucide-react'
+import { Store } from 'lucide-react'
 
 export default function Topbar({ activeTab, isConnected }) {
-  const tabTitles = {
-    inventory: 'Tối ưu Tồn kho & Mô phỏng Vận hành Chuỗi cung ứng',
-    forecasting: 'Báo cáo Kiểm thử Dự báo Chuỗi thời gian (Rolling-Origin 13 Folds)',
-    chat: 'Trợ lý Trí tuệ Nhân tạo Phân tích Kho & Q&A Tự nhiên',
-  }
-
-  return (
-    <header className="topbar">
-      <div className="topbar-breadcrumbs">
-        <span>InvOpt Platform</span>
-        <span>/</span>
-        <strong>{tabTitles[activeTab]}</strong>
-      </div>
-
-      <div className="topbar-actions">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#94a3b8' }}>
-          <Activity size={14} style={{ color: '#38bdf8' }} />
-          <span>Mục tiêu SL: <strong style={{ color: '#f8fafc' }}>95%</strong> (z ≈ 1.645)</span>
-        </div>
-
-        <a
-          href="/docs"
-          target="_blank"
-          rel="noreferrer"
-          className="meta-pill"
-          style={{ textDecoration: 'none', color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.3)' }}
-        >
-          <span>Swagger API</span>
-          <ExternalLink size={12} />
-        </a>
-
-        <div className={`status-badge ${isConnected ? '' : 'offline'}`}>
-          <span className="pulse-dot"></span>
-          <span>{isConnected ? 'Backend Online' : 'Mất kết nối'}</span>
-        </div>
-      </div>
-    </header>
-  )
+  const tabTitles = { overview: 'Tổng quan', products: 'Sản phẩm', inventory: 'Chính sách tồn kho', forecasting: 'Dự báo nhu cầu', chat: 'Trợ lý phân tích' }
+  const isDemo = ['overview', 'products'].includes(activeTab)
+  return <header className="topbar"><div className="topbar-breadcrumbs"><span>{isDemo ? 'Cửa hàng' : 'Nghiên cứu M5'}</span><span>/</span><strong>{tabTitles[activeTab]}</strong></div><div className="topbar-actions"><span className="topbar-store"><Store size={14} />An Nhiên Mart</span>{isDemo ? <span className="tag-badge tag-amber">Bản demo</span> : <div role="status" className={`status-badge ${isConnected ? '' : 'offline'}`}><span className="pulse-dot" aria-hidden="true" /><span>{isConnected ? 'Đã kết nối M5' : 'Chưa kết nối máy chủ M5'}</span></div>}<span className="store-avatar" aria-label="Cửa hàng An Nhiên">AN</span></div></header>
 }
