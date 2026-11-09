@@ -1,7 +1,9 @@
 """FastAPI Application Entrypoint cho Hệ thống Dự báo & Tối ưu Tồn kho."""
 
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from src.api.routers import chat, forecasting, inventory, skus
 
 app = FastAPI(
@@ -19,7 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Đăng ký các Router chức năng
+# Đăng ký các Router chức năng API
 app.include_router(skus.router)
 app.include_router(forecasting.router)
 app.include_router(inventory.router)
@@ -34,3 +36,9 @@ def health_check():
         "service": "ai-inventory-optimization-api",
         "version": "1.0.0",
     }
+
+
+# Tích hợp phục vụ Frontend React (Single Page Application) nếu thư mục dist tồn tại
+dist_dir = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
+if dist_dir.exists():
+    app.mount("/", StaticFiles(directory=str(dist_dir), html=True), name="frontend")
