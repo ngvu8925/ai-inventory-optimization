@@ -262,11 +262,16 @@ Hệ thống tích hợp bộ điều phối phân tích cú pháp xác định 
 
 ### 6.3 Thiết kế Hướng Đối tượng & Biểu đồ Lớp (Draw.io UML Class Diagram)
 
-Để đảm bảo tính mô-đun hóa cao, dễ kiểm thử và mở rộng, hệ thống được thiết kế hướng đối tượng trên công cụ **Draw.io** (file nguồn [`docs/assets/class_diagram.drawio`](assets/class_diagram.drawio) và xuất ra ảnh [`docs/assets/class_diagram.png`](assets/class_diagram.png)):
+Để đảm bảo tính mô-đun hóa cao, dễ kiểm thử và mở rộng, hệ thống được thiết kế hướng đối tượng và biểu diễn qua bộ 3 sơ đồ lớp UML chi tiết:
 
-![Biểu đồ lớp UML thiết kế và xuất từ Draw.io](assets/class_diagram.png)
+1. **Biểu đồ lớp phân hệ Dự báo cơ sở (`baselines.py`):**
+![Biểu đồ lớp phân hệ Dự báo cơ sở](assets/class_diagram_01_baselines.jpg)
 
-*Hình 6.7: Biểu đồ lớp UML (Class Diagram) của hệ thống được thiết kế và xuất từ Draw.io*
+2. **Biểu đồ lớp phân hệ Học máy & Foundation Model (`ml_model.py`, `chronos_model.py`, `tsfm_model.py`):**
+![Biểu đồ lớp phân hệ Học máy & Foundation Model](assets/class_diagram_02_ml_tsfm.jpg)
+
+3. **Biểu đồ lớp phân hệ Truy xuất dữ liệu, Tối ưu tồn kho & Trợ lý LLM (`assistant.py`, `tools.py`, `repository.py`, `schemas.py`):**
+![Biểu đồ lớp phân hệ API, DataRepository & Trợ lý LLM](assets/class_diagram_03_api_llm.png)
 
 ```mermaid
 classDiagram

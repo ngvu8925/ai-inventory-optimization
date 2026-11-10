@@ -212,19 +212,47 @@
     <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 2 / 10</span></div>
   </div>
 
-  <!-- Slide 3: Class Diagram Draw.io -->
+  <!-- Slide 3: Class Diagram Forecasting (2 new diagrams) -->
   <div class="slide">
     <div class="slide-header">
-      <div class="slide-title">2. BIỂU ĐỒ LỚP HỆ THỐNG (UML CLASS DIAGRAM - DRAW.IO)</div>
-      <span class="slide-badge">Object-Oriented Design</span>
+      <div class="slide-title">2A. BIỂU ĐỒ LỚP PHÂN HỆ DỰ BÁO (BASELINES, ML &amp; TSFM)</div>
+      <span class="slide-badge">Object-Oriented Design — Forecasting</span>
     </div>
-    <div class="slide-body single">
+    <div class="slide-body">
       <div class="img-wrap">
-        <img src="/docs-assets/class_diagram.png" alt="UML Class Diagram Draw.io" />
-        <div class="img-cap">Biểu đồ lớp thiết kế trên Draw.io thể hiện 4 phân hệ: Forecasting, Inventory, API Schemas và LLM Tool Registry</div>
+        <img src="/docs-assets/class_diagram_01_baselines.jpg" alt="Baseline Class Diagram" style="max-height:460px;" />
+        <div class="img-cap">Nhánh mô hình thống kê cơ sở (Naive, SeasonalNaive, MovingAverage)</div>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/class_diagram_02_ml_tsfm.jpg" alt="ML & TSFM Class Diagram" style="max-height:460px;" />
+        <div class="img-cap">Nhánh mô hình Học máy (LightGBMModel) &amp; Foundation Model (ChronosModel)</div>
       </div>
     </div>
-    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 3 / 10</span></div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 3</span></div>
+  </div>
+
+  <!-- Slide 4: Class Diagram API & LLM -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">2B. BIỂU ĐỒ LỚP PHÂN HỆ API, REPOSITORY &amp; TRỢ LÝ LLM</div>
+      <span class="slide-badge">Object-Oriented Design — API &amp; AI Copilot</span>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>Kiến trúc lớp chống ảo giác số liệu</h3>
+        <ul>
+          <li><strong><code>InventoryAssistant</code> (<code>assistant.py</code>):</strong> Điều phối hội thoại Gemini SDK và chế độ Offline Deterministic Fallback.</li>
+          <li><strong><code>BackendTools</code> (<code>tools.py</code>):</strong> 5 công cụ truy xuất số liệu thực nghiệm đã kiểm thử pytest.</li>
+          <li><strong><code>DataRepository</code> (<code>repository.py</code>):</strong> Đọc cấu hình <code>assumptions.yaml</code> và kết quả thực nghiệm M5.</li>
+          <li><strong><code>SkuInventoryRecommendation</code> &amp; <code>ChatResponse</code> (<code>schemas.py</code>):</strong> Ràng buộc kiểu dữ liệu Pydantic và cờ <code>data_verified = True</code>.</li>
+        </ul>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/class_diagram_03_api_llm.png" alt="API & LLM Class Diagram" style="max-height:465px;" />
+        <div class="img-cap">Biểu đồ lớp khối DataRepository, Schemas và Trợ lý LLM</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 4</span></div>
   </div>
 
   <!-- Slide 4: Data & EDA -->

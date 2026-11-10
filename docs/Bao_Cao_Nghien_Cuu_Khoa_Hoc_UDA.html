@@ -414,18 +414,29 @@
   </div>
 
   <h2 class="section-h2">2.3. Thiết kế hướng đối tượng và Biểu đồ lớp (Draw.io Class Diagram)</h2>
-  <p>Để đảm bảo tính mô-đun hóa, khả năng kiểm thử độc lập và mở rộng dễ dàng, toàn bộ mã nguồn backend được thiết kế hướng đối tượng và xuất thành sơ đồ lớp chuẩn UML bằng công cụ Draw.io (lưu tại file <code>docs/assets/class_diagram.drawio</code> và xuất ra ảnh độ phân giải cao <code>docs/assets/class_diagram.png</code>).</p>
-  <div class="figure-box">
-    <img src="/docs-assets/class_diagram.png" alt="Biểu đồ lớp UML Draw.io" />
-    <div class="figure-caption">Hình 2.2: Biểu đồ lớp UML (Class Diagram) của hệ thống được thiết kế và xuất từ Draw.io</div>
+  <p>Để đảm bảo tính mô-đun hóa, khả năng kiểm thử độc lập và mở rộng dễ dàng, toàn bộ mã nguồn backend được thiết kế hướng đối tượng và chia thành 3 sơ đồ lớp UML chi tiết theo từng phân hệ:</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:14pt 0;">
+    <div class="figure-box" style="margin:0;">
+      <img src="/docs-assets/class_diagram_01_baselines.jpg" alt="Biểu đồ lớp phân hệ Dự báo cơ sở" style="max-height:460px;object-fit:contain;" />
+      <div class="figure-caption">Hình 2.2a: Biểu đồ lớp phân hệ Dự báo cơ sở (ForecastModel &amp; Naive, SeasonalNaive, MovingAverage)</div>
+    </div>
+    <div class="figure-box" style="margin:0;">
+      <img src="/docs-assets/class_diagram_02_ml_tsfm.jpg" alt="Biểu đồ lớp phân hệ Học máy &amp; TSFM" style="max-height:460px;object-fit:contain;" />
+      <div class="figure-caption">Hình 2.2b: Biểu đồ lớp phân hệ Học máy &amp; Foundation Model (LightGBMModel &amp; ChronosModel)</div>
+    </div>
   </div>
 
-  <p>Chi tiết trách nhiệm và mối quan hệ giữa các lớp trong Biểu đồ lớp (Hình 2.2):</p>
+  <div class="figure-box">
+    <img src="/docs-assets/class_diagram_03_api_llm.png" alt="Biểu đồ lớp phân hệ API, DataRepository &amp; LLM Assistant" style="max-height:540px;object-fit:contain;" />
+    <div class="figure-caption">Hình 2.2c: Biểu đồ lớp phân hệ Truy xuất dữ liệu, Tối ưu tồn kho &amp; Trợ lý LLM (InventoryAssistant, DataRepository, Schemas)</div>
+  </div>
+
+  <p>Chi tiết trách nhiệm và mối quan hệ giữa các lớp trong bộ Biểu đồ lớp (Hình 2.2a, 2.2b, 2.2c):</p>
   <ul>
-    <li><strong>Khối Dự báo (Package <code>src.forecasting</code>):</strong> Lớp trừu tượng <code>BaseForecaster</code> định nghĩa giao diện chuẩn <code>fit()</code> và <code>predict()</code>. Ba lớp con gồm <code>BaselineForecaster</code> (Naive, Seasonal Naive, Moving Average), <code>LightGBMForecaster</code> (mô hình GBDT với 25 đặc trưng lịch sử và ngoại sinh) và <code>ChronosForecaster</code> (mô hình nền tảng chuỗi thời gian zero-shot) kế thừa trực tiếp từ <code>BaseForecaster</code>.</li>
-    <li><strong>Khối Tối ưu &amp; Mô phỏng Tồn kho (Package <code>src.inventory</code>):</strong> Lớp <code>InventoryPolicy</code> đóng gói các thuật toán tính hệ số <code>z</code>, tồn kho an toàn <code>SS</code>, điểm đặt hàng <code>ROP</code> và lượng đặt <code>Q</code>. Lớp <code>InventorySimulator</code> sử dụng <code>InventoryPolicy</code> để chạy mô phỏng Lost Sales theo ngày và sinh ra các đối tượng kết quả <code>SimulationResult</code>.</li>
-    <li><strong>Khối Truy xuất Dữ liệu (<code>DataRepository</code>):</strong> Đóng vai trò tầng trung gian đọc các file cấu hình YAML/JSON trong <code>configs/</code> và bảng kết quả thực nghiệm CSV trong <code>results/</code>, cung cấp dữ liệu chuẩn hóa cho cả API Routers và LLM Tools.</li>
-    <li><strong>Khối Trợ lý AI &amp; Schemas (Package <code>src.llm</code> &amp; <code>src.api</code>):</strong> Lớp <code>InventoryAssistant</code> tiếp nhận <code>ChatRequest</code>, gọi các hàm xác thực trong <code>BackendToolRegistry</code> và trả về đối tượng <code>ChatResponse</code> có gắn cờ <code>data_verified = True</code>.</li>
+    <li><strong>Khối Dự báo cơ sở (Hình 2.2a — <code>baselines.py</code>):</strong> Lớp trừu tượng <code>ForecastModel</code> (<code>base.py</code>) định nghĩa giao diện chuẩn gồm thuộc tính <code>+str name</code> và các phương thức <code>+fit(history_df)</code>, <code>+predict(horizon, ...)</code>. Ba lớp mô hình thống kê gồm <code>NaiveModel</code>, <code>SeasonalNaiveModel</code> và <code>MovingAverageModel</code> kế thừa trực tiếp từ <code>ForecastModel</code>.</li>
+    <li><strong>Khối Học máy &amp; Foundation Model (Hình 2.2b — <code>ml_model.py</code>, <code>chronos_model.py</code>, <code>tsfm_model.py</code>):</strong> Lớp <code>LightGBMModel</code> đóng gói bộ tham số <code>-Dict lgbm_params</code>, <code>-Booster model_</code> và phương thức <code>+get_feature_importance()</code>. Hai lớp <code>ChronosModel</code> triển khai mô hình chuỗi thời gian nền tảng (Zero-shot TSFM) kế thừa từ <code>ForecastModel</code>.</li>
+    <li><strong>Khối Truy xuất Dữ liệu, Tồn kho &amp; Trợ lý AI (Hình 2.2c — <code>assistant.py</code>, <code>tools.py</code>, <code>repository.py</code>, <code>schemas.py</code>):</strong> Lớp <code>InventoryAssistant</code> điều phối hội thoại và gọi 5 hàm công cụ trong <code>BackendTools</code> (<code>tools.py</code>). <code>BackendTools</code> truy vấn trực tiếp lớp <code>DataRepository</code> để trả về các đối tượng dữ liệu chuẩn Pydantic như <code>SkuInventoryRecommendation</code> (chứa ROP, Safety Stock, Q, Fill Rate) và đóng gói vào <code>ChatResponse</code> với cờ xác thực <code>data_verified = True</code>.</li>
   </ul>
 
   <!-- CHƯƠNG 3 -->
