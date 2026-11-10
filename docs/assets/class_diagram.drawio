@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-10T07:35:00.000Z" agent="Draw.io UML Exporter" version="24.7.5" type="device">
+  <diagram id="uml-class-diagram" name="UML Class Diagram - AI Inventory Optimization">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Class: BaseForecaster -->
+        <mxCell id="c_base" value="&lt;&lt;abstract&gt;&gt;&#xa;BaseForecaster" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_base_attr" value="+ model_name: str&#xa;+ horizon: int = 28" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="c_base">
+          <mxGeometry y="40" width="260" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c_base_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="c_base">
+          <mxGeometry y="76" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_base_meth" value="+ fit(history_df: DataFrame)*: void&#xa;+ predict(horizon: int)*: DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" vertex="1" parent="c_base">
+          <mxGeometry y="84" width="260" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Class: BaselineForecaster -->
+        <mxCell id="c_baseline" value="BaselineForecaster" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_baseline_attr" value="+ baseline_type: str&#xa;+ window_size: int = 28&#xa;+ season_length: int = 7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_baseline">
+          <mxGeometry y="30" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c_baseline_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_baseline">
+          <mxGeometry y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_baseline_meth" value="+ fit(history_df: DataFrame): void&#xa;+ predict(horizon: int): DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_baseline">
+          <mxGeometry y="90" width="230" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Class: LightGBMForecaster -->
+        <mxCell id="c_lgbm" value="LightGBMForecaster" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="290" y="250" width="250" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c_lgbm_attr" value="- params: dict&#xa;- features: list[str] (25 exogenous)&#xa;- model: lgb.Booster" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_lgbm">
+          <mxGeometry y="30" width="250" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c_lgbm_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_lgbm">
+          <mxGeometry y="82" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_lgbm_meth" value="+ extract_features(df: DataFrame): DataFrame&#xa;+ fit(history_df: DataFrame): void&#xa;+ predict(horizon: int): DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_lgbm">
+          <mxGeometry y="90" width="250" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Class: ChronosForecaster -->
+        <mxCell id="c_chronos" value="ChronosForecaster" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chronos_attr" value="+ model_id: str = 'amazon/chronos-bolt'&#xa;+ device: str&#xa;- pipeline: ChronosPipeline" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_chronos">
+          <mxGeometry y="30" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chronos_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_chronos">
+          <mxGeometry y="82" width="270" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chronos_meth" value="+ predict_quantiles(ctx, H, q): DataFrame&#xa;+ predict(horizon: int): DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_chronos">
+          <mxGeometry y="90" width="270" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Class: InventoryPolicy -->
+        <mxCell id="c_policy" value="InventoryPolicy" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="290" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="c_policy_attr" value="+ policy_name: str&#xa;+ service_level: float = 0.95&#xa;+ lead_time_days: int = 7&#xa;+ reorder_quantity_days: int = 14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_policy">
+          <mxGeometry y="30" width="290" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c_policy_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_policy">
+          <mxGeometry y="98" width="290" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_policy_meth" value="+ calculate_z(service_level: float): float&#xa;+ calculate_safety_stock(sigma, L): float&#xa;+ calculate_rop(mean_d, ss): float&#xa;+ calculate_order_quantity(mean_d): float" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_policy">
+          <mxGeometry y="106" width="290" height="69" as="geometry" />
+        </mxCell>
+
+        <!-- Class: InventorySimulator -->
+        <mxCell id="c_sim" value="InventorySimulator" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="60" width="310" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sim_attr" value="+ scenario: str ('normal'|'demand_spike'|'lead_time')&#xa;+ holding_cost_rate: float = 0.002032&#xa;+ ordering_cost: float = 5.0&#xa;+ shortage_cost: float = 2.0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_sim">
+          <mxGeometry y="30" width="310" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sim_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_sim">
+          <mxGeometry y="98" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sim_meth" value="+ simulate_lost_sales(policy, demand): SimulationResult&#xa;+ evaluate_sensitivity_grid(): DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_sim">
+          <mxGeometry y="106" width="310" height="49" as="geometry" />
+        </mxCell>
+
+        <!-- Class: SimulationResult -->
+        <mxCell id="c_simres" value="SimulationResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="280" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c_simres_attr" value="+ model: str&#xa;+ policy: str&#xa;+ fill_rate_pooled: float&#xa;+ stockout_rate: float&#xa;+ cost_holding: float&#xa;+ cost_ordering: float&#xa;+ cost_shortage: float&#xa;+ cost_total: float" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_simres">
+          <mxGeometry y="30" width="280" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Class: DataRepository -->
+        <mxCell id="c_repo" value="DataRepository" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="300" width="360" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c_repo_attr" value="- root_dir: Path&#xa;- configs_dir: Path&#xa;- results_dir: Path&#xa;- _assumptions: dict&#xa;- _skus_df: DataFrame" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_repo">
+          <mxGeometry y="30" width="360" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="c_repo_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_repo">
+          <mxGeometry y="108" width="360" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_repo_meth" value="+ get_assumptions(): dict&#xa;+ get_skus(): list[SkuSummary]&#xa;+ get_sku_detail(item_id: str): SkuDetail&#xa;+ get_forecasting_comparison(): list[dict]&#xa;+ get_simulation_summary(scenario: str): list[SimulationResult]&#xa;+ get_sku_inventory_recommendation(item_id, scenario, policy): dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_repo">
+          <mxGeometry y="116" width="360" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- Class: BackendToolRegistry -->
+        <mxCell id="c_tools" value="&lt;&lt;utility&gt;&gt;&#xa;BackendToolRegistry" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="580" y="560" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tools_meth" value="+ get_sku_info(item_id: str): dict&#xa;+ get_inventory_policy_recommendation(item_id, scenario, policy): dict&#xa;+ get_model_comparison(): list[dict]&#xa;+ get_simulation_summary(scenario: str): list[dict]&#xa;+ check_stockout_risk_skus(scenario: str, top_n: int): list[dict]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_tools">
+          <mxGeometry y="40" width="380" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Class: InventoryAssistant -->
+        <mxCell id="c_llm" value="InventoryAssistant" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="550" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c_llm_attr" value="+ model_name: str = 'gemini-2.5-flash'&#xa;+ api_key: Optional[str]&#xa;- client: genai.Client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_llm">
+          <mxGeometry y="30" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_llm_line" value="" style="line;strokeWidth=1;fillColor=none;" vertex="1" parent="c_llm">
+          <mxGeometry y="85" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="c_llm_meth" value="+ chat(message: str, history: list, temp: float): ChatResponse&#xa;- _chat_with_gemini(message: str, history: list): ChatResponse&#xa;- _chat_offline_fallback(message: str): ChatResponse" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_llm">
+          <mxGeometry y="93" width="340" height="67" as="geometry" />
+        </mxCell>
+
+        <!-- Class: SkuSummary & SkuDetail -->
+        <mxCell id="c_sku" value="SkuSummary" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="480" width="220" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sku_attr" value="+ item_id: str &lt;&lt;PK&gt;&gt;&#xa;+ dept_id: str&#xa;+ cat_id: str&#xa;+ store_id: str&#xa;+ total_sales_train: float&#xa;+ zero_tier: str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_sku">
+          <mxGeometry y="30" width="220" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_skudetail" value="SkuDetail" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="320" y="480" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_skudetail_attr" value="+ sell_price: float&#xa;+ mean_daily_sales: float&#xa;+ std_daily_sales: float&#xa;+ avg_inventory: float" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_skudetail">
+          <mxGeometry y="30" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Class: ChatRequest & ChatResponse -->
+        <mxCell id="c_chatreq" value="ChatRequest" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="760" y="760" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chatreq_attr" value="+ message: str&#xa;+ history: list[ChatMessage]&#xa;+ temperature: float = 0.0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_chatreq">
+          <mxGeometry y="30" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_chatres" value="ChatResponse" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="760" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chatres_attr" value="+ reply: str&#xa;+ tools_called: list[str]&#xa;+ data_verified: bool = True" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="c_chatres">
+          <mxGeometry y="30" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=2;" edge="1" parent="1" source="c_baseline" target="c_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=2;" edge="1" parent="1" source="c_lgbm" target="c_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=2;" edge="1" parent="1" source="c_chronos" target="c_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=2;" edge="1" parent="1" source="c_skudetail" target="c_sku">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;strokeWidth=1.5;" edge="1" parent="1" source="c_sim" target="c_policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="produces" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;" edge="1" parent="1" source="c_sim" target="c_simres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="queries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;" edge="1" parent="1" source="c_tools" target="c_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="invokes tools" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=2;" edge="1" parent="1" source="c_llm" target="c_tools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

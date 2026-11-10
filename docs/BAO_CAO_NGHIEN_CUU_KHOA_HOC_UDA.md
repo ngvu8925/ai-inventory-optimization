@@ -223,57 +223,50 @@ Hệ thống tích hợp bộ điều phối phân tích cú pháp xác định 
 
 ### 6.1 Kiến trúc Phần mềm Toàn diện
 
-```mermaid
-flowchart TD
-    subgraph UI["1. Tầng Trực quan Hóa (Frontend ReactJS - Port 3000 / 4174)"]
-        Sidebar["Enterprise Sidebar (Nav, Metadata, NCKH)"]
-        TabStore["Siêu thị Mini An Nhiên Mart (12 SKUs, Doanh thu, Nhập-Bán)"]
-        TabInv["Tối ưu Tồn kho & ROP (KPIs, Phân rã Chi phí Plotly)"]
-        TabFore["Dự báo Nhu cầu M5 (Leaderboard, So sánh WAPE & MAE)"]
-        TabChat["AI Copilot Chat Panel (Hỏi đáp Tự nhiên, Verified Badge)"]
-    end
+![Sơ đồ kiến trúc tổng thể 3 tầng của hệ thống](assets/system_architecture.png)
 
-    subgraph API["2. Tầng Dịch vụ & Điều phối (FastAPI Backend - Port 8000)"]
-        RouterSKU["Router /api/skus"]
-        RouterFore["Router /api/forecasting"]
-        RouterInv["Router /api/inventory"]
-        RouterChat["Router /api/chat"]
-        LLMAssistant["LLM Assistant Orchestrator (Gemini 2.5 Flash SDK)"]
-    end
+*Hình 6.1: Sơ đồ kiến trúc tổng thể 3 tầng của Hệ thống Dự báo Nhu cầu & Tối ưu Tồn kho*
 
-    subgraph Engine["3. Tầng Tính toán & Dữ liệu Lịch sử"]
-        Tools["Backend Tools (Function Calling Layer)"]
-        Repo["Data Repository (Configs, CSVs, Parquet)"]
-        Results["Tập Kết quả Kiểm thử (results/forecasting, results/inventory)"]
-    end
+### 6.2 Các màn hình giao diện thực tế của hệ thống
 
-    UI <==> API
-    RouterChat --> LLMAssistant
-    LLMAssistant --> Tools
-    RouterSKU & RouterFore & RouterInv --> Repo
-    Tools --> Repo
-    Repo --> Results
-```
+1. **Màn hình Tổng quan cửa hàng Siêu thị mini An Nhiên Mart:**
+   - Thẻ thống kê: Doanh thu bán hàng (29.856.000 đ trong 14 ngày), Sản phẩm bán ra (644 đơn vị), Tồn kho hiện tại (205 đơn vị), Mặt hàng cần chú ý (5 mặt hàng chạm mức tối thiểu hoặc hết hàng).
+   - Biểu đồ xu hướng doanh thu theo ngày và sổ giao dịch gần đây.
 
-### 6.2 Các module giao diện nổi bật
-1. **Module Siêu thị An Nhiên Mart (Dashboard & Sản phẩm):**
-   - Thẻ thống kê thời gian thực: Tổng doanh thu (3.864.000 đ), Lượng bán (93 đơn vị), Tồn kho tổng (384 đơn vị).
-   - Danh sách 12 mặt hàng tiêu dùng thiết yếu với bộ lọc nhóm hàng, tìm kiếm không dấu và lịch sử nhập - bán chi tiết.
-   - Trạng thái cảnh báo tồn kho tối thiểu thông minh.
-2. **Module Tối ưu Tồn kho & ROP:**
-   - 4 Thẻ KPI: Điểm đặt hàng lại ROP, Tồn kho an toàn SS, Quy mô lô đặt Q, Fill Rate kỳ vọng.
-   - Biểu đồ Plotly phân rã chi phí xếp chồng (Stacked Bar) phản ánh rõ ràng cấu trúc chi phí lưu kho, đặt hàng và thiếu hàng.
-   - Bảng theo dõi rủi ro thiếu hàng (*Stockout Watchlist*) với cảnh báo màu sắc phân cấp.
-3. **Module Dự báo Nhu cầu:**
-   - Bảng vàng danh dự (Leaderboard) với huy hiệu 🥇 Vàng, 🥈 Bạc, 🥉 Đồng.
-   - Biểu đồ tương tác kép so sánh WAPE và MAE giữa các họ mô hình.
-4. **Module Trợ lý AI Copilot:**
-   - Giao diện chat dạng luồng hội thoại cao cấp chuẩn SaaS.
-   - Gợi ý câu hỏi nhanh (Preset chips), huy hiệu `✓ Xác thực Backend` và danh sách tools được kích hoạt minh bạch.
+![Giao diện Tổng quan cửa hàng Siêu thị mini An Nhiên Mart](assets/ui_01_store_overview.png)
 
-### 6.3 Thiết kế Hướng Đối tượng & Biểu đồ Lớp (UML Class Diagram)
+2. **Màn hình Danh mục Sản phẩm & Chi tiết lịch sử mặt hàng:**
+   - Quản lý 12 mặt hàng tiêu dùng thiết yếu với bộ lọc ngành hàng, trạng thái tồn kho và tìm kiếm không dấu.
+   - Hộp thoại xem chi tiết mặt hàng (ví dụ: Gạo thơm ST25) kèm lịch sử nhập – bán 14 ngày.
 
-Để đảm bảo tính mô-đun hóa cao, dễ bảo trì và khả năng mở rộng trong tương lai, hệ thống được thiết kế hướng đối tượng chặt chẽ theo mô hình phân tầng (Layered Architecture):
+![Giao diện Quản lý danh mục 12 sản phẩm](assets/ui_02_store_products.png)
+
+![Hộp thoại chi tiết mặt hàng Gạo thơm ST25](assets/ui_03_product_detail.png)
+
+3. **Màn hình Phân tích & So sánh mô hình Dự báo nhu cầu M5:**
+   - Bảng xếp hạng sai số dự báo (WAPE, MASE, MAE, RMSE, Bias) qua 13 chu kỳ backtesting.
+   - Biểu đồ tương tác Plotly đối chiếu song song WAPE (%) và MAE giữa Chronos, LightGBM và các mô hình cơ sở.
+
+![Giao diện Dự báo nhu cầu M5](assets/ui_04_m5_forecasting.png)
+
+4. **Màn hình Chính sách Tối ưu Tồn kho & ROP:**
+   - 4 Thẻ KPI: Điểm đặt hàng lại ROP, Tồn kho an toàn SS, Lượng bổ sung Q, Tỷ lệ phục vụ Fill Rate.
+   - Biểu đồ Plotly phân rã chi phí xếp chồng (Lưu kho, Đặt hàng, Thiếu hàng) và bảng cảnh báo mặt hàng có nguy cơ đứt hàng.
+
+![Giao diện Chính sách tồn kho M5](assets/ui_05_m5_inventory.png)
+
+5. **Màn hình Trợ lý phân tích AI Copilot (Verified Backend Tools):**
+   - Giao diện hỏi đáp tiếng Việt tự nhiên, hiển thị minh bạch các hàm backend đã gọi (`get_sku_info`, `get_inventory_policy_recommendation`) và gắn huy hiệu `✓ Đã đối chiếu dữ liệu`.
+
+![Giao diện Trợ lý AI Copilot](assets/ui_06_ai_assistant.png)
+
+### 6.3 Thiết kế Hướng Đối tượng & Biểu đồ Lớp (Draw.io UML Class Diagram)
+
+Để đảm bảo tính mô-đun hóa cao, dễ kiểm thử và mở rộng, hệ thống được thiết kế hướng đối tượng trên công cụ **Draw.io** (file nguồn [`docs/assets/class_diagram.drawio`](assets/class_diagram.drawio) và xuất ra ảnh [`docs/assets/class_diagram.png`](assets/class_diagram.png)):
+
+![Biểu đồ lớp UML thiết kế và xuất từ Draw.io](assets/class_diagram.png)
+
+*Hình 6.7: Biểu đồ lớp UML (Class Diagram) của hệ thống được thiết kế và xuất từ Draw.io*
 
 ```mermaid
 classDiagram

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <text x="700" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f2c59">KIẾN TRÚC TỔNG THỂ HỆ THỐNG DỰ BÁO NHU CẦU &amp; TỐI ƯU TỒN KHO (ML + TSFM + LLM)</text>
+  <text x="700" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#475569">Trường Đại học Đông Á • Khoa CNTT • Sinh viên thực hiện: Đặng Công Vũ (105135 - ST23D)</text>
+
+  <!-- Layer 1: Presentation -->
+  <rect x="40" y="85" width="380" height="630" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="230" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0369a1">1. TẦNG GIAO DIỆN WEB (REACTJS + PLOTLY)</text>
+  <text x="230" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0284c7">Vite SPA • Responsive UI • Port 8000 / 4174</text>
+
+  <g transform="translate(65, 155)">
+    <rect width="330" height="105" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="165" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Siêu thị Mini An Nhiên Mart (Demo)</text>
+    <text x="165" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Tổng quan doanh thu 29.856.000 đ (14 ngày)</text>
+    <text x="165" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Quản lý 12 mặt hàng, lọc &amp; cảnh báo sắp hết</text>
+    <text x="165" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Sổ cái giao dịch nhập kho &amp; bán hàng</text>
+  </g>
+
+  <g transform="translate(65, 285)">
+    <rect width="330" height="110" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="165" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Module Dự báo Nhu cầu (Forecasting)</text>
+    <text x="165" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Bảng xếp hạng 13-fold Rolling Backtest</text>
+    <text x="165" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Biểu đồ Plotly so sánh WAPE, MASE, MAE</text>
+    <text x="165" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Đối chiếu Chronos-Bolt, LightGBM, Baselines</text>
+  </g>
+
+  <g transform="translate(65, 420)">
+    <rect width="330" height="115" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="165" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Module Chính sách Tồn kho (Inventory)</text>
+    <text x="165" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• 4 KPI Cards: ROP, Safety Stock, Lượng Q, Fill Rate</text>
+    <text x="165" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Biểu đồ Stacked Bar phân rã 3 nhóm chi phí</text>
+    <text x="165" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Bảng cảnh báo Top SKU nguy cơ đứt hàng</text>
+  </g>
+
+  <g transform="translate(65, 560)">
+    <rect width="330" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="165" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5b21b6">Module Trợ lý Phân tích (AI Copilot)</text>
+    <text x="165" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Hỏi đáp ngôn ngữ tự nhiên tiếng Việt</text>
+    <text x="165" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Hiển thị danh sách Backend Tools đã gọi</text>
+    <text x="165" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#15803d" font-weight="bold">• Huy hiệu ✓ Đã xác thực dữ liệu Backend</text>
+  </g>
+
+  <!-- Layer 2: FastAPI Backend & LLM -->
+  <rect x="470" y="85" width="430" height="630" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="685" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#b45309">2. TẦNG DỊCH VỤ API &amp; ĐIỀU PHỐI AI (FASTAPI)</text>
+  <text x="685" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#d97706">RESTful API • Pydantic Validation • Pytest 19/19 Passed</text>
+
+  <g transform="translate(500, 155)">
+    <rect width="370" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="185" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">FastAPI Routers (src/api/routers/*)</text>
+    <text x="25" y="55" font-family="Consolas, monospace" font-size="12" fill="#1e293b">GET  /api/skus &amp; /api/skus/{item_id}</text>
+    <text x="25" y="78" font-family="Consolas, monospace" font-size="12" fill="#1e293b">GET  /api/forecasting/comparison</text>
+    <text x="25" y="101" font-family="Consolas, monospace" font-size="12" fill="#1e293b">GET  /api/inventory/recommendation/{id}</text>
+    <text x="25" y="124" font-family="Consolas, monospace" font-size="12" fill="#1e293b">POST /api/chat (LLM Tool Calling)</text>
+  </g>
+
+  <g transform="translate(500, 335)">
+    <rect width="370" height="165" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="185" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#15803d">Backend Tool Registry (src/llm/tools.py)</text>
+    <text x="20" y="54" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">1. get_sku_info(item_id)</text>
+    <text x="20" y="76" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">2. get_inventory_policy_recommendation()</text>
+    <text x="20" y="98" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">3. get_model_comparison()</text>
+    <text x="20" y="120" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">4. get_simulation_summary(scenario)</text>
+    <text x="20" y="142" font-family="Consolas, monospace" font-size="11.5" fill="#1e293b">5. check_stockout_risk_skus(scenario)</text>
+  </g>
+
+  <g transform="translate(500, 530)">
+    <rect width="370" height="155" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+    <text x="185" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#6d28d9">InventoryAssistant (src/llm/assistant.py)</text>
+    <text x="185" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Google Gemini 2.5 Flash Function Calling</text>
+    <text x="185" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Deterministic Offline Fallback Engine</text>
+    <text x="185" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#dc2626">• Luật số 6: Cấm tự tính hoặc bịa số liệu</text>
+    <text x="185" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#15803d">• Chỉ diễn giải số đo thực tế từ Backend</text>
+  </g>
+
+  <!-- Layer 3: Core ML, TSFM, Simulation & Data -->
+  <rect x="950" y="85" width="410" height="630" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1155" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#15803d">3. TẦNG MÔ HÌNH ML / TSFM &amp; DỮ LIỆU</text>
+  <text x="1155" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#16a34a">Reproducible Pipeline • Seed = 42 • Zero Data Leakage</text>
+
+  <g transform="translate(980, 155)">
+    <rect width="350" height="160" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="175" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Khối Dự báo Chuỗi thời gian (Forecasting)</text>
+    <text x="20" y="54" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Baselines: Naive, Seasonal Naive, MA(28)</text>
+    <text x="20" y="78" font-family="Arial, sans-serif" font-size="12" fill="#334155">• ML: LightGBM GBDT (25 features, shift(1))</text>
+    <text x="20" y="102" font-family="Arial, sans-serif" font-size="12" fill="#334155">• TSFM: Amazon Chronos-Bolt &amp; Chronos-2</text>
+    <text x="20" y="126" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">• 13-Fold Rolling Backtest (21.840 điểm kiểm thử)</text>
+  </g>
+
+  <g transform="translate(980, 340)">
+    <rect width="350" height="160" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="175" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Khối Tối ưu &amp; Mô phỏng Kho (Inventory)</text>
+    <text x="20" y="54" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Công thức: ROP = d̄×L + SS, SS = z×σ×√L</text>
+    <text x="20" y="78" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Mô phỏng Lost Sales hàng ngày (L=7, SL=95%)</text>
+    <text x="20" y="102" font-family="Arial, sans-serif" font-size="12" fill="#334155">• 3 Kịch bản: Normal, Demand Spike, Lead Time</text>
+    <text x="20" y="126" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309">• Phân tích độ nhạy chi phí lưu kho &amp; thiếu hàng</text>
+  </g>
+
+  <g transform="translate(980, 525)">
+    <rect width="350" height="160" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+    <text x="175" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2c59">Data Repository &amp; Configs</text>
+    <text x="20" y="54" font-family="Arial, sans-serif" font-size="12" fill="#334155">• configs/assumptions.yaml &amp; demo_store.json</text>
+    <text x="20" y="78" font-family="Arial, sans-serif" font-size="12" fill="#334155">• Walmart M5 CA_1 (60 SKUs, 1.941 ngày)</text>
+    <text x="20" y="102" font-family="Arial, sans-serif" font-size="12" fill="#334155">• results/forecasting/*.csv &amp; *.png</text>
+    <text x="20" y="126" font-family="Arial, sans-serif" font-size="12" fill="#334155">• results/inventory/simulation_*.csv</text>
+  </g>
+
+  <!-- Arrows -->
+  <path d="M 395 230 L 498 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 395 340 L 460 340 L 460 250 L 498 250" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 395 475 L 460 475 L 460 270 L 498 270" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 395 620 L 498 620" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 685 530 L 685 502" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 870 230 L 978 600" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <path d="M 870 420 L 978 615" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+</svg>

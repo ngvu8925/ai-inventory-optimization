@@ -3,808 +3,405 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Slide Báo Cáo NCKH - Tối Ưu Tồn Kho & Dự Báo Nhu Cầu - ĐH Đông Á</title>
+<title>Slide Bảo Vệ NCKH - Đặng Công Vũ (105135 - ST23D) - ĐH Đông Á</title>
 <style>
   :root {
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
     --navy: #0f2c59;
-    --blue-header: #1e3a8a;
-    --blue-accent: #0284c7;
-    --blue-light: #eff6ff;
-    --text-dark: #0f172a;
-    --text-muted: #475569;
-    --border-light: #e2e8f0;
-    --border-blue: #bfdbfe;
-    --green-bg: #f0fdf4;
-    --green-border: #86efac;
-    --green-text: #15803d;
-    --amber-bg: #fef3c7;
-    --amber-border: #fde68a;
-    --amber-text: #b45309;
-    --rose-bg: #fff1f2;
-    --rose-border: #fecdd3;
-    --rose-text: #be123c;
-    --purple-bg: #faf5ff;
-    --purple-border: #d8b4fe;
-    --purple-text: #6d28d9;
+    --blue: #1e3a8a;
+    --accent: #0284c7;
+    --green: #15803d;
+    --bg: #e2e8f0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #0b1120;
-    color: var(--text-dark);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', sans-serif;
-    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: #0f172a;
     height: 100vh;
-    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    height: 54px;
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 50;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .brand img { height: 34px; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .slide {
+    display: none;
+    width: 1200px;
+    height: 675px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    border-top: 6px solid var(--navy);
+    padding: 36px 48px;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .slide.active { display: flex; }
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .slide-title { font-size: 24px; font-weight: 800; color: var(--navy); }
+  .slide-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--blue);
+  }
+  .slide-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .slide-body.single { grid-template-columns: 1fr; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; }
+  .card ul { margin-left: 18px; line-height: 1.65; font-size: 14.5px; }
+  .img-wrap {
+    text-align: center;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
   }
-  .presentation-wrapper {
-    width: 95vw;
-    max-width: 1360px;
-    height: 88vh;
-    max-height: 800px;
-    background: var(--bg-card);
-    border-radius: 16px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .img-wrap img {
+    max-width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
-  .slide {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    padding: 2.2rem 2.8rem;
-    overflow-y: auto;
-  }
-  .slide.active {
-    display: flex;
-  }
-  .slide-header {
-    border-bottom: 2px solid var(--border-blue);
-    padding-bottom: 0.75rem;
-    margin-bottom: 1.25rem;
+  .img-cap { font-size: 12px; color: #475569; margin-top: 6px; font-style: italic; }
+  .slide-footer {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-  }
-  .slide-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: -0.02em;
-  }
-  .slide-category {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--blue-accent);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .slide-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: #1e293b;
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-  }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1rem;
-  }
-  .card-box {
-    background: #f8fafc;
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 1.2rem;
-  }
-  .card-box.blue {
-    background: var(--blue-light);
-    border-color: var(--border-blue);
-  }
-  .card-box.green {
-    background: var(--green-bg);
-    border-color: var(--green-border);
-  }
-  .card-box.amber {
-    background: var(--amber-bg);
-    border-color: var(--amber-border);
-  }
-  .card-box.rose {
-    background: var(--rose-bg);
-    border-color: var(--rose-border);
-  }
-  .card-box.purple {
-    background: var(--purple-bg);
-    border-color: var(--purple-border);
-  }
-  .box-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 12px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
   }
   table.slide-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.92rem;
-    margin-top: 0.5rem;
+    font-size: 13.5px;
   }
   table.slide-table th {
     background: var(--navy);
     color: #fff;
-    padding: 0.65rem 0.85rem;
-    text-align: left;
-    font-weight: 600;
+    padding: 8px;
+    text-align: center;
   }
   table.slide-table td {
-    padding: 0.6rem 0.85rem;
-    border-bottom: 1px solid var(--border-light);
-  }
-  table.slide-table tr:nth-child(even) {
-    background: #f8fafc;
-  }
-  .badge {
-    display: inline-block;
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-  .badge-blue { background: #e0f2fe; color: #0284c7; }
-  .badge-green { background: #dcfce7; color: #15803d; }
-  .badge-amber { background: #fef3c7; color: #b45309; }
-  .badge-rose { background: #ffe4e6; color: #be123c; }
-
-  /* Navigation Footer */
-  .presentation-footer {
-    padding: 0.75rem 2rem;
-    background: #0f172a;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #94a3b8;
-    font-size: 0.85rem;
-  }
-  .nav-btn {
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #f8fafc;
-    padding: 0.45rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.2s;
-  }
-  .nav-btn:hover {
-    background: var(--blue-accent);
-    color: #fff;
-  }
-  .key-hint {
-    background: #334155;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    color: #fff;
-    font-size: 0.75rem;
+    padding: 7px 8px;
+    border-bottom: 1px solid #cbd5e1;
+    text-align: center;
   }
 </style>
 </head>
 <body>
 
-<div class="presentation-wrapper">
-
-  <!-- SLIDE 1 -->
-  <div class="slide active">
-    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1rem;">
-      <div style="font-size: 0.85rem; font-weight: 700; color: var(--blue-accent); text-transform: uppercase; letter-spacing: 0.1em;">
-        BỘ GIÁO DỤC VÀ ĐÀO TẠO — TRƯỜNG ĐẠI HỌC ĐÔNG Á — KHOA CÔNG NGHỆ THÔNG TIN
-      </div>
-      <h1 style="font-size: 2.1rem; font-weight: 800; color: var(--navy); line-height: 1.3; max-width: 950px;">
-        XÂY DỰNG HỆ THỐNG DỰ BÁO NHU CẦU & TỐI ƯU TỒN KHO BÁN LẺ
-      </h1>
-      <div style="font-size: 1.15rem; color: #0284c7; font-weight: 700;">
-        Machine Learning (LightGBM) • Time-Series Foundation Model (Chronos) • Lost Sales Inventory • LLM Copilot
-      </div>
-      <div style="width: 120px; height: 3px; background: var(--blue-accent); margin: 0.5rem auto;"></div>
-      <div style="font-size: 1rem; color: #475569; line-height: 1.8;">
-        <strong>Học phần:</strong> Báo cáo Nghiên cứu Khoa học Sinh viên / Đồ án Chuyên ngành<br />
-        <strong>Sinh viên thực hiện:</strong> <span style="color: var(--navy); font-weight: 700;">Đặng Công Vũ</span> (Mã SV: <strong>105135</strong>)<br />
-        <strong>Lớp:</strong> ST23D — Khoa Công nghệ Thông tin, Đại học Đông Á<br />
-        <strong>Thời gian:</strong> Đà Nẵng, Tháng 11/2026
-      </div>
-    </div>
+<div class="topbar">
+  <div class="brand">
+    <img src="/docs-assets/uda_logo.png" alt="UDA" />
+    <span>SLIDE THUYẾT TRÌNH NCKH — ĐẶNG CÔNG VŨ (105135 - ST23D)</span>
   </div>
-
-  <!-- SLIDE 2 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Bối cảnh & Động lực nghiên cứu</div>
-        <div class="slide-title">1. Đặt Vấn Đề & Mục Tiêu Nghiên Cứu</div>
-      </div>
-      <div class="badge badge-blue">Tổng quan</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box rose">
-          <div class="box-title">🚨 Thách thức Cốt lõi của Chuỗi cung ứng</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
-            <li><strong>Tồn kho quá mức (Overstock):</strong> Gây ứ đọng dòng tiền, tốn chi phí thuê kho bãi, rủi ro hàng cận date và hư hỏng.</li>
-            <li><strong>Đứt gãy hàng hóa (Stockout):</strong> Doanh thu bị mất trực tiếp (<em>Lost Sales</em>), mất uy tín thương hiệu và mất khách hàng trung thành.</li>
-            <li><strong>Dữ liệu chuỗi bán lẻ gián đoạn:</strong> Hơn 40% ngày bán có sản lượng = 0, tính mùa vụ thứ trong tuần rất mạnh, gây thất bại cho các mô hình truyền thống (ARIMA, Holt-Winters).</li>
-          </ul>
-        </div>
-        <div class="card-box green">
-          <div class="box-title">🎯 Mục tiêu & Giải pháp của Đề tài</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
-            <li><strong>Dự báo chuẩn khoa học:</strong> Đánh giá công bằng qua 13 chu kỳ lăn (Rolling-origin backtest) không rò rỉ dữ liệu tương lai.</li>
-            <li><strong>Thử nghiệm Foundation Model:</strong> Đánh giá zero-shot của Amazon Chronos Transformer so với LightGBM 25 features.</li>
-            <li><strong>Tối ưu hóa tồn kho:</strong> Tự động tính Điểm đặt hàng lại (ROP), Tồn kho an toàn (SS) và mô phỏng 3 kịch bản stress-test.</li>
-            <li><strong>Trợ lý AI Copilot:</strong> Tích hợp LLM không bịa số qua Function Calling backend có kiểm thử tự động.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card-box blue" style="padding: 0.9rem;">
-        💡 <strong>Khẩu hiệu nghiên cứu:</strong> <em>"Từ dữ liệu chuỗi thời gian $\rightarrow$ Đến dự báo chuẩn xác $\rightarrow$ Quyết định đặt hàng tối ưu chi phí $\rightarrow$ Trợ lý đàm thoại tự nhiên."</em>
-      </div>
-    </div>
+  <div class="controls">
+    <a class="btn" href="/">← Về Dashboard</a>
+    <a class="btn" href="/report">Xem Báo Cáo</a>
+    <a class="btn primary" href="/download/pptx">⬇ Tải PowerPoint (.pptx)</a>
+    <button class="btn" onclick="prevSlide()">◀ Trước</button>
+    <span id="counter" style="font-size:13px;font-weight:700;min-width:60px;text-align:center;">1 / 10</span>
+    <button class="btn" onclick="nextSlide()">Tiếp ▶</button>
   </div>
-
-  <!-- SLIDE 3 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Dữ liệu thực nghiệm</div>
-        <div class="slide-title">2. Bộ Dữ Liệu: Walmart M5 & Siêu Thị An Nhiên Mart</div>
-      </div>
-      <div class="badge badge-amber">Dataset & EDA</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box">
-          <div class="box-title">📊 1. Dữ liệu Walmart M5 Forecasting</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6;">
-            <li><strong>Phạm vi:</strong> Cửa hàng CA_1 tại bang California, dải thời gian $d_1 \dots d_{1941}$.</li>
-            <li><strong>60 SKUs phân tầng:</strong> 28 Thực phẩm (FOODS), 14 Sở thích (HOBBIES), 18 Gia dụng (HOUSEHOLD).</li>
-            <li><strong>Phân tầng Zero-Sales:</strong> Smooth (<20% ngày 0), Medium (20-60%), Intermittent (>60%).</li>
-            <li><strong>Biến ngoại sinh:</strong> Giá bán niêm yết, lịch sự kiện văn hóa, lịch trợ cấp tem phiếu SNAP California.</li>
-          </ul>
-        </div>
-        <div class="card-box purple">
-          <div class="box-title">🏪 2. Dữ liệu Siêu thị Mini An Nhiên Mart</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6;">
-            <li><strong>Quy mô:</strong> 12 mặt hàng tiêu dùng thiết yếu (Gạo ST25, Sữa tươi, Mì tôm, Dầu ăn, Nước mắm, Trứng gà, v.v.).</li>
-            <li><strong>Giao dịch:</strong> 14 ngày bán lẻ và nhập kho mẫu liên tục (`configs/demo_store.json`).</li>
-            <li><strong>Mục đích:</strong> Minh họa ứng dụng phần mềm thực tế tại các cửa hàng tạp hóa, siêu thị mini Việt Nam.</li>
-            <li><strong>Địa chỉ chạy thử:</strong> `http://localhost:4174`.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card-box green" style="padding: 0.85rem; font-size: 0.9rem;">
-        🛡️ <strong>Luật bất khả xâm phạm (AGENTS.md):</strong> Chia dữ liệu theo thời gian (train < val < test). Cấm random split/shuffle. Tuyệt đối không rò rỉ dữ liệu tương lai (tất cả lag/rolling mean phải `shift` trước khi tính).
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 4 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Kiến trúc Dự báo</div>
-        <div class="slide-title">3. Phương Pháp & Mô Hình Hóa Dự Báo Nhu Cầu</div>
-      </div>
-      <div class="badge badge-blue">Forecasting</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-3">
-        <div class="card-box">
-          <div class="box-title">📐 Statistical Baselines</div>
-          <p style="font-size: 0.88rem; color: #475569; margin-bottom: 0.5rem;">Đối chứng khoa học chuẩn mực:</p>
-          <ul style="padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.6;">
-            <li><strong>Naive:</strong> Lấy giá trị ngày trước origin dự báo cho 28 ngày.</li>
-            <li><strong>Seasonal Naive:</strong> Lặp lại chu kỳ 7 ngày gần nhất (lag-7).</li>
-            <li><strong>Moving Average:</strong> Trung bình trượt 28 ngày.</li>
-          </ul>
-        </div>
-        <div class="card-box green">
-          <div class="box-title">🌲 Machine Learning (LightGBM)</div>
-          <p style="font-size: 0.88rem; color: #475569; margin-bottom: 0.5rem;">Cây quyết định GBDT đa biến:</p>
-          <ul style="padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.6;">
-            <li><strong>25 Đặc trưng:</strong> Lags (7, 14, 21, 28), Rolling stats (mean, std, min, max trên 7, 14, 28 ngày).</li>
-            <li><strong>Biến ngoại sinh:</strong> Giá bán, SNAP California, cờ sự kiện văn hóa, ngày trong tuần.</li>
-          </ul>
-        </div>
-        <div class="card-box blue">
-          <div class="box-title">🧠 Foundation Model (Chronos)</div>
-          <p style="font-size: 0.88rem; color: #475569; margin-bottom: 0.5rem;">Amazon Time-Series Transformer:</p>
-          <ul style="padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.6;">
-            <li><strong>Chronos-Bolt:</strong> Patch-based transformer, sinh chuỗi nhanh, zero-shot.</li>
-            <li><strong>Chronos-2:</strong> Hỗ trợ chuỗi doanh số kèm biến ngoại sinh biết trước.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card-box amber" style="font-size: 0.88rem; padding: 0.75rem;">
-        ⚡ <strong>Quy trình Backtesting 13 Folds:</strong> Horizon 28 ngày, bước nhảy 28 ngày $\rightarrow$ Tổng cộng <strong>21.840 điểm quan sát</strong>. Đánh giá bằng WAPE, MASE, MAE, RMSE, Bias (loại bỏ MAPE do chia cho 0).
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 5 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Thực nghiệm định lượng</div>
-        <div class="slide-title">4. Bảng Xếp Hạng Độ Chính Xác Dự Báo (Leaderboard)</div>
-      </div>
-      <div class="badge badge-green">Results</div>
-    </div>
-    <div class="slide-content">
-      <table class="slide-table">
-        <thead>
-          <tr>
-            <th>Hạng</th>
-            <th>Mô hình</th>
-            <th>WAPE (%)</th>
-            <th>MASE</th>
-            <th>MAE</th>
-            <th>RMSE</th>
-            <th>Bias</th>
-            <th>Đánh giá ưu thế</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="background: #f0fdf4; font-weight: 700;">
-            <td>🥇 1</td>
-            <td>Chronos-Bolt (TSFM Zero-shot)</td>
-            <td><span class="badge badge-green">62.69%</span></td>
-            <td>0.785</td>
-            <td>1.534</td>
-            <td>4.743</td>
-            <td>-0.563</td>
-            <td>Sai số WAPE thấp nhất, tổng quát hóa chuỗi thời gian cực tốt</td>
-          </tr>
-          <tr style="font-weight: 700;">
-            <td>🥈 2</td>
-            <td>LightGBM (25 Features)</td>
-            <td><span class="badge badge-blue">64.76%</span></td>
-            <td>0.918</td>
-            <td>1.585</td>
-            <td><strong>4.506</strong></td>
-            <td><strong>-0.142</strong></td>
-            <td>Bias cân bằng nhất, RMSE thấp nhất nhờ biến ngoại sinh (giá, SNAP)</td>
-          </tr>
-          <tr>
-            <td>🥉 3</td>
-            <td>Moving Average (28 ngày)</td>
-            <td>73.06%</td>
-            <td>0.918</td>
-            <td>1.788</td>
-            <td>5.561</td>
-            <td>-0.008</td>
-            <td>Baseline tốt nhất, bám trung bình dài hạn</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>Seasonal Naive (Lag-7)</td>
-            <td>79.08%</td>
-            <td>1.027</td>
-            <td>1.935</td>
-            <td>5.608</td>
-            <td>-0.128</td>
-            <td>Chỉ bắt được tính mùa vụ tuần, sai số lớn khi có sốc giá</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>Naive (Ngày trước Origin)</td>
-            <td>88.43%</td>
-            <td>1.138</td>
-            <td>2.164</td>
-            <td>6.465</td>
-            <td>+0.287</td>
-            <td>Kém nhất, dao động lớn theo ngày cuối cùng</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="card-box blue" style="font-size: 0.9rem; padding: 0.85rem;">
-        📌 <strong>Kết luận khoa học:</strong> Mô hình nền tảng chuỗi thời gian (Chronos) chứng minh khả năng vượt trội ở chế độ zero-shot hoàn toàn. Trong khi đó, LightGBM thể hiện ưu thế mạnh mẽ khi cần tận dụng biến ngoại sinh (giá bán, khuyến mãi, sự kiện).
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 6 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Tối ưu Tồn kho</div>
-        <div class="slide-title">5. Mô-đun Tồn Kho & Công Thức Vận Hành Chuỗi Cung Ứng</div>
-      </div>
-      <div class="badge badge-purple">Inventory Optimization</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box blue">
-          <div class="box-title">📦 Công Thức Chính Sách (ROP, Q)</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
-            <li><strong>Điểm đặt hàng lại (ROP):</strong>
-              <div style="font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 0.2rem 0;">
-                $ROP = \bar{d} \times L + SS$
-              </div>
-              ($\bar{d}$: nhu cầu bình quân ngày, $L$: lead time giao hàng = 7 ngày).
-            </li>
-            <li><strong>Tồn kho an toàn (Safety Stock - SS):</strong>
-              <div style="font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 0.2rem 0;">
-                $SS = z \times \sigma_d \times \sqrt{L}$
-              </div>
-              (Với Service Level 95% $\rightarrow z \approx 1.6449$ tính giải tích tự động).
-            </li>
-            <li><strong>Quy mô lô đặt hàng ($Q$):</strong>
-              $$Q = \bar{d} \times q_{\text{days}} \quad (q_{\text{days}} = 14 \text{ ngày})$$
-            </li>
-          </ul>
-        </div>
-        <div class="card-box green">
-          <div class="box-title">⚙️ Giả Định Vận Hành (assumptions.yaml)</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
-            <li><strong>Mô hình Lost Sales:</strong> Hàng hết thì doanh thu mất vĩnh viễn, không áp dụng đơn giao sau (Backorder).</li>
-            <li><strong>Chi phí lưu kho ($h$):</strong> $0.002032 / đơn vị / ngày (tương đương 1.5%/tháng trên giá trị hàng).</li>
-            <li><strong>Chi phí đặt hàng cố định ($K$):</strong> $5.0 / lần phát lệnh đặt.</li>
-            <li><strong>Chi phí phạt thiếu hàng ($p$):</strong> $2.0 / đơn vị không đáp ứng.</li>
-            <li><strong>Quy tắc kích hoạt:</strong> Phát đơn đặt hàng ngay khi: $\text{Tồn khả dụng} \le ROP$.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 7 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Mô phỏng Vận hành</div>
-        <div class="slide-title">6. Mô Phỏng Đa Kịch Bản & Phân Tích Độ Nhạy Chi Phí</div>
-      </div>
-      <div class="badge badge-amber">Simulation & Stress-Test</div>
-    </div>
-    <div class="slide-content">
-      <div class="card-box" style="padding: 0.8rem; margin-bottom: 0.5rem; font-size: 0.9rem;">
-        <strong>3 Kịch bản Thử nghiệm:</strong> 1) Chuẩn (Normal L=7d) • 2) Sốc Nhu cầu (+50% Spike) • 3) Giao hàng trễ (Lead Time x2 = 14d).
-      </div>
-      <table class="slide-table">
-        <thead>
-          <tr>
-            <th>Chính sách Tồn kho</th>
-            <th>Mô hình Nguồn</th>
-            <th>Fill Rate Gộp (%)</th>
-            <th>Tỷ lệ Hết hàng (%)</th>
-            <th>Lưu kho ($)</th>
-            <th>Đặt hàng ($)</th>
-            <th>Thiếu hàng ($)</th>
-            <th>Tổng Chi phí ($)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="color: #64748b; font-style: italic;">
-            <td>Oracle (Cận dưới lý thuyết)</td>
-            <td>Nhu cầu thực</td>
-            <td>94.88%</td>
-            <td>2.93%</td>
-            <td>$629</td>
-            <td>$6,740</td>
-            <td>$5,476</td>
-            <td>$12,845</td>
-          </tr>
-          <tr style="background: #f0fdf4; font-weight: 700;">
-            <td>Baseline (Cửa sổ 91 ngày)</td>
-            <td>Trung bình trượt</td>
-            <td>93.07%</td>
-            <td>4.44%</td>
-            <td>$1,022</td>
-            <td>$10,700</td>
-            <td>$7,409</td>
-            <td>$19,131 (Thấp nhất)</td>
-          </tr>
-          <tr>
-            <td>Point Forecast (Error-σ)</td>
-            <td>LightGBM</td>
-            <td>91.05%</td>
-            <td>4.39%</td>
-            <td>$937 (Tiết kiệm)</td>
-            <td>$10,765</td>
-            <td>$9,566</td>
-            <td>$21,269</td>
-          </tr>
-          <tr>
-            <td>Point Forecast (Window-σ)</td>
-            <td>LightGBM</td>
-            <td>91.16%</td>
-            <td>4.38%</td>
-            <td>$952</td>
-            <td>$10,655</td>
-            <td>$9,449</td>
-            <td>$21,056</td>
-          </tr>
-          <tr>
-            <td>Quantile Forecast ($q_{0.90}$)</td>
-            <td>Chronos-2</td>
-            <td>86.09%</td>
-            <td>12.43%</td>
-            <td>$720</td>
-            <td>$12,430</td>
-            <td>$14,862</td>
-            <td>$28,012</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="card-box green" style="padding: 0.75rem; font-size: 0.88rem; margin-top: 0.5rem;">
-        💡 <strong>Phân tích độ nhạy:</strong> LightGBM giúp giảm sâu chi phí lưu kho ($937 so với $1,022). Khi chi phí lưu kho $h$ tăng lên (mức cao), chính sách dự báo LightGBM đem lại lợi nhuận biên vượt trội so với baseline lịch sử.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 8 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Trí tuệ Nhân tạo</div>
-        <div class="slide-title">7. Trợ Lý AI Copilot & Kiến Trúc Chống Ảo Giác</div>
-      </div>
-      <div class="badge badge-purple">LLM Copilot</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box rose">
-          <div class="box-title">🛑 Luật Bắt Buộc Số 6 (AGENTS.md)</div>
-          <p style="font-size: 0.92rem; line-height: 1.6;">
-            <strong>LLM tuyệt đối không tự tính hoặc bịa số:</strong> Mọi số liệu (Dự báo, ROP, SS, Lượng đặt, Chi phí) PHẢI do backend tính toán bằng mã nguồn có kiểm thử tự động. LLM chỉ nhận số qua Tool Calling và diễn giải kinh doanh. Nếu thiếu dữ liệu $\rightarrow$ Bắt buộc nói "không có dữ liệu".
-          </p>
-        </div>
-        <div class="card-box green">
-          <div class="box-title">🛠️ 5 Backend Tools Được Kiểm Thử 100%</div>
-          <ul style="padding-left: 1.15rem; font-size: 0.88rem; line-height: 1.6;">
-            <li><code>get_sku_info</code>: Thông tin định danh và phân loại zero_tier.</li>
-            <li><code>get_inventory_policy_recommendation</code>: ROP, SS, Q, Fill Rate.</li>
-            <li><code>get_model_comparison</code>: So sánh WAPE, MASE, MAE.</li>
-            <li><code>get_simulation_summary</code>: Báo cáo chi phí 3 kịch bản.</li>
-            <li><code>check_stockout_risk_skus</code>: Top 5 SKU nguy cơ thiếu hàng.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card-box blue" style="font-size: 0.9rem; padding: 0.9rem;">
-        ⚡ <strong>Chế độ Fallback Ngoại tuyến:</strong> Tích hợp Deterministic Fallback Engine. Ngay cả khi chưa nạp API Key hoặc mất kết nối Internet, hệ thống vẫn gọi chính xác 100% các backend tools và phản hồi mượt mà cho người dùng.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 9 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Demo Ứng dụng Thực tế</div>
-        <div class="slide-title">8. Demo Siêu Thị Mini An Nhiên Mart (`:4174`)</div>
-      </div>
-      <div class="badge badge-green">Live Demo</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-3">
-        <div class="card-box green">
-          <div class="box-title">💰 Tổng quan Doanh thu</div>
-          <div style="font-size: 1.8rem; font-weight: 800; color: var(--navy); margin: 0.3rem 0;">
-            3.864.000 đ
-          </div>
-          <div style="font-size: 0.85rem; color: #475569;">
-            Doanh số 14 ngày mẫu • 93 đơn vị bán ra • 384 đơn vị tồn kho khả dụng.
-          </div>
-        </div>
-        <div class="card-box blue">
-          <div class="box-title">📦 Danh mục 12 Sản phẩm</div>
-          <div style="font-size: 1.8rem; font-weight: 800; color: var(--navy); margin: 0.3rem 0;">
-            12 SKUs
-          </div>
-          <div style="font-size: 0.85rem; color: #475569;">
-            Lọc theo ngành hàng, tìm kiếm tên không dấu, xem chi tiết giá vốn và giá bán.
-          </div>
-        </div>
-        <div class="card-box rose">
-          <div class="box-title">⚠️ Cảnh báo Tồn tối thiểu</div>
-          <div style="font-size: 1.8rem; font-weight: 800; color: #be123c; margin: 0.3rem 0;">
-            2 Mặt hàng
-          </div>
-          <div style="font-size: 0.85rem; color: #475569;">
-            Cảnh báo thông minh khi lượng tồn kho cuối kỳ chạm ngưỡng tối thiểu.
-          </div>
-        </div>
-      </div>
-      <div class="card-box" style="padding: 1rem; font-size: 0.92rem; line-height: 1.6;">
-        🌟 <strong>Tính năng nổi bật:</strong> Giao diện tối ưu cho tablet thu ngân và mobile; theo dõi nhật ký nhập - bán chi tiết từng ngày; liên kết trực tiếp tới các mô-đun phân tích dự báo nâng cao.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 10: UML CLASS DIAGRAM -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Kỹ nghệ Phần mềm</div>
-        <div class="slide-title">9. Thiết Kế Hướng Đối Tượng & Biểu Đồ Lớp (UML Class Diagram)</div>
-      </div>
-      <div class="badge badge-purple">Software Architecture</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box blue">
-          <div class="box-title">🏛️ Phân Tầng Đóng Gói (Layered Architecture)</div>
-          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.65;">
-            <li><strong>Tầng Dự báo:</strong> <code>BaseForecaster</code> (trừu tượng) $\rightarrow$ <code>LightGBMForecaster</code>, <code>ChronosForecaster</code>, <code>BaselineForecaster</code> kế thừa đa hình.</li>
-            <li><strong>Tầng Tồn kho:</strong> <code>InventoryPolicy</code> (tính ROP, SS, Q) $\rightarrow$ <code>InventorySimulator</code> (mô phỏng Lost Sales) $\rightarrow$ <code>SimulationResult</code>.</li>
-            <li><strong>Tầng AI Copilot:</strong> <code>InventoryAssistant</code> $\rightarrow$ <code>BackendToolRegistry</code> (5 công cụ chuẩn hóa) $\rightarrow$ <code>ChatResponse</code> xác thực.</li>
-            <li><strong>Tầng Dữ liệu:</strong> <code>DataRepository</code> áp dụng Repository Pattern, kết nối YAML, CSV và Parquet.</li>
-          </ul>
-        </div>
-        <div class="card-box green">
-          <div class="box-title">📐 Mô Hình Dữ liệu Nghiêm Ngặt (Pydantic Schemas)</div>
-          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.65;">
-            <li><code>SkuSummary</code> $\rightarrow$ <code>SkuDetail</code> (kế thừa mở rộng giá bán, nhu cầu TB).</li>
-            <li><code>ChatRequest</code> $\rightarrow$ <code>ChatResponse</code> (kiểm định tham số đầu vào và kết quả đầu ra).</li>
-            <li><code>ModelMetric</code> & <code>SimulationSummary</code> (chuẩn hóa bảng đo lường khoa học).</li>
-            <li><strong>Cam kết:</strong> 100% Type-hinting, docstrings chuẩn, không phụ thuộc cứng, dễ mở rộng thêm mô hình mới.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card-box" style="padding: 0.75rem 1rem; font-size: 0.85rem; background: #f1f5f9; border-color: #cbd5e1;">
-        💡 <em>Biểu đồ lớp UML chi tiết theo chuẩn Mermaid đã được tích hợp đầy đủ tại Mục 6.3 trong Báo Cáo NCKH toàn văn.</em>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 11 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Nền tảng Quản trị</div>
-        <div class="slide-title">10. Dashboard Quản Trị Enterprise Dark Theme (`:8000`)</div>
-      </div>
-      <div class="badge badge-blue">Enterprise Platform</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box">
-          <div class="box-title">🖥️ Trực quan hóa Tối ưu Tồn kho</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.88rem; line-height: 1.7;">
-            <li><strong>4 Thẻ KPI Động:</strong> ROP, SS, Lượng đặt Q, Fill Rate.</li>
-            <li><strong>Biểu đồ Cột Xếp chồng Plotly:</strong> Phân rã trực quan Chi phí lưu kho, đặt hàng và thiếu hàng.</li>
-            <li><strong>Stockout Watchlist:</strong> Bảng cảnh báo các mặt hàng có nguy cơ đứt hàng cao nhất kèm giải pháp nghiệp vụ.</li>
-          </ul>
-        </div>
-        <div class="card-box purple">
-          <div class="box-title">🤖 Trợ lý AI Copilot Tương tác Cao</div>
-          <ul style="padding-left: 1.25rem; font-size: 0.88rem; line-height: 1.7;">
-            <li><strong>Giao diện Chat Chuẩn SaaS:</strong> Luồng đàm thoại người dùng và AI trực quan.</li>
-            <li><strong>Huy hiệu Xác thực Backend:</strong> Minh bạch số liệu đã kiểm chứng.</li>
-            <li><strong>Thẻ Công cụ Thực thi:</strong> Hiển thị rõ ràng tool nào vừa được gọi.</li>
-            <li><strong>Thanh Gợi ý Nhanh:</strong> Bấm hỏi ROP/SS chỉ bằng 1 click.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 12 -->
-  <div class="slide">
-    <div class="slide-header">
-      <div>
-        <div class="slide-category">Tổng kết & Đánh giá</div>
-        <div class="slide-title">11. Kết Luận, Hạn Chế & Hướng Phát Triển</div>
-      </div>
-      <div class="badge badge-green">Conclusion</div>
-    </div>
-    <div class="slide-content">
-      <div class="grid-2">
-        <div class="card-box green">
-          <div class="box-title">✅ Kết Quả Đạt Được</div>
-          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.6;">
-            <li>Hoàn thành xuất sắc 8/8 phase theo lộ trình 16 tuần tại <code>AGENTS.md</code>.</li>
-            <li>Quy trình thực nghiệm khoa học, không rò rỉ dữ liệu, kiểm chứng công bằng giữa Foundation Model và ML.</li>
-            <li>Ứng dụng hoạt động hoàn chỉnh end-to-end với backend FastAPI và frontend React + Plotly.</li>
-          </ul>
-        </div>
-        <div class="card-box amber">
-          <div class="box-title">🚀 Hướng Phát Triển Tương Lai</div>
-          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.6;">
-            <li><strong>Fine-tuning Foundation Model:</strong> Tinh chỉnh Amazon Chronos trên dữ liệu bán lẻ chuỗi tại Việt Nam.</li>
-            <li><strong>Tích hợp phần cứng POS:</strong> Kết nối trực tiếp máy quét mã vạch và cổng VietQR theo thời gian thực.</li>
-            <li><strong>Mô hình chuỗi đa tầng:</strong> Mở rộng bài toán tối ưu tồn kho cho hệ thống kho trung tâm (DC) và nhiều cửa hàng vệ tinh.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 13 -->
-  <div class="slide">
-    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1.25rem;">
-      <div style="font-size: 1rem; font-weight: 700; color: var(--blue-accent); text-transform: uppercase; letter-spacing: 0.1em;">
-        TRƯỜNG ĐẠI HỌC ĐÔNG Á — KHOA CÔNG NGHỆ THÔNG TIN
-      </div>
-      <h1 style="font-size: 2.8rem; font-weight: 800; color: var(--navy);">
-        XIN CHÂN THÀNH CẢM ƠN!
-      </h1>
-      <div style="font-size: 1.2rem; color: #475569; max-width: 750px; line-height: 1.6;">
-        Em xin trân trọng cảm ơn Quý Thầy/Cô trong Hội đồng chấm thi đã lắng nghe bài báo cáo nghiên cứu của em.
-      </div>
-      <div class="card-box blue" style="text-align: left; max-width: 650px; width: 100%; margin-top: 0.5rem; font-size: 0.95rem;">
-        <div>👤 <strong>Sinh viên báo cáo:</strong> Đặng Công Vũ — MSV: <strong>105135</strong> (Lớp ST23D)</div>
-        <div>🌐 <strong>Web Demo Nền tảng:</strong> <code>http://localhost:8000</code></div>
-        <div>🏪 <strong>Demo An Nhiên Mart:</strong> <code>http://localhost:4174</code></div>
-        <div>📑 <strong>Tài liệu API Swagger:</strong> <code>http://localhost:8000/docs</code></div>
-      </div>
-      <div style="font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-top: 0.5rem;">
-        Kính mời Quý Thầy/Cô và Hội đồng đặt câu hỏi phản biện!
-      </div>
-    </div>
-  </div>
-
 </div>
 
-<!-- Footer Controls -->
-<div class="presentation-footer" style="width: 95vw; max-width: 1360px; margin-top: 0.75rem; border-radius: 8px;">
-  <div>
-    <strong>Trường ĐH Đông Á</strong> • Đặng Công Vũ (ST23D - 105135) • Báo Cáo NCKH
+<div class="stage">
+  <!-- Slide 1: Cover -->
+  <div class="slide active">
+    <div class="slide-header">
+      <div class="slide-title">TRƯỜNG ĐẠI HỌC ĐÔNG Á — KHOA CÔNG NGHỆ THÔNG TIN</div>
+      <span class="slide-badge">BÁO CÁO NGHIÊN CỨU KHOA HỌC 2025–2026</span>
+    </div>
+    <div class="slide-body single" style="text-align:center;">
+      <div>
+        <img src="/docs-assets/uda_logo.png" alt="UDA Logo" style="height:105px;margin-bottom:16px;" />
+        <h1 style="font-size:28px;color:#0f2c59;line-height:1.35;margin-bottom:16px;">
+          XÂY DỰNG HỆ THỐNG DỰ BÁO NHU CẦU &amp; TỐI ƯU TỒN KHO BÁN LẺ<br/>
+          ỨNG DỤNG MACHINE LEARNING, TIME-SERIES FOUNDATION MODEL VÀ TRỢ LÝ LLM
+        </h1>
+        <p style="font-size:16px;color:#1e3a8a;font-weight:700;margin-bottom:20px;">
+          Thực nghiệm trên dữ liệu Walmart M5 (CA_1) &amp; Hệ thống quản trị Siêu thị mini An Nhiên Mart
+        </p>
+        <div style="display:inline-block;text-align:left;background:#f8fafc;border:2px solid #339966;padding:16px 28px;border-radius:10px;font-size:15px;line-height:1.7;">
+          <div><strong>Sinh viên thực hiện:</strong> Đặng Công Vũ</div>
+          <div><strong>Mã sinh viên:</strong> 105135 — <strong>Lớp:</strong> ST23D</div>
+          <div><strong>Khoa:</strong> Công nghệ Thông tin — Trường Đại học Đông Á</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 1 / 10</span></div>
   </div>
-  <div style="display: flex; align-items: center; gap: 1rem;">
-    <span id="slide-counter" style="font-weight: 700; color: #38bdf8;">Slide 1 / 13</span>
-    <button class="nav-btn" onclick="prevSlide()">◀ Trước (<span class="key-hint">←</span>)</button>
-    <button class="nav-btn" onclick="nextSlide()">Sau (<span class="key-hint">→</span>) ▶</button>
+
+  <!-- Slide 2: Architecture -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">1. KIẾN TRÚC TỔNG THỂ HỆ THỐNG 3 TẦNG</div>
+      <span class="slide-badge">System Architecture</span>
+    </div>
+    <div class="slide-body single">
+      <div class="img-wrap">
+        <img src="/docs-assets/system_architecture.png" alt="System Architecture" />
+        <div class="img-cap">Kiến trúc kết nối ReactJS + Plotly Frontend, FastAPI + LLM Tool Calling và Tầng mô hình ML/TSFM</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 2 / 10</span></div>
+  </div>
+
+  <!-- Slide 3: Class Diagram Draw.io -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">2. BIỂU ĐỒ LỚP HỆ THỐNG (UML CLASS DIAGRAM - DRAW.IO)</div>
+      <span class="slide-badge">Object-Oriented Design</span>
+    </div>
+    <div class="slide-body single">
+      <div class="img-wrap">
+        <img src="/docs-assets/class_diagram.png" alt="UML Class Diagram Draw.io" />
+        <div class="img-cap">Biểu đồ lớp thiết kế trên Draw.io thể hiện 4 phân hệ: Forecasting, Inventory, API Schemas và LLM Tool Registry</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 3 / 10</span></div>
+  </div>
+
+  <!-- Slide 4: Data & EDA -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">3. DỮ LIỆU THỰC NGHIỆM WALMART M5 &amp; PHÂN TÍCH EDA</div>
+      <span class="slide-badge">Phase 1 &amp; Phase 2</span>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>Đặc trưng dữ liệu chuỗi thời gian bán lẻ</h3>
+        <ul>
+          <li><strong>Tập dữ liệu chuẩn Walmart M5:</strong> 60 SKU phân tầng tại cửa hàng <code>CA_1</code> (California) trong 1.941 ngày.</li>
+          <li><strong>3 ngành hàng:</strong> FOODS, HOBBIES, HOUSEHOLD.</li>
+          <li><strong>Tính mùa vụ:</strong> Doanh số tăng mạnh vào thứ Bảy – Chủ Nhật và 10 ngày đầu tháng (lịch cấp phát SNAP).</li>
+          <li><strong>Nhu cầu gián đoạn (Zero-sales):</strong> Tỷ lệ lớn ngày không phát sinh lượt mua → Sử dụng WAPE &amp; MASE, cấm dùng MAPE.</li>
+        </ul>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/02_seasonality_dow_month.png" alt="EDA Seasonality" />
+        <div class="img-cap">Quy luật mùa vụ theo thứ trong tuần và theo tháng trên tập M5 CA_1</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 4 / 10</span></div>
+  </div>
+
+  <!-- Slide 5: Forecasting Results -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">4. KẾT QUẢ DỰ BÁO NHU CẦU (13-FOLD ROLLING BACKTEST)</div>
+      <span class="slide-badge">Phase 3 &amp; Phase 4</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <table class="slide-table">
+          <thead>
+            <tr><th>Mô hình</th><th>WAPE (%)</th><th>MASE</th><th>MAE</th><th>RMSE</th><th>Bias</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Chronos2_History</strong></td><td><strong>59.34%</strong></td><td><strong>0.750</strong></td><td><strong>1.452</strong></td><td>4.519</td><td>-0.605</td></tr>
+            <tr><td><strong>Chronos2_Covariates</strong></td><td>59.73%</td><td>0.754</td><td>1.462</td><td>4.550</td><td>-0.607</td></tr>
+            <tr><td><strong>Chronos_Bolt</strong></td><td>60.78%</td><td>0.761</td><td>1.487</td><td>4.749</td><td>-0.720</td></tr>
+            <tr><td><strong>LightGBM (25 feat)</strong></td><td>64.76%</td><td>0.918</td><td>1.585</td><td><strong>4.506</strong></td><td><strong>-0.142</strong></td></tr>
+            <tr><td>MovingAverage (28d)</td><td>73.06%</td><td>0.918</td><td>1.788</td><td>5.561</td><td>-0.008</td></tr>
+            <tr><td>SeasonalNaive (lag-7)</td><td>79.08%</td><td>1.027</td><td>1.935</td><td>5.608</td><td>-0.128</td></tr>
+            <tr><td>Naive</td><td>88.43%</td><td>1.138</td><td>2.164</td><td>6.465</td><td>+0.287</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/chronos_sample_skus.png" alt="Chronos Forecast" />
+        <div class="img-cap">Dự báo phân vị Zero-shot của mô hình nền tảng Amazon Chronos</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 5 / 10</span></div>
+  </div>
+
+  <!-- Slide 6: Inventory Simulation -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">5. TỐI ƯU TỒN KHO (ROP, SS, Q) &amp; MÔ PHỎNG LOST SALES</div>
+      <span class="slide-badge">Phase 5</span>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>Công thức &amp; Kết quả mô phỏng (Kịch bản Normal)</h3>
+        <ul>
+          <li><code>ROP = d̄ × L + SS</code> (Lead time <code>L = 7</code> ngày).</li>
+          <li><code>SS = z × σ_d × √L</code> (Service Level 95% → <code>z ≈ 1.645</code>).</li>
+          <li><strong>Baseline (91d):</strong> Fill Rate <strong>93.07%</strong>, Tổng chi phí <strong>$19,131.28</strong>.</li>
+          <li><strong>LightGBM (Point Forecast):</strong> Giảm chi phí lưu kho xuống <strong>$937.22 – $998.95</strong> và tỷ lệ đứt hàng còn <strong>4.13%</strong>.</li>
+          <li>Đánh giá đầy đủ trên 3 kịch bản: <code>normal</code>, <code>demand_spike</code> (+50% cầu), <code>lead_time_extended</code> (L=14 ngày).</li>
+        </ul>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_05_m5_inventory.png" alt="Inventory UI" />
+        <div class="img-cap">Giao diện phân tích ROP, SS, phân rã chi phí và cảnh báo đứt hàng</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 6 / 10</span></div>
+  </div>
+
+  <!-- Slide 7: UI Store Overview -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">6. GIAO DIỆN SIÊU THỊ MINI AN NHIÊN MART — TỔNG QUAN</div>
+      <span class="slide-badge">Live Web Dashboard</span>
+    </div>
+    <div class="slide-body single">
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_01_store_overview.png" alt="Store Overview UI" />
+        <div class="img-cap">Màn hình Tổng quan cửa hàng: Doanh thu 29.856.000 đ, cảnh báo 5 mặt hàng chạm ngưỡng tối thiểu</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 7 / 10</span></div>
+  </div>
+
+  <!-- Slide 8: UI Products & Detail -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">7. GIAO DIỆN QUẢN LÝ SẢN PHẨM &amp; CHI TIẾT NHẬP – BÁN</div>
+      <span class="slide-badge">Product Catalog &amp; Ledger</span>
+    </div>
+    <div class="slide-body">
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_02_store_products.png" alt="Products UI" />
+        <div class="img-cap">Danh mục 12 mặt hàng thiết yếu kèm bộ lọc ngành hàng &amp; trạng thái</div>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_03_product_detail.png" alt="Product Detail Modal" />
+        <div class="img-cap">Hộp thoại chi tiết mặt hàng Gạo thơm ST25 và lịch sử 14 ngày</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 8 / 10</span></div>
+  </div>
+
+  <!-- Slide 9: UI Forecasting & AI Copilot -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">8. GIAO DIỆN DỰ BÁO M5 &amp; TRỢ LÝ AI COPILOT KHÔNG ẢO GIÁC</div>
+      <span class="slide-badge">Phase 6 &amp; Phase 7</span>
+    </div>
+    <div class="slide-body">
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_04_m5_forecasting.png" alt="Forecasting UI" />
+        <div class="img-cap">Màn hình đối chiếu sai số WAPE &amp; MAE giữa các mô hình</div>
+      </div>
+      <div class="img-wrap">
+        <img src="/docs-assets/ui_06_ai_assistant.png" alt="AI Copilot UI" />
+        <div class="img-cap">Trợ lý AI gọi hàm get_sku_info &amp; get_inventory_policy_recommendation</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Đặng Công Vũ (105135 - ST23D)</span><span>Slide 9 / 10</span></div>
+  </div>
+
+  <!-- Slide 10: Conclusion -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-title">9. KẾT LUẬN, KIỂM THỬ &amp; HƯỚNG PHÁT TRIỂN</div>
+      <span class="slide-badge">Phase 8 — Tổng kết</span>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>Kết quả đạt được &amp; Kiểm chứng</h3>
+        <ul>
+          <li>Hoàn thành trọn vẹn 8 Phase theo đúng chuẩn <code>AGENTS.md</code>.</li>
+          <li><strong>Kiểm thử tự động đạt 100%:</strong> 19/19 test API &amp; LLM Tool Calling (pytest), 8/8 test logic cửa hàng.</li>
+          <li><strong>Đầy đủ hồ sơ nghiên cứu:</strong> Báo cáo Word có trang bìa ĐH Đông Á, Biểu đồ lớp Draw.io và bộ ảnh giao diện thực tế.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hạn chế &amp; Hướng phát triển</h3>
+        <ul>
+          <li><strong>Hạn chế:</strong> Lead time đang giả định cố định theo từng kịch bản (7 hoặc 14 ngày); dữ liệu cửa hàng demo gồm 14 ngày.</li>
+          <li><strong>Hướng mở rộng:</strong> Mô phỏng Stochastic Lead Time, tối ưu tồn kho đa điểm (Multi-echelon) và kết nối trực tiếp máy POS tại siêu thị mini.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Cảm ơn Thầy/Cô và Hội đồng đã lắng nghe! — Đặng Công Vũ (105135 - ST23D)</span><span>Slide 10 / 10</span></div>
   </div>
 </div>
 
 <script>
-  let currentSlide = 0;
+  let idx = 0;
   const slides = document.querySelectorAll('.slide');
-  const counter = document.getElementById('slide-counter');
-
-  function showSlide(index) {
-    if (index < 0) index = 0;
-    if (index >= slides.length) index = slides.length - 1;
-    slides.forEach((s, idx) => {
-      s.classList.toggle('active', idx === index);
-    });
-    currentSlide = index;
-    counter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+  const counter = document.getElementById('counter');
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
   }
-
-  function nextSlide() {
-    showSlide(currentSlide + 1);
-  }
-
-  function prevSlide() {
-    showSlide(currentSlide - 1);
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      nextSlide();
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      prevSlide();
-    }
+  function nextSlide() { show(idx + 1); }
+  function prevSlide() { show(idx - 1); }
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
   });
 </script>
-
 </body>
 </html>

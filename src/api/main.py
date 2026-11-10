@@ -85,6 +85,25 @@ def download_slides_powerpoint():
     )
 
 
+@app.get("/download/drawio", tags=["Reports & Slides"])
+def download_drawio_diagram():
+    """Tải về file nguồn Biểu đồ lớp chuẩn Draw.io (.drawio)."""
+    drawio_file = DOCS_DIR / "assets" / "class_diagram.drawio"
+    if not drawio_file.exists():
+        raise HTTPException(status_code=404, detail="Không tìm thấy file class_diagram.drawio")
+    return FileResponse(
+        drawio_file,
+        media_type="application/xml",
+        filename="class_diagram.drawio",
+    )
+
+
+# Mount thư mục assets của báo cáo để hiển thị hình ảnh trực tuyến
+assets_dir = DOCS_DIR / "assets"
+if assets_dir.exists():
+    app.mount("/docs-assets", StaticFiles(directory=str(assets_dir)), name="docs_assets")
+
+
 # Tích hợp phục vụ Frontend React (Single Page Application) nếu thư mục dist tồn tại
 dist_dir = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
 if dist_dir.exists():

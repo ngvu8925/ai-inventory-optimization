@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 975" width="1600" height="975">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="uml-inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    </marker>
+    <marker id="uml-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="975" fill="#ffffff"/>
+  <text x="800" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f2c59">BIỂU ĐỒ LỚP HỆ THỐNG DỰ BÁO NHU CẦU &amp; TỐI ƯU TỒN KHO (UML CLASS DIAGRAM - DRAW.IO)</text>
+  <text x="800" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#475569">Đề tài NCKH Sinh viên • Trường Đại học Đông Á • Sinh viên: Đặng Công Vũ (MSV: 105135 - Lớp ST23D)</text>
+  <rect x="25" y="70" width="565" height="450" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4"/><rect x="25" y="70" width="370" height="24" rx="4" fill="#0284c7"/><text x="37" y="86" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">Package: src.forecasting (Dự báo Nhu cầu)</text><rect x="615" y="70" width="960" height="450" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4"/><rect x="615" y="70" width="370" height="24" rx="4" fill="#d97706"/><text x="627" y="86" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">Package: src.inventory (Tối ưu & Mô phỏng Tồn kho)</text><rect x="25" y="550" width="565" height="400" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/><rect x="25" y="550" width="370" height="24" rx="4" fill="#475569"/><text x="37" y="566" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">Package: src.api (FastAPI & Pydantic Schemas)</text><rect x="615" y="550" width="960" height="400" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6,4"/><rect x="615" y="550" width="370" height="24" rx="4" fill="#7c3aed"/><text x="627" y="566" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">Package: src.llm & Repository (AI Copilot & Tool Calling)</text><g transform="translate(165,108)">
+  <rect x="0" y="0" width="280" height="148" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 276 0 Q 280 0 280 4 L 280 44 L 0 44 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="20" cy="22.0" r="10" fill="#a6b8c7" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="26.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">A</text>
+  <text x="148.0" y="16" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-style="italic" fill="#374151">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="148.0" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">BaseForecaster</text>
+  <text x="10" y="62" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ model_name: str</text>
+  <text x="10" y="82" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ horizon: int = 28</text>
+  <line x1="0" y1="96" x2="280" y2="96" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="10" y="114" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ fit(history_df: DataFrame)*: void</text>
+  <text x="10" y="134" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ predict(horizon: int)*: DataFrame</text>
+</g><g transform="translate(40,310)">
+  <rect x="0" y="0" width="250" height="154" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 30 L 0 30 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="133.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">BaselineForecaster</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ baseline_type: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ window_size: int = 28</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ season_length: int = 7</text>
+  <line x1="0" y1="102" x2="250" y2="102" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="10" y="120" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ fit(history_df: DataFrame)</text>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ predict(horizon: int): DataFrame</text>
+</g><g transform="translate(310,310)">
+  <rect x="0" y="0" width="265" height="174" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 261 0 Q 265 0 265 4 L 265 30 L 0 30 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="140.5" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">LightGBMForecaster</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- params: dict</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- features: list[str] (25 lags/cov)</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- model: lgb.Booster</text>
+  <line x1="0" y1="102" x2="265" y2="102" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="10" y="120" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ extract_features(df): DataFrame</text>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ fit(history_df: DataFrame)</text>
+  <text x="10" y="160" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ predict(horizon: int): DataFrame</text>
+</g><g transform="translate(635,108)">
+  <rect x="0" y="0" width="285" height="154" rx="4" fill="#ffffff" stroke="#9333ea" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 281 0 Q 285 0 285 4 L 285 30 L 0 30 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="150.5" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">ChronosForecaster</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ model_id: str = 'chronos-bolt'</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ device: str = 'cpu'</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- pipeline: ChronosPipeline</text>
+  <line x1="0" y1="102" x2="285" y2="102" stroke="#9333ea" stroke-width="1.2"/>
+  <text x="10" y="120" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ predict_quantiles(ctx, H, q)</text>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ predict(horizon: int): DataFrame</text>
+</g><g transform="translate(945,108)">
+  <rect x="0" y="0" width="290" height="214" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 286 0 Q 290 0 290 4 L 290 30 L 0 30 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="153.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">InventoryPolicy</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ policy_name: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ service_level: float = 0.95</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ lead_time_days: int = 7</text>
+  <text x="10" y="108" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ reorder_qty_days: int = 14</text>
+  <line x1="0" y1="122" x2="290" y2="122" stroke="#d97706" stroke-width="1.2"/>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ calculate_z(sl: float): float</text>
+  <text x="10" y="160" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ calculate_safety_stock(sigma, L)</text>
+  <text x="10" y="180" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ calculate_rop(mean_d, ss): float</text>
+  <text x="10" y="200" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ calculate_order_qty(mean_d): float</text>
+</g><g transform="translate(1275,108)">
+  <rect x="0" y="0" width="280" height="194" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 276 0 Q 280 0 280 4 L 280 30 L 0 30 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="148.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">InventorySimulator</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ scenario: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ holding_cost_rate: float = 0.002</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ ordering_cost: float = 5.0</text>
+  <text x="10" y="108" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ shortage_cost: float = 2.0</text>
+  <line x1="0" y1="122" x2="280" y2="122" stroke="#d97706" stroke-width="1.2"/>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ simulate_lost_sales(policy, d)</text>
+  <text x="10" y="160" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ run_all_scenarios(): DataFrame</text>
+  <text x="10" y="180" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ compute_sensitivity_grid()</text>
+</g><g transform="translate(1275,325)">
+  <rect x="0" y="0" width="280" height="202" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 276 0 Q 280 0 280 4 L 280 30 L 0 30 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="148.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">SimulationResult</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ model: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ policy: str</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ fill_rate_pooled: float</text>
+  <text x="10" y="108" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ stockout_rate: float</text>
+  <text x="10" y="128" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ cost_holding: float</text>
+  <text x="10" y="148" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ cost_ordering: float</text>
+  <text x="10" y="168" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ cost_shortage: float</text>
+  <text x="10" y="188" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ cost_total: float</text>
+</g><g transform="translate(635,300)">
+  <rect x="0" y="0" width="600" height="214" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 596 0 Q 600 0 600 4 L 600 30 L 0 30 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="308.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">DataRepository</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- root_dir: Path</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- configs_dir: Path (assumptions.yaml, demo_store.json)</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- results_dir: Path (forecasting/*.csv, inventory/*.csv)</text>
+  <line x1="0" y1="102" x2="600" y2="102" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="10" y="120" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_assumptions(): dict</text>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_skus(): list[SkuSummary] | + get_sku_detail(item_id: str): SkuDetail</text>
+  <text x="10" y="160" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_forecasting_comparison(): list[dict]</text>
+  <text x="10" y="180" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_simulation_summary(scenario: str): list[SimulationResult]</text>
+  <text x="10" y="200" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_sku_inventory_recommendation(item_id, scenario, policy): dict</text>
+</g><g transform="translate(40,595)">
+  <rect x="0" y="0" width="250" height="162" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 30 L 0 30 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="133.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">SkuSummary</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ item_id: str &lt;&lt;PK&gt;&gt;</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ dept_id: str</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ cat_id: str</text>
+  <text x="10" y="108" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ store_id: str = 'CA_1'</text>
+  <text x="10" y="128" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ total_sales_train: float</text>
+  <text x="10" y="148" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ zero_tier: str</text>
+</g><g transform="translate(320,595)">
+  <rect x="0" y="0" width="250" height="122" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 30 L 0 30 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="133.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">SkuDetail</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ sell_price: float</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ mean_daily_sales: float</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ std_daily_sales: float</text>
+  <text x="10" y="108" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ avg_inventory: float</text>
+</g><g transform="translate(40,780)">
+  <rect x="0" y="0" width="250" height="102" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 30 L 0 30 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="133.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">ChatRequest</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ message: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ history: list[ChatMessage]</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ temperature: float = 0.0</text>
+</g><g transform="translate(320,780)">
+  <rect x="0" y="0" width="250" height="102" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 30 L 0 30 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="133.0" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">ChatResponse</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ reply: str</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ tools_called: list[str]</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ data_verified: bool = True</text>
+</g><g transform="translate(635,595)">
+  <rect x="0" y="0" width="440" height="188" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 436 0 Q 440 0 440 4 L 440 44 L 0 44 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <circle cx="20" cy="22.0" r="10" fill="#b9e0a5" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="26.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">U</text>
+  <text x="228.0" y="16" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-style="italic" fill="#374151">&lt;&lt;utility&gt;&gt;</text>
+  <text x="228.0" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">BackendToolRegistry</text>
+  <text x="10" y="62" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ TOOLS_MAP: dict[str, Callable]</text>
+  <line x1="0" y1="76" x2="440" y2="76" stroke="#15803d" stroke-width="1.2"/>
+  <text x="10" y="94" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_sku_info(item_id: str): dict</text>
+  <text x="10" y="114" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_inventory_policy_recommendation(id, scen, pol)</text>
+  <text x="10" y="134" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_model_comparison(): list[dict]</text>
+  <text x="10" y="154" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ get_simulation_summary(scenario: str): list[dict]</text>
+  <text x="10" y="174" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ check_stockout_risk_skus(scenario: str, top_n: int)</text>
+</g><g transform="translate(1120,595)">
+  <rect x="0" y="0" width="435" height="194" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8" filter="url(#shadow)"/>
+  <path d="M 0 4 Q 0 0 4 0 L 431 0 Q 435 0 435 4 L 435 30 L 0 30 Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <circle cx="20" cy="15.0" r="10" fill="#add1b2" stroke="#333333" stroke-width="1.2"/>
+  <text x="20" y="19.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111">C</text>
+  <text x="225.5" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">InventoryAssistant</text>
+  <text x="10" y="48" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ model_name: str = 'gemini-2.5-flash'</text>
+  <text x="10" y="68" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">+ api_key: Optional[str]</text>
+  <text x="10" y="88" font-family="Consolas, monospace" font-size="11.2" fill="#1f2937">- client: genai.Client</text>
+  <line x1="0" y1="102" x2="435" y2="102" stroke="#6d28d9" stroke-width="1.2"/>
+  <text x="10" y="120" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">+ chat(msg: str, history: list, temp: float): ChatResponse</text>
+  <text x="10" y="140" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">- _chat_with_gemini(msg: str, history: list): ChatResponse</text>
+  <text x="10" y="160" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">- _chat_offline_fallback(msg: str): ChatResponse</text>
+  <text x="10" y="180" font-family="Consolas, monospace" font-size="11.2" fill="#0f2c59">- _execute_tool(tool_name: str, args: dict): dict</text>
+</g><path d="M 165 310 L 165 275 L 260 275 L 260 246" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#uml-inherit)"/><path d="M 442 310 L 442 275 L 350 275 L 350 246" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#uml-inherit)"/><path d="M 635 165 L 447 165" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#uml-inherit)"/><text x="540" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-style="italic" fill="#334155">extends</text><path d="M 320 650 L 292 650" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#uml-inherit)"/><path d="M 1275 175 L 1237 175" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#uml-arrow)"/><text x="1256" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1e293b">uses</text><path d="M 1415 278 L 1415 323" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#uml-arrow)"/><text x="1460" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1e293b">produces 1..*</text><path d="M 855 595 L 855 504" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#uml-arrow)"/><rect x="862" y="528" width="68" height="18" rx="3" fill="#ffffff" opacity="0.9"/><text x="896" y="541" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">queries 1</text><path d="M 1120 680 L 1077 680" fill="none" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#uml-arrow)"/><text x="1098" y="670" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#6d28d9">calls</text><path d="M 1335 777 L 1335 855 L 572 855" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#uml-arrow)"/><text x="950" y="846" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d">produces verified ChatResponse (data_verified = True)</text><path d="M 635 420 L 600 420 L 600 635 L 572 635" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#uml-arrow)"/>
+</svg>
