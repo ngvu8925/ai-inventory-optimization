@@ -637,12 +637,48 @@
     </div>
   </div>
 
-  <!-- SLIDE 10 -->
+  <!-- SLIDE 10: UML CLASS DIAGRAM -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-category">Kỹ nghệ Phần mềm</div>
+        <div class="slide-title">9. Thiết Kế Hướng Đối Tượng & Biểu Đồ Lớp (UML Class Diagram)</div>
+      </div>
+      <div class="badge badge-purple">Software Architecture</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card-box blue">
+          <div class="box-title">🏛️ Phân Tầng Đóng Gói (Layered Architecture)</div>
+          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.65;">
+            <li><strong>Tầng Dự báo:</strong> <code>BaseForecaster</code> (trừu tượng) $\rightarrow$ <code>LightGBMForecaster</code>, <code>ChronosForecaster</code>, <code>BaselineForecaster</code> kế thừa đa hình.</li>
+            <li><strong>Tầng Tồn kho:</strong> <code>InventoryPolicy</code> (tính ROP, SS, Q) $\rightarrow$ <code>InventorySimulator</code> (mô phỏng Lost Sales) $\rightarrow$ <code>SimulationResult</code>.</li>
+            <li><strong>Tầng AI Copilot:</strong> <code>InventoryAssistant</code> $\rightarrow$ <code>BackendToolRegistry</code> (5 công cụ chuẩn hóa) $\rightarrow$ <code>ChatResponse</code> xác thực.</li>
+            <li><strong>Tầng Dữ liệu:</strong> <code>DataRepository</code> áp dụng Repository Pattern, kết nối YAML, CSV và Parquet.</li>
+          </ul>
+        </div>
+        <div class="card-box green">
+          <div class="box-title">📐 Mô Hình Dữ liệu Nghiêm Ngặt (Pydantic Schemas)</div>
+          <ul style="padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.65;">
+            <li><code>SkuSummary</code> $\rightarrow$ <code>SkuDetail</code> (kế thừa mở rộng giá bán, nhu cầu TB).</li>
+            <li><code>ChatRequest</code> $\rightarrow$ <code>ChatResponse</code> (kiểm định tham số đầu vào và kết quả đầu ra).</li>
+            <li><code>ModelMetric</code> & <code>SimulationSummary</code> (chuẩn hóa bảng đo lường khoa học).</li>
+            <li><strong>Cam kết:</strong> 100% Type-hinting, docstrings chuẩn, không phụ thuộc cứng, dễ mở rộng thêm mô hình mới.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-box" style="padding: 0.75rem 1rem; font-size: 0.85rem; background: #f1f5f9; border-color: #cbd5e1;">
+        💡 <em>Biểu đồ lớp UML chi tiết theo chuẩn Mermaid đã được tích hợp đầy đủ tại Mục 6.3 trong Báo Cáo NCKH toàn văn.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11 -->
   <div class="slide">
     <div class="slide-header">
       <div>
         <div class="slide-category">Nền tảng Quản trị</div>
-        <div class="slide-title">9. Dashboard Quản Trị Enterprise Dark Theme (`:8000`)</div>
+        <div class="slide-title">10. Dashboard Quản Trị Enterprise Dark Theme (`:8000`)</div>
       </div>
       <div class="badge badge-blue">Enterprise Platform</div>
     </div>
@@ -669,12 +705,12 @@
     </div>
   </div>
 
-  <!-- SLIDE 11 -->
+  <!-- SLIDE 12 -->
   <div class="slide">
     <div class="slide-header">
       <div>
         <div class="slide-category">Tổng kết & Đánh giá</div>
-        <div class="slide-title">10. Kết Luận, Hạn Chế & Hướng Phát Triển</div>
+        <div class="slide-title">11. Kết Luận, Hạn Chế & Hướng Phát Triển</div>
       </div>
       <div class="badge badge-green">Conclusion</div>
     </div>
@@ -700,7 +736,7 @@
     </div>
   </div>
 
-  <!-- SLIDE 12 -->
+  <!-- SLIDE 13 -->
   <div class="slide">
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1.25rem;">
       <div style="font-size: 1rem; font-weight: 700; color: var(--blue-accent); text-transform: uppercase; letter-spacing: 0.1em;">
@@ -732,7 +768,7 @@
     <strong>Trường ĐH Đông Á</strong> • Đặng Công Vũ (ST23D - 105135) • Báo Cáo NCKH
   </div>
   <div style="display: flex; align-items: center; gap: 1rem;">
-    <span id="slide-counter" style="font-weight: 700; color: #38bdf8;">Slide 1 / 12</span>
+    <span id="slide-counter" style="font-weight: 700; color: #38bdf8;">Slide 1 / 13</span>
     <button class="nav-btn" onclick="prevSlide()">◀ Trước (<span class="key-hint">←</span>)</button>
     <button class="nav-btn" onclick="nextSlide()">Sau (<span class="key-hint">→</span>) ▶</button>
   </div>

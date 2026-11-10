@@ -127,7 +127,17 @@
 
 ---
 
-### SLIDE 10: GIAO DIỆN QUẢN TRỊ TỒN KHO ENTERPRISE (VITE REACT + PLOTLY)
+### SLIDE 10: THIẾT KẾ HƯỚNG ĐỐI TƯỢNG & BIỂU ĐỒ LỚP (UML CLASS DIAGRAM)
+* **Kiến trúc Phân tầng Đóng gói (Layered Architecture):**
+  - **Tầng Dự báo (Forecasting Core):** Lớp trừu tượng `BaseForecaster` với phương thức `fit()` và `predict()`; các lớp con `LightGBMForecaster`, `ChronosForecaster` và `BaselineForecaster` kế thừa đa hình.
+  - **Tầng Tồn kho (Inventory Engine):** Lớp `InventoryPolicy` đóng gói công thức tính toán ROP, SS ($z \times \sigma \times \sqrt{L}$) và Q; Lớp `InventorySimulator` thực thi mô phỏng Lost Sales và sinh đối tượng `SimulationResult`.
+  - **Tầng Trợ lý AI (LLM Layer):** Lớp `InventoryAssistant` tiếp nhận `ChatRequest`, điều phối gọi hàm qua `BackendToolRegistry` (5 công cụ), trả về `ChatResponse` có cờ xác thực `data_verified=True`.
+  - **Tầng Dữ liệu (Data Access Layer):** Lớp `DataRepository` áp dụng mẫu Repository Pattern, kết nối cấu hình YAML, danh mục CSV và dữ liệu kết quả Parquet.
+* **Mối quan hệ chính:** Kế thừa (`Inheritance`), Phụ thuộc (`Dependency`) và Đóng gói nghiệp vụ chặt chẽ, đảm bảo chuẩn kỹ nghệ phần mềm.
+
+---
+
+### SLIDE 11: GIAO DIỆN QUẢN TRỊ TỒN KHO ENTERPRISE (VITE REACT + PLOTLY)
 * **Địa chỉ truy cập nền tảng:** `http://localhost:8000`
 * **Thiết kế Chuẩn Enterprise SaaS Dark Theme:**
   - **Thanh Sidebar:** Điều hướng module thông minh, thông số siêu thị `CA_1`, 60 SKUs và dấu mốc đề tài NCKH ĐH Đông Á.
@@ -138,7 +148,7 @@
 
 ---
 
-### SLIDE 11: KẾT LUẬN & HƯỚNG PHÁT TRIỂN TƯƠNG LAI
+### SLIDE 12: KẾT LUẬN & HƯỚNG PHÁT TRIỂN TƯƠNG LAI
 * **Kết quả đạt được:**
   - Hoàn thành xuất sắc 8/8 phase theo lộ trình 16 tuần tại `AGENTS.md`.
   - Quy trình khoa học không rò rỉ dữ liệu, kiểm chứng công bằng giữa Foundation Model và ML cổ điển.
@@ -153,7 +163,7 @@
 
 ---
 
-### SLIDE 12: LỜI CẢM ƠN & PHIÊN HỎI ĐÁP (Q&A)
+### SLIDE 13: LỜI CẢM ƠN & PHIÊN HỎI ĐÁP (Q&A)
 * **Em xin chân thành cảm ơn:**
   - Quý Thầy/Cô Khoa Công nghệ Thông tin – Trường Đại học Đông Á đã tận tình hướng dẫn và tạo điều kiện cho em thực hiện đề tài này.
 * **Thông tin liên hệ & Mã nguồn dự án:**

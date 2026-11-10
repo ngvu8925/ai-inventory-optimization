@@ -271,6 +271,156 @@ flowchart TD
    - Giao diện chat dạng luồng hội thoại cao cấp chuẩn SaaS.
    - Gợi ý câu hỏi nhanh (Preset chips), huy hiệu `✓ Xác thực Backend` và danh sách tools được kích hoạt minh bạch.
 
+### 6.3 Thiết kế Hướng Đối tượng & Biểu đồ Lớp (UML Class Diagram)
+
+Để đảm bảo tính mô-đun hóa cao, dễ bảo trì và khả năng mở rộng trong tương lai, hệ thống được thiết kế hướng đối tượng chặt chẽ theo mô hình phân tầng (Layered Architecture):
+
+```mermaid
+classDiagram
+    direction TB
+
+    class DataRepository {
+        -Path root_dir
+        -Path configs_dir
+        -Path results_dir
+        -dict _assumptions
+        -DataFrame _skus_df
+        +get_assumptions() dict
+        +get_skus() list~dict~
+        +get_sku_detail(item_id: str) dict
+        +get_forecasting_comparison() list~dict~
+        +get_simulation_summary(scenario: str) list~dict~
+        +get_sku_inventory_recommendation(item_id: str, scenario: str, policy: str) dict
+    }
+
+    class BaseForecaster {
+        <<abstract>>
+        +str model_name
+        +fit(history_df: DataFrame)*
+        +predict(horizon: int)* DataFrame
+    }
+
+    class BaselineForecaster {
+        +str baseline_type
+        +fit(history_df: DataFrame)
+        +predict(horizon: int) DataFrame
+    }
+
+    class LightGBMForecaster {
+        -dict params
+        -list features
+        -Booster model
+        +extract_features(df: DataFrame) DataFrame
+        +fit(history_df: DataFrame)
+        +predict(horizon: int) DataFrame
+    }
+
+    class ChronosForecaster {
+        +str model_id
+        +str device
+        -ChronosPipeline pipeline
+        +predict_quantiles(context: Tensor, horizon: int, quantiles: list) DataFrame
+    }
+
+    class InventoryPolicy {
+        +str policy_name
+        +float service_level
+        +int lead_time_days
+        +int reorder_quantity_days
+        +calculate_z(service_level: float) float
+        +calculate_safety_stock(sigma: float, lead_time: int) float
+        +calculate_rop(mean_demand: float, safety_stock: float) float
+        +calculate_order_quantity(mean_demand: float) float
+    }
+
+    class InventorySimulator {
+        +str scenario
+        +float holding_cost_rate
+        +float ordering_cost
+        +float shortage_cost
+        +simulate_lost_sales(policy: InventoryPolicy, demand_series: list) SimulationResult
+    }
+
+    class SimulationResult {
+        +float fill_rate_pooled
+        +float stockout_rate
+        +float cost_holding
+        +float cost_ordering
+        +float cost_shortage
+        +float cost_total
+        +int num_orders
+    }
+
+    class InventoryAssistant {
+        +str model_name
+        +str api_key
+        -Client client
+        +chat(message: str, history: list, temperature: float) ChatResponse
+        -_chat_with_gemini(message: str, history: list) ChatResponse
+        -_chat_offline_fallback(message: str) ChatResponse
+    }
+
+    class BackendToolRegistry {
+        <<utility>>
+        +get_sku_info(item_id: str) dict
+        +get_inventory_policy_recommendation(item_id: str, scenario: str, policy: str) dict
+        +get_model_comparison() list~dict~
+        +get_simulation_summary(scenario: str) list~dict~
+        +check_stockout_risk_skus(scenario: str, top_n: int) list~dict~
+    }
+
+    class SkuSummary {
+        +str item_id
+        +str dept_id
+        +str cat_id
+        +str store_id
+        +float total_sales_train
+        +str zero_tier
+    }
+
+    class SkuDetail {
+        +float sell_price
+        +float mean_daily_sales
+        +float std_daily_sales
+        +float avg_inventory
+    }
+
+    class ChatRequest {
+        +str message
+        +list history
+        +float temperature
+    }
+
+    class ChatResponse {
+        +str reply
+        +list tools_called
+        +bool data_verified
+    }
+
+    %% Quan hệ kế thừa (Inheritance)
+    BaseForecaster <|-- BaselineForecaster
+    BaseForecaster <|-- LightGBMForecaster
+    BaseForecaster <|-- ChronosForecaster
+    SkuSummary <|-- SkuDetail
+
+    %% Quan hệ phụ thuộc & sử dụng (Dependencies)
+    InventorySimulator --> InventoryPolicy : utilizes
+    InventorySimulator --> SimulationResult : produces
+    DataRepository --> SkuDetail : queries
+    DataRepository --> SimulationResult : loads
+    BackendToolRegistry --> DataRepository : queries
+    InventoryAssistant --> BackendToolRegistry : invokes_tools
+    InventoryAssistant --> ChatRequest : consumes
+    InventoryAssistant --> ChatResponse : produces
+```
+
+#### Ý nghĩa kiến trúc và các mối quan hệ lớp:
+1. **Phân hệ Dự báo (`BaseForecaster`):** Lớp trừu tượng định nghĩa giao diện chung (`fit`, `predict`) cho tất cả các mô hình. `BaselineForecaster`, `LightGBMForecaster` và `ChronosForecaster` kế thừa trực tiếp từ `BaseForecaster`, đảm bảo tính đa hình (*polymorphism*) và cho phép thay thế hoặc bổ sung mô hình mới mà không làm thay đổi quy trình backtest.
+2. **Phân hệ Tồn kho & Mô phỏng (`InventoryPolicy` & `InventorySimulator`):** `InventoryPolicy` chịu trách nhiệm đóng gói các quy tắc tính toán điểm đặt hàng lại $ROP$, tồn kho an toàn $SS$ và lượng đặt $Q$. `InventorySimulator` nhận đối tượng chính sách và chuỗi nhu cầu thực nghiệm để mô phỏng dòng chu chuyển hàng hóa theo mô hình Lost Sales, xuất ra đối tượng kết quả `SimulationResult` chứa đầy đủ các chỉ số kinh tế.
+3. **Phân hệ Truy cập Dữ liệu (`DataRepository`):** Áp dụng mẫu thiết kế Repository Pattern để trừu tượng hóa toàn bộ việc đọc cấu hình YAML, danh mục CSV và dữ liệu thực nghiệm Parquet, cô lập tầng lưu trữ khỏi logic nghiệp vụ.
+4. **Phân hệ Trợ lý AI (`InventoryAssistant` & `BackendToolRegistry`):** `BackendToolRegistry` đóng vai trò cổng giao tiếp chuẩn hóa giữa thế giới số liệu và trí tuệ nhân tạo. `InventoryAssistant` tiếp nhận `ChatRequest`, điều phối gọi các hàm trong `BackendToolRegistry` và sinh `ChatResponse` có cờ xác thực `data_verified = True`, triệt tiêu hoàn toàn hiện tượng ảo giác số liệu.
+5. **Tầng Mô hình Dữ liệu API (Schemas):** Các lớp `SkuSummary`, `SkuDetail`, `ChatRequest`, `ChatResponse` kế thừa từ `pydantic.BaseModel`, đảm bảo dữ liệu đầu vào và đầu ra của API luôn được kiểm tra kiểu dữ liệu (*type validation*) nghiêm ngặt.
+
 ---
 
 # CHƯƠNG 7: KẾT QUẢ ĐẠT ĐƯỢC, HẠN CHẾ & HƯỚNG PHÁT TRIỂN
