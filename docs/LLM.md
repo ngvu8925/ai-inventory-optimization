@@ -59,11 +59,18 @@ thiếu một trong hai.
 
 ```yaml
 provider: gemini
-model: gemini-2.5-flash
+model: gemini-3.5-flash-lite   # đổi bằng biến môi trường GEMINI_MODEL nếu cần
 api_key_env: GEMINI_API_KEY
 temperature: 0.0
 max_output_tokens: 2048
 max_tool_rounds: 6
+api_version: v1beta   # function calling chưa bật trên v1
+```
+
+Đổi model tạm thời không cần sửa file:
+
+```powershell
+$env:GEMINI_MODEL='gemini-2.5-flash'   # hoặc gemini-3.8-flash
 ```
 
 API key **không** lưu trong repo. Tạo file `.env` ở gốc repo:
@@ -128,6 +135,9 @@ Response:
 ## Giới hạn đã biết
 
 - Free tier Gemini có giới hạn request/phút; vòng lặp tối đa 6 lượt tool.
+  Backend tự retry 4 lần (backoff) khi gặp 429/500/502/503/504.
+- SDK `google-genai` 3.x mặc định gọi API `v1`, nhưng function calling chỉ bật
+  trên `v1beta` — đã cấu hình `api_version: v1beta` trong `configs/llm.yaml`.
 - Prototype đọc CSV/parquet trực tiếp, chưa có database.
 - Chưa có lịch sử hội thoại (mỗi câu hỏi độc lập).
 - `temperature = 0` để ổn định, nhưng LLM vẫn có thể diễn đạt số khác định dạng

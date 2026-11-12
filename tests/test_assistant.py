@@ -13,7 +13,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api import main as api_main
-from src.llm.assistant import LLMBackend, LLMNotConfigured, ToolCall, Turn, ask
+from src.llm.assistant import (
+    LLMBackend,
+    LLMNotConfigured,
+    LLMUpstreamError,
+    ToolCall,
+    Turn,
+    ask,
+)
 
 
 class FakeBackend(LLMBackend):
@@ -39,6 +46,9 @@ class FakeBackend(LLMBackend):
     def add_tool_results(self, contents, turn, results) -> None:
         self.tool_rounds.append([(call.name, result) for call, result in results])
         contents.append({"tool_results": [result for _, result in results]})
+
+    def add_nudge(self, contents, turn) -> None:
+        self.contents.append({"nudge": True})
 
 
 def _policy_responder(fold: int = 0):
@@ -134,6 +144,38 @@ def test_assistant_reports_invalid_argument_to_model() -> None:
     assert "Không có dữ liệu" in out["answer"]
 
 
+def test_nudge_forces_tool_call_when_model_answers_without_data() -> None:
+    def responder(index: int, contents: List[Any]) -> Turn:
+        if index == 0:
+            # Model trả lời chay, chưa gọi tool.
+            return Turn(text="ROP là 123.")
+        if index == 1:
+            assert contents[-1] == {"nudge": True}, "phải có lời nhắc gọi tool"
+            return Turn(
+                tool_calls=[
+                    ToolCall(
+                        name="get_policy_params",
+                        arguments={"item_id": "FOODS_1_067", "policy": "baseline", "fold": 0},
+                    )
+                ]
+            )
+        rop = contents[-1]["tool_results"][0]["data"]["params"]["rop"]
+        return Turn(text=f"ROP = {rop:.4f}")
+
+    out = ask("ROP của FOODS_1_067 là bao nhiêu?", backend=FakeBackend(responder))
+    assert out["rounds"] == 3
+    assert out["grounded"] is True
+    assert "32.4174" in out["answer"]
+    assert "123" not in out["answer"]
+
+
+def test_nudge_not_applied_to_greeting() -> None:
+    backend = FakeBackend(lambda index, contents: Turn(text="Chào bạn!"))
+    out = ask("Xin chào", backend=backend)
+    assert out["rounds"] == 1
+    assert backend.contents == [{"question": "Xin chào"}]
+
+
 def test_assistant_stops_after_max_tool_rounds() -> None:
     def responder(index: int, contents: List[Any]) -> Turn:
         return Turn(
@@ -200,6 +242,16 @@ def test_ask_endpoint_503_without_key(monkeypatch: pytest.MonkeyPatch) -> None:
     r = client.post("/assistant/ask", json={"question": "ROP?"})
     assert r.status_code == 503
     assert "API key" in r.json()["detail"]
+
+
+def test_ask_endpoint_503_when_gemini_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(*args, **kwargs):
+        raise LLMUpstreamError("503 UNAVAILABLE")
+
+    monkeypatch.setattr(api_main, "assistant_ask", boom)
+    r = client.post("/assistant/ask", json={"question": "ROP?"})
+    assert r.status_code == 503
+    assert "tạm thời không khả dụng" in r.json()["detail"]
 
 
 def test_ask_endpoint_rejects_empty_question() -> None:

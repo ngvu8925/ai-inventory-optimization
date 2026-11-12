@@ -15,16 +15,33 @@ không cần API key và không gọi mạng.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.llm import tools
 from src.llm.config import get_api_key, load_llm_config
-from src.llm.prompts import SYSTEM_PROMPT, tool_missing_message
+from src.llm.prompts import NUDGE_PROMPT, SYSTEM_PROMPT, tool_missing_message
+
+# Câu hỏi có khả năng cần số liệu → bắt buộc phải gọi tool.
+_DATA_INTENT = re.compile(
+    r"(rop|safety|tồn kho|ton kho|stock|fill\s*rate|dự báo|du bao|forecast|"
+    r"chi phí|chi phi|wape|mase|mae|rmse|bias|đặt hàng|dat hang|"
+    r"order\s*qty|fold|[A-Za-z]+_\d+_\d+)",
+    re.IGNORECASE,
+)
+
+
+def _looks_like_data_question(text: str) -> bool:
+    return bool(_DATA_INTENT.search(text))
 
 
 class LLMNotConfigured(RuntimeError):
     """Chưa có API key hoặc chưa cài SDK."""
+
+
+class LLMUpstreamError(RuntimeError):
+    """Provider LLM trả lỗi (quota, quá tải, mạng...)."""
 
 
 @dataclass
@@ -62,6 +79,10 @@ class LLMBackend:
     ) -> None:
         raise NotImplementedError
 
+    def add_nudge(self, contents: List[Any], turn: Turn) -> None:
+        """Nhắc model gọi tool khi nó trả lời chay cho câu hỏi cần số liệu."""
+        raise NotImplementedError
+
 
 class GeminiBackend(LLMBackend):
     """Backend Gemini dùng `google-genai` với tool calling thủ công."""
@@ -72,6 +93,7 @@ class GeminiBackend(LLMBackend):
         model: str,
         temperature: float = 0.0,
         max_output_tokens: int = 2048,
+        api_version: str = "v1beta",
     ) -> None:
         try:
             from google import genai
@@ -83,7 +105,22 @@ class GeminiBackend(LLMBackend):
             ) from exc
 
         self._types = types
-        self._client = genai.Client(api_key=api_key)
+        # Function calling chỉ có trên v1beta (SDK 3.x mặc định v1).
+        # Free tier hay gặp 429/503 → để SDK tự retry có backoff.
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                api_version=api_version,
+                retry_options=types.HttpRetryOptions(
+                    attempts=4,
+                    initial_delay=1.0,
+                    max_delay=8.0,
+                    exp_base=2.0,
+                    jitter=1.0,
+                    http_status_codes=[429, 500, 502, 503, 504],
+                ),
+            ),
+        )
         self.model = model
         self._config = types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
@@ -124,16 +161,19 @@ class GeminiBackend(LLMBackend):
         for call in getattr(response, "function_calls", None) or []:
             calls.append(ToolCall(name=call.name, arguments=dict(call.args or {})))
 
-        text: Optional[str]
-        try:
-            text = response.text
-        except Exception:  # pragma: no cover - SDK đôi khi raise khi không có text
-            text = None
-
         raw = None
         candidates = getattr(response, "candidates", None) or []
         if candidates:
             raw = getattr(candidates[0], "content", None)
+
+        # Tự ghép text từ parts để tránh warning của SDK khi response có
+        # lẫn function_call parts.
+        text_chunks: List[str] = []
+        for part in getattr(raw, "parts", None) or []:
+            chunk = getattr(part, "text", None)
+            if chunk:
+                text_chunks.append(chunk)
+        text = "".join(text_chunks).strip() or None
 
         usage = None
         meta = getattr(response, "usage_metadata", None)
@@ -167,6 +207,16 @@ class GeminiBackend(LLMBackend):
             )
         )
 
+    def add_nudge(self, contents: List[Any], turn: Turn) -> None:
+        if turn.raw is not None:
+            contents.append(turn.raw)
+        contents.append(
+            self._types.Content(
+                role="user",
+                parts=[self._types.Part.from_text(text=NUDGE_PROMPT)],
+            )
+        )
+
 
 def build_backend() -> LLMBackend:
     """Tạo backend Gemini từ config + biến môi trường."""
@@ -182,6 +232,7 @@ def build_backend() -> LLMBackend:
         model=cfg["model"],
         temperature=cfg["temperature"],
         max_output_tokens=cfg["max_output_tokens"],
+        api_version=cfg["api_version"],
     )
 
 
@@ -220,13 +271,30 @@ def ask(
     answer: Optional[str] = None
     rounds = 0
     usage: Optional[Dict[str, Any]] = None
+    nudged = False
 
     for _ in range(limit + 1):
-        turn = backend.send(contents)
+        try:
+            turn = backend.send(contents)
+        except Exception as exc:
+            if type(exc).__module__.startswith("google.genai"):
+                raise LLMUpstreamError(
+                    f"Lỗi gọi Gemini ({type(exc).__name__}): {exc}"
+                ) from exc
+            raise
         rounds += 1
         usage = turn.usage or usage
 
         if not turn.tool_calls:
+            if (
+                not nudged
+                and not trace
+                and cfg["require_tool_for_numbers"]
+                and _looks_like_data_question(text)
+            ):
+                nudged = True
+                backend.add_nudge(contents, turn)
+                continue
             answer = (turn.text or "").strip()
             break
 

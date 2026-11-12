@@ -32,7 +32,7 @@ from src.api.schemas import (
     SkuSummary,
     ZeroTierRow,
 )
-from src.llm.assistant import LLMNotConfigured, ask as assistant_ask
+from src.llm.assistant import LLMNotConfigured, LLMUpstreamError, ask as assistant_ask
 from src.llm.config import get_api_key, load_llm_config
 
 app = FastAPI(
@@ -199,5 +199,10 @@ def assistant_question(payload: AskRequest) -> Any:
         )
     except LLMNotConfigured as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LLMUpstreamError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Provider LLM tạm thời không khả dụng: {exc}",
+        ) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

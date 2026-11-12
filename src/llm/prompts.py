@@ -30,6 +30,15 @@ thập phân), không đổi đơn vị.
 """
 
 
+NUDGE_PROMPT = """Bạn vừa trả lời mà CHƯA gọi tool dữ liệu. Quy tắc của hệ thống:
+mọi con số và mọi khẳng định về SKU phải dựa trên kết quả tool.
+
+Hãy gọi tool ngay bây giờ để lấy dữ liệu (ví dụ `list_skus` để kiểm tra SKU có
+tồn tại, rồi `get_policy_params` nếu cần ROP/Q). Nếu tool trả `status` khác
+"ok", hãy nói "Không có dữ liệu" kèm lý do. Không được đoán.
+"""
+
+
 def tool_missing_message(reasons: list[str]) -> str:
     """Câu trả lời cố định khi không có số liệu (guardrail ở tầng code)."""
     detail = "; ".join(dict.fromkeys(reasons)) if reasons else "không có dữ liệu"

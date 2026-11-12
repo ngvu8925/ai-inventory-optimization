@@ -65,5 +65,7 @@ def test_live_policy_numbers_match_backend() -> None:
 def test_live_unknown_sku_says_no_data() -> None:
     out = ask("ROP của SKU XYZ_KHONG_TON_TAI ở fold 0 là bao nhiêu?")
 
-    assert any(call["tool"] == "get_policy_params" for call in out["tool_calls"])
+    # Model phải gọi ít nhất một tool dữ liệu và không tool nào trả ok.
+    assert out["tool_calls"], "model không gọi tool nào"
+    assert all(call["status"] != "ok" for call in out["tool_calls"])
     assert "không có dữ liệu" in out["answer"].lower()
