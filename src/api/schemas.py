@@ -128,3 +128,34 @@ class AssumptionsResponse(BaseModel):
 class ScenarioInfo(BaseModel):
     id: str
     label: str
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    max_tool_rounds: Optional[int] = Field(
+        None, ge=1, le=10, description="Số vòng gọi tool tối đa (mặc định theo config)"
+    )
+
+
+class ToolCallTrace(BaseModel):
+    tool: str
+    arguments: Dict[str, Any]
+    status: str
+    reason: Optional[str] = None
+
+
+class AskResponse(BaseModel):
+    answer: str
+    model: str
+    tool_calls: List[ToolCallTrace]
+    grounded: bool = Field(
+        description="True nếu có ít nhất một tool trả status=ok (câu trả lời có số thật)"
+    )
+    rounds: int
+    usage: Optional[Dict[str, Any]] = None
+
+
+class AssistantStatus(BaseModel):
+    provider: str
+    model: str
+    configured: bool

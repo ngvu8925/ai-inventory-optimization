@@ -1,0 +1,15 @@
+# Cau hinh tro ly LLM (Phase 6)
+# API key KHONG luu o day. Dat trong file .env (da gitignore) hoac bien moi truong.
+
+provider: gemini
+model: gemini-2.5-flash        # doi sang model khac neu can, vi du gemini-2.5-flash-lite
+api_key_env: GEMINI_API_KEY    # ten bien moi truong chua API key
+
+temperature: 0.0               # 0 de cau tra loi on dinh, de test
+max_output_tokens: 2048
+max_tool_rounds: 6             # so vong goi tool toi da truoc khi dung
+
+# Quy uoc an toan (khong doi khi chua ban bac):
+# - LLM chi duoc doc so tu tool, khong tu tinh.
+# - Neu tool tra status != "ok" thi phai noi "khong co du lieu".
+require_tool_for_numbers: true

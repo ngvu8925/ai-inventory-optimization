@@ -10,6 +10,10 @@
 /results/predictions/*
 !/results/predictions/.gitkeep
 
+# Secrets (LLM API key)
+.env
+.env.local
+
 # Python & Environment
 /.venv/
 __pycache__/

@@ -29,6 +29,11 @@ $env:PYTHONPATH='.'
 | GET | `/simulation/by-zero-tier?scenario=` | Tách theo smooth/medium/intermittent |
 | GET | `/models/metrics` | WAPE/MASE/MAE/RMSE toàn bộ mô hình |
 | GET | `/config/assumptions` | Giả định chi phí/vận hành (đánh dấu tạm) |
+| GET | `/assistant/status` | Đã cấu hình API key LLM chưa |
+| POST | `/assistant/ask` | Trợ lý LLM trả lời bằng tool calling |
+
+`POST /assistant/ask` body: `{"question": "...", "max_tool_rounds": 6}` (trường
+thứ hai tùy chọn). Xem `docs/LLM.md`.
 
 ### Giá trị hợp lệ
 
@@ -63,6 +68,6 @@ nên nếu API lệch khỏi kết quả mô phỏng thì test fail.
 
 ## Chưa có trong phase này
 
-- LLM assistant (Phase 6 bước tiếp theo, dùng Gemini free tier).
 - Database (prototype đọc trực tiếp CSV/parquet).
 - Frontend React (Phase 7).
+- Lịch sử hội thoại cho trợ lý LLM (mỗi câu hỏi độc lập).

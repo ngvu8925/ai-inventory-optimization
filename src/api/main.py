@@ -18,6 +18,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.api import services
 from src.api.schemas import (
+    AskRequest,
+    AskResponse,
+    AssistantStatus,
     AssumptionsResponse,
     CompareResponse,
     ForecastResponse,
@@ -29,6 +32,8 @@ from src.api.schemas import (
     SkuSummary,
     ZeroTierRow,
 )
+from src.llm.assistant import LLMNotConfigured, ask as assistant_ask
+from src.llm.config import get_api_key, load_llm_config
 
 app = FastAPI(
     title="Demand Forecasting & Inventory API",
@@ -169,3 +174,30 @@ def model_metrics() -> Any:
 @app.get("/config/assumptions", response_model=AssumptionsResponse, tags=["meta"])
 def assumptions() -> Any:
     return _call(services.get_assumptions)
+
+
+# ---------------------------------------------------------------------------
+# Trợ lý LLM (tool calling) — mọi số vẫn do services.py cung cấp
+# ---------------------------------------------------------------------------
+
+
+@app.get("/assistant/status", response_model=AssistantStatus, tags=["assistant"])
+def assistant_status() -> dict:
+    cfg = load_llm_config()
+    return {
+        "provider": cfg["provider"],
+        "model": cfg["model"],
+        "configured": bool(get_api_key(cfg)),
+    }
+
+
+@app.post("/assistant/ask", response_model=AskResponse, tags=["assistant"])
+def assistant_question(payload: AskRequest) -> Any:
+    try:
+        return assistant_ask(
+            payload.question, max_tool_rounds=payload.max_tool_rounds
+        )
+    except LLMNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
