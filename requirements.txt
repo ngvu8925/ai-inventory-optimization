@@ -6,3 +6,6 @@ pytest
 matplotlib
 jupyter
 lightgbm
+fastapi
+uvicorn
+httpx

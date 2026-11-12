@@ -1,0 +1,171 @@
+"""FastAPI app — Phase 6.
+
+Chạy dev:
+    $env:PYTHONPATH='.'
+    .\\.venv\\Scripts\\python -m uvicorn src.api.main:app --reload --port 8000
+Swagger: http://127.0.0.1:8000/docs
+
+API chỉ đọc số liệu đã tính ở Phase 3–5 (xem `services.py`). Chưa có LLM;
+phần trợ lý sẽ gọi lại các endpoint này qua tool calling.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Callable, List
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+
+from src.api import services
+from src.api.schemas import (
+    AssumptionsResponse,
+    CompareResponse,
+    ForecastResponse,
+    ModelMetricRow,
+    PolicyParamsResponse,
+    ScenarioInfo,
+    SimulationSummaryRow,
+    SkuProfile,
+    SkuSummary,
+    ZeroTierRow,
+)
+
+app = FastAPI(
+    title="Demand Forecasting & Inventory API",
+    version="0.1.0",
+    description=(
+        "API đọc kết quả dự báo (Phase 3–4) và mô phỏng tồn kho (Phase 5). "
+        "Mọi số liệu do backend tính; không có giá trị nào do LLM sinh ra."
+    ),
+)
+
+# Cho phép frontend React (Vite) gọi khi dev.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Chuyển lỗi nghiệp vụ sang HTTP status phù hợp."""
+    try:
+        return fn(*args, **kwargs)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'")) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/", tags=["meta"])
+def root() -> dict:
+    return {
+        "service": "demand-forecasting-inventory-api",
+        "phase": 6,
+        "docs": "/docs",
+    }
+
+
+@app.get("/health", tags=["meta"])
+def health() -> dict:
+    return {"status": "ok", "phase": 6}
+
+
+@app.get("/skus", response_model=List[SkuSummary], tags=["skus"])
+def list_skus(q: str | None = Query(None, description="Lọc theo một phần item_id")) -> Any:
+    return _call(services.list_skus, q)
+
+
+@app.get("/skus/{item_id}", response_model=SkuProfile, tags=["skus"])
+def get_sku(item_id: str) -> Any:
+    return _call(services.get_sku_profile, item_id)
+
+
+@app.get(
+    "/skus/{item_id}/forecast",
+    response_model=ForecastResponse,
+    tags=["forecast"],
+)
+def get_forecast(
+    item_id: str,
+    model: str = Query(..., description="Ví dụ: LightGBM, Chronos2_History"),
+    fold: int = Query(0, ge=0, description="Fold backtest 0..12"),
+) -> Any:
+    return _call(services.get_sku_forecast, item_id, model, fold)
+
+
+@app.get(
+    "/skus/{item_id}/policy",
+    response_model=PolicyParamsResponse,
+    tags=["inventory"],
+)
+def get_policy(
+    item_id: str,
+    policy: str = Query(
+        ...,
+        description=(
+            "baseline | baseline_full_history | point_forecast | "
+            "point_forecast_window_sigma | point_forecast_error_sigma | "
+            "quantile_forecast | quantile_forecast_history_sigma"
+        ),
+    ),
+    fold: int = Query(0, ge=0),
+    model: str | None = Query(None, description="Bỏ qua với chính sách baseline"),
+) -> Any:
+    return _call(services.get_policy_params, item_id, policy, fold, model)
+
+
+@app.get("/simulation/scenarios", response_model=List[ScenarioInfo], tags=["simulation"])
+def list_scenarios() -> List[dict]:
+    return [
+        {"id": sid, "label": label} for sid, label in services.SCENARIOS.items()
+    ]
+
+
+@app.get(
+    "/simulation/summary",
+    response_model=List[SimulationSummaryRow],
+    tags=["simulation"],
+)
+def simulation_summary(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.get_simulation_summary, scenario)
+
+
+@app.get(
+    "/simulation/compare",
+    response_model=CompareResponse,
+    tags=["simulation"],
+)
+def simulation_compare(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.compare_policies, scenario)
+
+
+@app.get(
+    "/simulation/by-zero-tier",
+    response_model=List[ZeroTierRow],
+    tags=["simulation"],
+)
+def simulation_by_zero_tier(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.get_zero_tier_breakdown, scenario)
+
+
+@app.get("/models/metrics", response_model=List[ModelMetricRow], tags=["forecast"])
+def model_metrics() -> Any:
+    return _call(services.get_model_metrics)
+
+
+@app.get("/config/assumptions", response_model=AssumptionsResponse, tags=["meta"])
+def assumptions() -> Any:
+    return _call(services.get_assumptions)
