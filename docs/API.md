@@ -66,8 +66,20 @@ $env:PYTHONPATH='.'
 `tests/test_api.py` so số API với `simulation_detail_normal.csv` cho ROP và Q,
 nên nếu API lệch khỏi kết quả mô phỏng thì test fail.
 
+## Frontend (Phase 7)
+
+Dashboard React đọc trực tiếp các endpoint trên. Chạy dev:
+
+```powershell
+cd frontend
+npm install
+npm run dev   # http://localhost:5173, proxy /api -> 127.0.0.1:8000
+```
+
+Chi tiết cấu trúc, build và biến `VITE_API_BASE`: xem `frontend/README.md`.
+
 ## Chưa có trong phase này
 
 - Database (prototype đọc trực tiếp CSV/parquet).
-- Frontend React (Phase 7).
 - Lịch sử hội thoại cho trợ lý LLM (mỗi câu hỏi độc lập).
+- Xác thực / phân quyền cho API và dashboard.
