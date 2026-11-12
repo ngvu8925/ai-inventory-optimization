@@ -30,15 +30,17 @@ Vite proxy `/api` → `http://127.0.0.1:8000` và bỏ tiền tố `/api`
 
 ```powershell
 npm run build      # tsc --noEmit + vite build -> dist/
-npm run preview    # chạy thử bản build, cổng 4173
+npm run preview    # chạy thử bản build, cổng 4173 (cũng proxy /api)
 ```
 
-Khi chạy bản build tách khỏi proxy, đặt biến môi trường lúc build:
+Khi triển khai tách khỏi backend local, đặt biến môi trường lúc build:
 
 ```powershell
 $env:VITE_API_BASE='http://127.0.0.1:8000'
 npm run build
 ```
+
+Khi đó cần thêm origin của frontend vào CORS trong `src/api/main.py`.
 
 ## Cấu trúc
 
