@@ -4,6 +4,13 @@ API đọc kết quả Phase 3–5, **không tự tính số riêng**. Mọi end
 lấy từ `results/` hoặc tính lại bằng chính hàm trong `src/forecasting`,
 `src/inventory`.
 
+Nguồn đọc cấu hình bằng `DATA_SOURCE` trong `.env`:
+
+- `csv` (mặc định): đọc trực tiếp parquet/CSV trong repo, không cần Docker.
+- `postgres`: đọc từ PostgreSQL (Docker). Xem `docs/DATABASE.md`.
+
+Endpoint và số trả về giống nhau ở cả hai nguồn.
+
 ## Chạy
 
 ```powershell
@@ -80,6 +87,5 @@ Chi tiết cấu trúc, build và biến `VITE_API_BASE`: xem `frontend/README.m
 
 ## Chưa có trong phase này
 
-- Database (prototype đọc trực tiếp CSV/parquet).
 - Lịch sử hội thoại cho trợ lý LLM (mỗi câu hỏi độc lập).
 - Xác thực / phân quyền cho API và dashboard.

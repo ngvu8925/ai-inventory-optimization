@@ -9,27 +9,9 @@ from typing import Any, Dict
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+from src.config import ENV_PATH, PROJECT_ROOT, load_env_file
+
 LLM_CFG_PATH = PROJECT_ROOT / "configs" / "llm.yaml"
-ENV_PATH = PROJECT_ROOT / ".env"
-
-
-def load_env_file(path: Path = ENV_PATH) -> None:
-    """Nạp KEY=VALUE từ .env vào os.environ nếu biến chưa tồn tại.
-
-    Không ghi đè biến môi trường thật (ưu tiên biến hệ thống).
-    """
-    if not path.exists():
-        return
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, _, value = line.partition("=")
-        key = key.strip()
-        value = value.strip().strip('"').strip("'")
-        if key and value and key not in os.environ:
-            os.environ[key] = value
 
 
 @lru_cache(maxsize=1)

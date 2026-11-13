@@ -18,6 +18,8 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from src.data.loader import load_processed_daily
+from src.db import sources
+from src.db.config import data_source
 from src.forecasting.backtest import get_sku_zero_tiers, load_backtest_config
 from src.forecasting.features import _ensure_d_num
 from src.inventory.policies import (
@@ -30,23 +32,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 BACKTEST_CFG_PATH = PROJECT_ROOT / "configs" / "backtest.yaml"
 ASSUMPTIONS_PATH = PROJECT_ROOT / "configs" / "assumptions.yaml"
-DAILY_PATH = PROJECT_ROOT / "data" / "processed" / "sales_daily.parquet"
-
-RESULTS_DIR = PROJECT_ROOT / "results"
-PRED_DIR = RESULTS_DIR / "predictions"
-INV_DIR = RESULTS_DIR / "inventory"
-FC_DIR = RESULTS_DIR / "forecasting"
 
 # Mô hình được expose qua API. Không gồm bản Chronos-T5 cũ (đã bị thay thế).
-MODEL_FILES: Dict[str, Path] = {
-    "Naive": PRED_DIR / "naive_predictions.parquet",
-    "SeasonalNaive": PRED_DIR / "seasonalnaive_predictions.parquet",
-    "MovingAverage": PRED_DIR / "movingaverage_predictions.parquet",
-    "LightGBM": PRED_DIR / "lightgbm_predictions.parquet",
-    "Chronos2_History": PRED_DIR / "chronos2_history_predictions.parquet",
-    "Chronos2_Covariates": PRED_DIR / "chronos2_covariates_predictions.parquet",
-    "Chronos_Bolt": PRED_DIR / "chronos_bolt_predictions.parquet",
-}
+MODEL_FILES: Dict[str, Path] = sources.MODEL_FILES
 
 BASELINE_POLICIES = {
     "baseline": "Baseline",
@@ -69,13 +57,21 @@ SCENARIOS = {
 
 
 # ---------------------------------------------------------------------------
-# Cache đọc file
+# Cache đọc dữ liệu (tách theo nguồn csv/postgres)
 # ---------------------------------------------------------------------------
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
+def _daily_for(source: str) -> pd.DataFrame:
+    if source == "postgres":
+        from src.db.access import load_daily
+
+        return _ensure_d_num(load_daily())
+    return _ensure_d_num(load_processed_daily(str(sources.DAILY_PATH)))
+
+
 def _daily() -> pd.DataFrame:
-    return _ensure_d_num(load_processed_daily(str(DAILY_PATH)))
+    return _daily_for(data_source())
 
 
 @lru_cache(maxsize=1)
@@ -88,14 +84,24 @@ def _assumptions() -> Dict[str, Any]:
     return load_assumptions(str(ASSUMPTIONS_PATH))
 
 
-@lru_cache(maxsize=1)
-def _zero_tiers() -> Dict[str, str]:
+@lru_cache(maxsize=2)
+def _zero_tiers_for(source: str) -> Dict[str, str]:
     cfg = _backtest_cfg()
-    return get_sku_zero_tiers(_daily(), last_train_day=int(cfg["initial_origin"]))
+    return get_sku_zero_tiers(
+        _daily_for(source), last_train_day=int(cfg["initial_origin"])
+    )
+
+
+def _zero_tiers() -> Dict[str, str]:
+    return _zero_tiers_for(data_source())
 
 
 @lru_cache(maxsize=None)
-def _predictions(model: str) -> pd.DataFrame:
+def _predictions_for(source: str, model: str) -> pd.DataFrame:
+    if source == "postgres":
+        from src.db.access import load_predictions
+
+        return load_predictions(model)
     path = MODEL_FILES[model]
     if not path.exists():
         raise FileNotFoundError(f"Thiếu file dự báo: {path}")
@@ -104,31 +110,89 @@ def _predictions(model: str) -> pd.DataFrame:
     return df
 
 
-@lru_cache(maxsize=1)
+def _predictions(model: str) -> pd.DataFrame:
+    return _predictions_for(data_source(), model)
+
+
+@lru_cache(maxsize=2)
+def _quantile_availability_for(source: str) -> pd.DataFrame:
+    if source == "postgres":
+        from src.db.access import load_quantile_availability
+
+        return load_quantile_availability()
+    return pd.read_csv(sources.QUANTILE_AVAILABILITY_PATH).set_index("model")
+
+
 def _quantile_availability() -> pd.DataFrame:
-    return pd.read_csv(INV_DIR / "quantile_availability.csv").set_index("model")
+    return _quantile_availability_for(data_source())
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
+def _error_sigma_for(source: str) -> pd.DataFrame:
+    if source == "postgres":
+        from src.db.access import load_error_sigma
+
+        return load_error_sigma()
+    return pd.read_csv(sources.ERROR_SIGMA_PATH)
+
+
 def _error_sigma() -> pd.DataFrame:
-    return pd.read_csv(INV_DIR / "forecast_error_sigma.csv")
+    return _error_sigma_for(data_source())
 
 
 @lru_cache(maxsize=None)
+def _simulation_summary_for(source: str, scenario: str) -> pd.DataFrame:
+    _validate_scenario(scenario)
+    if source == "postgres":
+        from src.db.access import load_simulation_summary
+
+        return load_simulation_summary(scenario)
+    return pd.read_csv(sources.simulation_summary_path(scenario))
+
+
 def _simulation_summary(scenario: str) -> pd.DataFrame:
-    _validate_scenario(scenario)
-    return pd.read_csv(INV_DIR / f"simulation_summary_{scenario}.csv")
+    return _simulation_summary_for(data_source(), scenario)
 
 
 @lru_cache(maxsize=None)
-def _simulation_by_tier(scenario: str) -> pd.DataFrame:
+def _simulation_by_tier_for(source: str, scenario: str) -> pd.DataFrame:
     _validate_scenario(scenario)
-    return pd.read_csv(INV_DIR / f"simulation_by_zero_tier_{scenario}.csv")
+    if source == "postgres":
+        from src.db.access import load_simulation_by_tier
+
+        return load_simulation_by_tier(scenario)
+    return pd.read_csv(sources.simulation_by_tier_path(scenario))
 
 
-@lru_cache(maxsize=1)
+def _simulation_by_tier(scenario: str) -> pd.DataFrame:
+    return _simulation_by_tier_for(data_source(), scenario)
+
+
+@lru_cache(maxsize=2)
+def _model_metrics_for(source: str) -> pd.DataFrame:
+    if source == "postgres":
+        from src.db.access import load_model_metrics
+
+        return load_model_metrics()
+    return pd.read_csv(sources.MODEL_METRICS_PATH)
+
+
 def _model_metrics() -> pd.DataFrame:
-    return pd.read_csv(FC_DIR / "model_comparison_overall.csv")
+    return _model_metrics_for(data_source())
+
+
+def reset_caches() -> None:
+    """Xóa cache dữ liệu (dùng trong test khi đổi DATA_SOURCE)."""
+    _daily_for.cache_clear()
+    _backtest_cfg.cache_clear()
+    _assumptions.cache_clear()
+    _zero_tiers_for.cache_clear()
+    _predictions_for.cache_clear()
+    _quantile_availability_for.cache_clear()
+    _error_sigma_for.cache_clear()
+    _simulation_summary_for.cache_clear()
+    _simulation_by_tier_for.cache_clear()
+    _model_metrics_for.cache_clear()
 
 
 # ---------------------------------------------------------------------------

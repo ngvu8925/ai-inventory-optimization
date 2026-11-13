@@ -58,16 +58,28 @@ Mở <http://localhost:5173>. Frontend gọi API qua proxy `/api`; chi tiết:
 **Trợ lý LLM:** tạo `.env` từ `.env.example`, điền `GEMINI_API_KEY`, rồi khởi
 động lại backend. Không commit `.env`. Chi tiết: `docs/LLM.md`.
 
+**PostgreSQL (tuỳ chọn, cho demo):**
+
+```powershell
+docker compose up -d
+$env:PYTHONPATH='.'
+.\.venv\Scripts\python -m src.db.ingest --drop
+```
+
+Đặt `DATA_SOURCE=postgres` trong `.env` để API đọc từ DB, hoặc `csv` để đọc file
+(mặc định, dùng cho test offline). Chi tiết: `docs/DATABASE.md`.
+
 ## Kiểm thử
 
 ```powershell
 $env:PYTHONPATH='.'
-.\.venv\Scripts\python -m pytest -q              # offline, bỏ test slow/llm
+.\.venv\Scripts\python -m pytest -q              # offline, bỏ test slow/llm/db
 .\.venv\Scripts\python -m pytest -q -m llm       # cần GEMINI_API_KEY
+.\.venv\Scripts\python -m pytest -q -m db        # cần Docker + đã ingest
 ```
 
-Test bao gồm metrics, ROP/safety stock, simulator, API và guardrail chống bịa số
-của trợ lý LLM.
+Test bao gồm metrics, ROP/safety stock, simulator, API, guardrail chống bịa số
+của trợ lý LLM, và so sánh số liệu PostgreSQL với file CSV.
 
 ## Cấu trúc
 
@@ -81,6 +93,7 @@ src/
   inventory/    policies, simulator, costs, sensitivity
   llm/          tools, prompts, assistant
   api/          FastAPI routers + schemas
+  db/           PostgreSQL schema, ingest, lớp đọc thay thế CSV
 frontend/       React + TypeScript + Plotly dashboard
 results/        bảng/biểu đồ thực nghiệm kèm config
 tests/          pytest
@@ -107,5 +120,6 @@ docs/           API, LLM, mô hình, chính sách tồn kho, UML
 | `docs/INVENTORY_POLICIES.md` | Công thức ROP/SS, các chính sách |
 | `docs/API.md` | Endpoint FastAPI |
 | `docs/LLM.md` | Tool calling và guardrail |
+| `docs/DATABASE.md` | PostgreSQL Docker, nạp dữ liệu, đổi nguồn đọc |
 | `docs/UML_CLASS.md` | Sơ đồ lớp |
 | `frontend/README.md` | Chạy và cấu trúc dashboard |
