@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "../api";
 import { useAsync } from "../hooks";
@@ -40,6 +40,14 @@ export function AssistantPage() {
   const [result, setResult] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  // Câu trả lời nằm dưới form; tự cuộn xuống để người dùng không tưởng là không có phản hồi.
+  useEffect(() => {
+    if (loading || result || error) {
+      feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [loading, result, error]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -123,51 +131,57 @@ export function AssistantPage() {
         </div>
       </Card>
 
-      {loading && <Card><Loading label="LLM đang gọi tool và tổng hợp câu trả lời…" /></Card>}
+      <div ref={feedbackRef} aria-live="polite">
+        {loading && (
+          <Card>
+            <Loading label="LLM đang gọi tool và tổng hợp câu trả lời…" />
+          </Card>
+        )}
 
-      {error && (
-        <Card title="Không nhận được câu trả lời">
-          <ErrorBox message={error} />
-          <p className="muted small">
-            Nếu lỗi là quota (429) hoặc quá tải (503), thử lại sau hoặc đổi model
-            bằng biến môi trường <code>GEMINI_MODEL</code>.
-          </p>
-        </Card>
-      )}
-
-      {result && (
-        <Card
-          title="Câu trả lời"
-          actions={
-            <Pill tone={result.grounded ? "ok" : "warn"}>
-              {result.grounded ? "Có số liệu từ tool" : "Không có số liệu"}
-            </Pill>
-          }
-        >
-          <div className="answer">{result.answer}</div>
-          <div className="chip-row">
-            <Pill tone="neutral">{result.rounds} lượt model</Pill>
-            <Pill tone="neutral">{result.model}</Pill>
-            {typeof result.usage?.total_tokens === "number" && (
-              <Pill tone="neutral">{result.usage.total_tokens} token</Pill>
-            )}
-          </div>
-
-          <h3 className="trace-title">Tool trace</h3>
-          {result.tool_calls.length === 0 ? (
+        {error && (
+          <Card title="Không nhận được câu trả lời">
+            <ErrorBox message={error} />
             <p className="muted small">
-              Model trả lời mà không gọi tool — câu trả lời này không có số liệu
-              backend, hãy kiểm tra lại.
+              Nếu lỗi là quota (429) hoặc quá tải (503), thử lại sau hoặc đổi model
+              bằng biến môi trường <code>GEMINI_MODEL</code>.
             </p>
-          ) : (
-            <ol className="trace-list">
-              {result.tool_calls.map((call, index) => (
-                <ToolTraceItem key={`${call.tool}-${index}`} call={call} />
-              ))}
-            </ol>
-          )}
-        </Card>
-      )}
+          </Card>
+        )}
+
+        {result && (
+          <Card
+            title="Câu trả lời"
+            actions={
+              <Pill tone={result.grounded ? "ok" : "warn"}>
+                {result.grounded ? "Có số liệu từ tool" : "Không có số liệu"}
+              </Pill>
+            }
+          >
+            <div className="answer">{result.answer}</div>
+            <div className="chip-row">
+              <Pill tone="neutral">{result.rounds} lượt model</Pill>
+              <Pill tone="neutral">{result.model}</Pill>
+              {typeof result.usage?.total_tokens === "number" && (
+                <Pill tone="neutral">{result.usage.total_tokens} token</Pill>
+              )}
+            </div>
+
+            <h3 className="trace-title">Tool trace</h3>
+            {result.tool_calls.length === 0 ? (
+              <p className="muted small">
+                Model trả lời mà không gọi tool — câu trả lời này không có số liệu
+                backend, hãy kiểm tra lại.
+              </p>
+            ) : (
+              <ol className="trace-list">
+                {result.tool_calls.map((call, index) => (
+                  <ToolTraceItem key={`${call.tool}-${index}`} call={call} />
+                ))}
+              </ol>
+            )}
+          </Card>
+        )}
+      </div>
 
       <Callout tone="info" title="Cách hệ thống chống bịa số">
         Backend gọi tool để lấy số từ <code>results/</code>. Nếu mọi tool đều
