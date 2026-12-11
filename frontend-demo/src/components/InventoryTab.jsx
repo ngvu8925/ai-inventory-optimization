@@ -32,7 +32,7 @@ export default function InventoryTab() {
 
   // Tải danh sách SKU
   useEffect(() => {
-    fetch('/api/skus')
+    fetch('/demo/api/skus')
       .then((res) => res.json())
       .then((data) => {
         setSkus(data)
@@ -46,7 +46,7 @@ export default function InventoryTab() {
   // Tải khuyến nghị ROP/SS cho SKU
   useEffect(() => {
     if (!selectedSku) return
-    fetch(`/api/inventory/recommendation/${selectedSku}?scenario=${scenario}&policy=${policy}`)
+    fetch(`/demo/api/inventory/recommendation/${selectedSku}?scenario=${scenario}&policy=${policy}`)
       .then((res) => res.json())
       .then((data) => setRecommendation(data))
       .catch((err) => console.error('Lỗi tải khuyến nghị:', err))
@@ -54,7 +54,7 @@ export default function InventoryTab() {
 
   // Tải tổng hợp mô phỏng theo kịch bản
   useEffect(() => {
-    fetch(`/api/inventory/simulation/summary?scenario=${scenario}`)
+    fetch(`/demo/api/inventory/simulation/summary?scenario=${scenario}`)
       .then((res) => res.json())
       .then((data) => {
         setSimSummary(data)
@@ -65,7 +65,7 @@ export default function InventoryTab() {
 
   // Tải danh sách SKU rủi ro
   useEffect(() => {
-    fetch(`/api/inventory/risks?scenario=${scenario}&top_n=5`)
+    fetch(`/demo/api/inventory/risks?scenario=${scenario}&top_n=5`)
       .then((res) => res.json())
       .then((data) => setRisks(data))
       .catch((err) => console.error('Lỗi tải rủi ro:', err))

@@ -1,81 +1,161 @@
-"""Pydantic schemas cho FastAPI backend."""
+"""Pydantic schemas cho API Phase 6.
+
+Schema chỉ mô tả **hình dạng** dữ liệu; mọi giá trị do `src/api/services.py`
+cung cấp. Không có phép tính nào ở đây.
+"""
+
+from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 
 class SkuSummary(BaseModel):
-    """Thông tin tóm tắt của một SKU."""
-    item_id: str = Field(..., description="Mã mặt hàng (ví dụ: FOODS_1_084)")
-    dept_id: str = Field(..., description="Mã ngành hàng (ví dụ: FOODS_1)")
-    cat_id: str = Field(..., description="Mã danh mục (FOODS, HOBBIES, HOUSEHOLD)")
-    store_id: str = Field(..., description="Mã cửa hàng (CA_1)")
-    total_sales_train: float = Field(..., description="Tổng sản lượng bán trong tập train")
-    zero_tier: Optional[str] = Field(None, description="Nhóm tần suất bán: smooth, medium, intermittent")
-
-
-class SkuDetail(SkuSummary):
-    """Chi tiết SKU bao gồm giá bán và thông số tồn kho mặc định."""
-    sell_price: Optional[float] = Field(None, description="Giá bán hiện tại/trung bình")
-    mean_daily_sales: Optional[float] = Field(None, description="Nhu cầu trung bình ngày")
-    std_daily_sales: Optional[float] = Field(None, description="Độ lệch chuẩn nhu cầu ngày")
-
-
-class ModelMetric(BaseModel):
-    """Chỉ số đánh giá độ chính xác mô hình dự báo."""
-    model: str = Field(..., description="Tên mô hình (LightGBM, Chronos, Naive,...)")
-    wape: float = Field(..., description="Weighted Absolute Percentage Error")
-    mase: float = Field(..., description="Mean Absolute Scaled Error")
-    mae: float = Field(..., description="Mean Absolute Error")
-    rmse: float = Field(..., description="Root Mean Squared Error")
-    bias: float = Field(..., description="Độ lệch kỳ vọng (Bias)")
-    count: int = Field(..., description="Số lượng mẫu đánh giá")
-
-
-class SimulationSummary(BaseModel):
-    """Tổng hợp kết quả mô phỏng tồn kho theo chính sách và kịch bản."""
-    model: str = Field(..., description="Mô hình dự báo làm nguồn")
-    policy: str = Field(..., description="Chính sách tồn kho (baseline, point_forecast, quantile_forecast,...)")
-    scenario: str = Field(..., description="Kịch bản (normal, demand_spike, lead_time_extended)")
-    fill_rate_pooled: float = Field(..., description="Tỷ lệ đáp ứng nhu cầu tổng (Fill Rate gộp)")
-    fill_rate_mean_per_sku_fold: float = Field(..., description="Fill Rate trung bình từng SKU qua các fold")
-    stockout_rate: float = Field(..., description="Tỷ lệ chu kỳ hết hàng")
-    cost_holding: float = Field(..., description="Chi phí lưu kho")
-    cost_ordering: float = Field(..., description="Chi phí đặt hàng")
-    cost_shortage: float = Field(..., description="Chi phí thiếu hàng")
-    cost_total: float = Field(..., description="Tổng chi phí vận hành")
-    num_orders: int = Field(..., description="Số lần phát lệnh đặt hàng")
-
-
-class SkuInventoryRecommendation(BaseModel):
-    """Khuyến nghị tham số tồn kho cho 1 SKU cụ thể."""
     item_id: str
-    scenario: str
+    dept_id: str
+    cat_id: str
+    zero_tier: str
+
+
+class SkuProfile(SkuSummary):
+    date_min: str
+    date_max: str
+    n_days: int
+    total_sales: float
+    mean_daily_sales: float
+    zero_share: float
+
+
+class ForecastPoint(BaseModel):
+    date: str
+    forecast: float
+    actual: Optional[float] = None
+    quantiles: Optional[Dict[str, float]] = None
+
+
+class ForecastResponse(BaseModel):
+    item_id: str
+    model: str
+    fold: int
+    origin_day: int
+    horizon: int
+    quantiles_available: bool
+    points: List[ForecastPoint]
+
+
+class PolicyParamsResponse(BaseModel):
+    item_id: str
+    model: str
     policy: str
-    lead_time_days: int
-    service_level: float
-    rop: float = Field(..., description="Reorder Point (Điểm đặt hàng lại)")
-    safety_stock: float = Field(..., description="Tồn kho an toàn (SS)")
-    order_quantity: float = Field(..., description="Lượng đặt hàng mỗi lần (Q)")
-    avg_inventory: float = Field(..., description="Tồn kho bình quân ước tính")
-    expected_fill_rate: float = Field(..., description="Fill Rate kỳ vọng từ mô phỏng")
+    fold: int
+    origin_day: int
+    params: Dict[str, Any] = Field(
+        description="d_bar, sigma_d, safety_stock, rop, order_qty, ... do backend tính"
+    )
+    assumptions: Dict[str, Any]
 
 
-class ChatMessage(BaseModel):
-    """Tin nhắn trong luồng trò chuyện."""
-    role: str = Field(..., description="'user', 'assistant', hoặc 'system'")
-    content: str = Field(..., description="Nội dung tin nhắn")
+class SimulationSummaryRow(BaseModel):
+    model: str
+    policy: str
+    scenario: str
+    fill_rate_pooled: float
+    fill_rate_mean_per_sku_fold: float
+    stockout_rate: float
+    cost_holding: float
+    cost_ordering: float
+    cost_shortage: float
+    cost_total: float
+    num_orders: int
+    total_demand: float
+    total_sold: float
+    total_short: float
+    count: int
 
 
-class ChatRequest(BaseModel):
-    """Request gửi tới API hội thoại của Trợ lý LLM."""
-    message: str = Field(..., description="Câu hỏi hoặc yêu cầu của người dùng")
-    history: Optional[List[ChatMessage]] = Field(default=[], description="Lịch sử hội thoại trước đó")
-    temperature: Optional[float] = Field(default=0.2, description="Nhiệt độ sáng tạo (mặc định thấp để chuẩn xác)")
+class CompareRankRow(SimulationSummaryRow):
+    rank: int
+    delta_cost_vs_baseline: float
+    pct_cost_vs_baseline: float
 
 
-class ChatResponse(BaseModel):
-    """Response từ Trợ lý LLM."""
-    reply: str = Field(..., description="Câu trả lời diễn giải tự nhiên bằng tiếng Việt")
-    tools_called: List[Dict[str, Any]] = Field(default=[], description="Danh sách các tools backend đã được gọi")
-    data_verified: bool = Field(True, description="Cờ xác nhận số liệu lấy trực tiếp từ backend")
+class CompareResponse(BaseModel):
+    scenario: str
+    scenario_label: str
+    baseline_cost_total: float
+    rankings: List[CompareRankRow]
+    oracle: Optional[Dict[str, Any]] = None
+    note: str
+
+
+class ZeroTierRow(BaseModel):
+    model: str
+    policy: str
+    scenario: str
+    zero_tier: str
+    fill_rate_pooled: float
+    fill_rate_mean_per_sku_fold: float
+    stockout_rate: float
+    cost_total: float
+    total_demand: float
+    total_sold: float
+    total_short: float
+    count: int
+
+
+class ModelMetricRow(BaseModel):
+    model: str
+    WAPE: float
+    MASE: float
+    MAE: float
+    RMSE: float
+    Bias: float
+    Count: int
+    wins_vs_ma_wape: Optional[str] = None
+    wins_vs_ma_mase: Optional[str] = None
+    wins_vs_lgbm_wape: Optional[str] = None
+    wins_vs_lgbm_mase: Optional[str] = None
+
+
+class AssumptionsResponse(BaseModel):
+    source: str
+    provisional: bool
+    note: str
+    values: Dict[str, Any]
+
+
+class ScenarioInfo(BaseModel):
+    id: str
+    label: str
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    max_tool_rounds: Optional[int] = Field(
+        None, ge=1, le=10, description="Số vòng gọi tool tối đa (mặc định theo config)"
+    )
+
+
+class ToolCallTrace(BaseModel):
+    tool: str
+    arguments: Dict[str, Any]
+    status: str
+    reason: Optional[str] = None
+
+
+class AskResponse(BaseModel):
+    answer: str
+    model: str
+    tool_calls: List[ToolCallTrace]
+    grounded: bool = Field(
+        description="True nếu có ít nhất một tool trả status=ok (câu trả lời có số thật)"
+    )
+    rounds: int
+    usage: Optional[Dict[str, Any]] = None
+
+
+class AssistantStatus(BaseModel):
+    provider: str
+    model: str
+    configured: bool

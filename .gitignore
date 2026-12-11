@@ -10,13 +10,33 @@
 /results/predictions/*
 !/results/predictions/.gitkeep
 
+# Secrets (LLM API key)
+.env
+.env.local
+
 # Python & Environment
 /.venv/
-/.venv-tsfm/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+/.venv-tsfm/
+
+# Frontend (Vite + React)
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+/frontend/*.local
+
+# Demo storefront (Vite + React)
+/frontend-demo/node_modules/
+/frontend-demo/dist/
+/frontend-demo/.vite/
+/frontend-demo/*.local

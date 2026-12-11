@@ -1,8 +1,8 @@
 """Unit tests cho module Trợ lý LLM (Tools, Prompts, Assistant) và kiểm chứng Luật số 6 (AGENTS.md)."""
 
 import pytest
-from src.llm.assistant import assistant
-from src.llm.tools import (
+from src.demo_api.assistant import assistant
+from src.demo_api.tools import (
     check_stockout_risk_skus,
     get_inventory_policy_recommendation,
     get_model_comparison,

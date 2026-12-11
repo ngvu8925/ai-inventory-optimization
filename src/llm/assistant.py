@@ -1,291 +1,342 @@
-"""Trợ lý LLM điều phối hội thoại, Function Calling và diễn giải dữ liệu."""
+"""Trợ lý LLM có tool calling (Phase 6).
 
-import os
+Luồng:
+
+    câu hỏi
+      -> backend (Gemini) gửi kèm khai báo tool
+      -> model yêu cầu gọi tool
+      -> `src.llm.tools.dispatch` lấy số từ backend FastAPI (services.py)
+      -> gửi kết quả tool lại cho model
+      -> model diễn giải, KHÔNG tự tính
+
+Backend được tách thành interface nhỏ (`LLMBackend`) để test bằng backend giả,
+không cần API key và không gọi mạng.
+"""
+
+from __future__ import annotations
+
 import re
-from typing import Any, Dict, List, Optional
-from src.api.schemas import ChatMessage, ChatResponse
-from src.llm.prompts import SYSTEM_PROMPT
-from src.llm.tools import (
-    AVAILABLE_TOOLS,
-    check_stockout_risk_skus,
-    get_inventory_policy_recommendation,
-    get_model_comparison,
-    get_simulation_summary,
-    get_sku_info,
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Tuple
+
+from src.llm import tools
+from src.llm.config import get_api_key, load_llm_config
+from src.llm.prompts import NUDGE_PROMPT, SYSTEM_PROMPT, tool_missing_message
+
+# Câu hỏi có khả năng cần số liệu → bắt buộc phải gọi tool.
+_DATA_INTENT = re.compile(
+    r"(rop|safety|tồn kho|ton kho|stock|fill\s*rate|dự báo|du bao|forecast|"
+    r"chi phí|chi phi|wape|mase|mae|rmse|bias|đặt hàng|dat hang|"
+    r"order\s*qty|fold|[A-Za-z]+_\d+_\d+)",
+    re.IGNORECASE,
 )
 
 
-class InventoryAssistant:
-    """Trợ lý thông minh cho hệ thống Dự báo & Tối ưu Tồn kho."""
+def _looks_like_data_question(text: str) -> bool:
+    return bool(_DATA_INTENT.search(text))
 
-    def __init__(self, api_key: Optional[str] = None, model_name: str = "gemini-2.5-flash"):
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
-        self.model_name = model_name
-        self.client = None
 
-        if self.api_key:
-            try:
-                from google import genai
-                self.client = genai.Client(api_key=self.api_key)
-            except Exception as e:
-                # Log lỗi nhưng không làm sập ứng dụng, sẽ fallback về offline handler
-                print(f"[Cảnh báo] Không thể khởi tạo Google GenAI Client: {e}")
+class LLMNotConfigured(RuntimeError):
+    """Chưa có API key hoặc chưa cài SDK."""
 
-    def chat(
+
+class LLMUpstreamError(RuntimeError):
+    """Provider LLM trả lỗi (quota, quá tải, mạng...)."""
+
+
+@dataclass
+class ToolCall:
+    name: str
+    arguments: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class Turn:
+    """Một lượt phản hồi của model, đã chuẩn hoá khỏi SDK."""
+
+    text: Optional[str] = None
+    tool_calls: List[ToolCall] = field(default_factory=list)
+    raw: Any = None  # nội dung gốc để gửi lại (opaque với vòng lặp)
+    usage: Optional[Dict[str, Any]] = None
+
+
+class LLMBackend:
+    """Interface tối thiểu để vòng lặp assistant không phụ thuộc provider."""
+
+    model: str = "unknown"
+
+    def build_contents(self, question: str) -> List[Any]:
+        raise NotImplementedError
+
+    def send(self, contents: List[Any]) -> Turn:
+        raise NotImplementedError
+
+    def add_tool_results(
         self,
-        message: str,
-        history: Optional[List[ChatMessage]] = None,
-        temperature: float = 0.2,
-    ) -> ChatResponse:
-        """Nhận câu hỏi từ người dùng, thực thi tool calling và sinh câu trả lời tiếng Việt."""
-        history = history or []
+        contents: List[Any],
+        turn: Turn,
+        results: List[Tuple[ToolCall, Dict[str, Any]]],
+    ) -> None:
+        raise NotImplementedError
 
-        # Nếu có API Key và client hoạt động tốt -> Sử dụng Gemini API live
-        if self.client:
-            try:
-                return self._chat_with_gemini(message, history, temperature)
-            except Exception as e:
-                print(f"[Cảnh báo] Lỗi khi gọi Gemini API ({e}), chuyển sang chế độ phân tích ngoại tuyến.")
+    def add_nudge(self, contents: List[Any], turn: Turn) -> None:
+        """Nhắc model gọi tool khi nó trả lời chay cho câu hỏi cần số liệu."""
+        raise NotImplementedError
 
-        # Chế độ ngoại tuyến (Offline Deterministic Orchestrator):
-        # Đảm bảo môi trường dev & test luôn chạy 100% không bị chặn bởi API Key
-        return self._chat_offline_fallback(message)
 
-    def _chat_with_gemini(
-        self, message: str, history: List[ChatMessage], temperature: float
-    ) -> ChatResponse:
-        """Thực thi hội thoại kèm Function Calling với Gemini SDK chính thức."""
-        from google.genai import types
+class GeminiBackend(LLMBackend):
+    """Backend Gemini dùng `google-genai` với tool calling thủ công."""
 
-        # Đăng ký các hàm Python vào danh sách tools của Gemini
-        gemini_tools = [
-            get_sku_info,
-            get_inventory_policy_recommendation,
-            get_model_comparison,
-            get_simulation_summary,
-            check_stockout_risk_skus,
+    def __init__(
+        self,
+        api_key: str,
+        model: str,
+        temperature: float = 0.0,
+        max_output_tokens: int = 2048,
+        api_version: str = "v1beta",
+    ) -> None:
+        try:
+            from google import genai
+            from google.genai import types
+        except ImportError as exc:  # pragma: no cover
+            raise LLMNotConfigured(
+                "Chưa cài google-genai. Chạy: "
+                "pip install -i https://pypi.org/simple google-genai"
+            ) from exc
+
+        self._types = types
+        # Function calling chỉ có trên v1beta (SDK 3.x mặc định v1).
+        # Free tier hay gặp 429/503 → để SDK tự retry có backoff.
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                api_version=api_version,
+                retry_options=types.HttpRetryOptions(
+                    attempts=4,
+                    initial_delay=1.0,
+                    max_delay=8.0,
+                    exp_base=2.0,
+                    jitter=1.0,
+                    http_status_codes=[429, 500, 502, 503, 504],
+                ),
+            ),
+        )
+        self.model = model
+        self._config = types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            tools=[
+                types.Tool(
+                    function_declarations=[
+                        types.FunctionDeclaration(
+                            name=decl["name"],
+                            description=decl["description"],
+                            parameters_json_schema=decl["parameters_json_schema"],
+                        )
+                        for decl in tools.TOOL_DECLARATIONS
+                    ]
+                )
+            ],
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+            # Tự xử lý vòng lặp để ghi trace và kiểm soát guardrail.
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        )
+
+    def build_contents(self, question: str) -> List[Any]:
+        return [
+            self._types.Content(
+                role="user",
+                parts=[self._types.Part.from_text(text=question)],
+            )
         ]
 
-        # Chuẩn bị nội dung chat
-        contents = []
-        for msg in history:
-            contents.append(
-                types.Content(
-                    role="user" if msg.role == "user" else "model",
-                    parts=[types.Part.from_text(text=msg.content)],
-                )
-            )
-        contents.append(types.Content(role="user", parts=[types.Part.from_text(text=message)]))
-
-        config = types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=temperature,
-            tools=gemini_tools,
-        )
-
-        response = self.client.models.generate_content(
-            model=self.model_name,
+    def send(self, contents: List[Any]) -> Turn:
+        response = self._client.models.generate_content(
+            model=self.model,
             contents=contents,
-            config=config,
+            config=self._config,
         )
 
-        tools_called = []
-        # Xử lý các tool calls nếu Gemini yêu cầu
-        if response.function_calls:
-            for call in response.function_calls:
-                func_name = call.name
-                func_args = dict(call.args) if call.args else {}
-                tools_called.append({"tool": func_name, "args": func_args})
+        calls: List[ToolCall] = []
+        for call in getattr(response, "function_calls", None) or []:
+            calls.append(ToolCall(name=call.name, arguments=dict(call.args or {})))
 
-                # Thực thi tool
-                tool_func = AVAILABLE_TOOLS.get(func_name)
-                tool_result = tool_func(**func_args) if tool_func else {"error": "Không tìm thấy tool"}
+        raw = None
+        candidates = getattr(response, "candidates", None) or []
+        if candidates:
+            raw = getattr(candidates[0], "content", None)
 
-                # Gửi kết quả tool lại cho Gemini để sinh phản hồi ngôn ngữ tự nhiên
-                followup_contents = list(contents)
-                followup_contents.append(response.candidates[0].content)
-                followup_contents.append(
-                    types.Content(
-                        role="tool",
-                        parts=[
-                            types.Part.from_function_response(
-                                name=func_name,
-                                response={"result": tool_result},
-                            )
-                        ],
+        # Tự ghép text từ parts để tránh warning của SDK khi response có
+        # lẫn function_call parts.
+        text_chunks: List[str] = []
+        for part in getattr(raw, "parts", None) or []:
+            chunk = getattr(part, "text", None)
+            if chunk:
+                text_chunks.append(chunk)
+        text = "".join(text_chunks).strip() or None
+
+        usage = None
+        meta = getattr(response, "usage_metadata", None)
+        if meta is not None:
+            usage = {
+                "prompt_tokens": getattr(meta, "prompt_token_count", None),
+                "output_tokens": getattr(meta, "candidates_token_count", None),
+                "total_tokens": getattr(meta, "total_token_count", None),
+            }
+
+        return Turn(text=text, tool_calls=calls, raw=raw, usage=usage)
+
+    def add_tool_results(
+        self,
+        contents: List[Any],
+        turn: Turn,
+        results: List[Tuple[ToolCall, Dict[str, Any]]],
+    ) -> None:
+        if turn.raw is not None:
+            contents.append(turn.raw)
+        contents.append(
+            self._types.Content(
+                role="user",
+                parts=[
+                    self._types.Part.from_function_response(
+                        name=call.name,
+                        response=result,
                     )
-                )
+                    for call, result in results
+                ],
+            )
+        )
 
-                final_resp = self.client.models.generate_content(
-                    model=self.model_name,
-                    contents=followup_contents,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        temperature=temperature,
+    def add_nudge(self, contents: List[Any], turn: Turn) -> None:
+        if turn.raw is not None:
+            contents.append(turn.raw)
+        contents.append(
+            self._types.Content(
+                role="user",
+                parts=[self._types.Part.from_text(text=NUDGE_PROMPT)],
+            )
+        )
+
+
+def build_backend() -> LLMBackend:
+    """Tạo backend Gemini từ config + biến môi trường."""
+    cfg = load_llm_config()
+    api_key = get_api_key(cfg)
+    if not api_key:
+        raise LLMNotConfigured(
+            f"Chưa có API key. Đặt {cfg['api_key_env']} trong file .env "
+            "(copy từ .env.example) hoặc biến môi trường."
+        )
+    return GeminiBackend(
+        api_key=api_key,
+        model=cfg["model"],
+        temperature=cfg["temperature"],
+        max_output_tokens=cfg["max_output_tokens"],
+        api_version=cfg["api_version"],
+    )
+
+
+def _clean_args(args: Dict[str, Any]) -> Dict[str, Any]:
+    """Bỏ tham số None để tool không nhận giá trị rỗng."""
+    return {k: v for k, v in args.items() if v is not None}
+
+
+def ask(
+    question: str,
+    backend: Optional[LLMBackend] = None,
+    max_tool_rounds: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Trả lời câu hỏi bằng tool calling.
+
+    Args:
+        question: Câu hỏi tiếng Việt của người dùng.
+        backend: Backend LLM; mặc định tạo Gemini từ config.
+        max_tool_rounds: Số vòng gọi tool tối đa; mặc định lấy từ config.
+
+    Returns:
+        dict gồm answer, model, tool_calls (trace), grounded, rounds.
+    """
+    text = (question or "").strip()
+    if not text:
+        raise ValueError("Câu hỏi rỗng")
+
+    cfg = load_llm_config()
+    backend = backend or build_backend()
+    limit = int(max_tool_rounds if max_tool_rounds is not None else cfg["max_tool_rounds"])
+    if limit < 1:
+        raise ValueError("max_tool_rounds phải >= 1")
+
+    contents = backend.build_contents(text)
+    trace: List[Dict[str, Any]] = []
+    answer: Optional[str] = None
+    rounds = 0
+    usage: Optional[Dict[str, Any]] = None
+    nudged = False
+
+    for _ in range(limit + 1):
+        try:
+            turn = backend.send(contents)
+        except Exception as exc:
+            if type(exc).__module__.startswith("google.genai"):
+                raise LLMUpstreamError(
+                    f"Lỗi gọi Gemini ({type(exc).__name__}): {exc}"
+                ) from exc
+            raise
+        rounds += 1
+        usage = turn.usage or usage
+
+        if not turn.tool_calls:
+            if (
+                not nudged
+                and not trace
+                and cfg["require_tool_for_numbers"]
+                and _looks_like_data_question(text)
+            ):
+                nudged = True
+                backend.add_nudge(contents, turn)
+                continue
+            answer = (turn.text or "").strip()
+            break
+
+        results: List[Tuple[ToolCall, Dict[str, Any]]] = []
+        for call in turn.tool_calls:
+            args = _clean_args(call.arguments or {})
+            result = tools.dispatch(call.name, args)
+            trace.append(
+                {
+                    "tool": call.name,
+                    "arguments": args,
+                    "status": result.get("status", "error"),
+                    **(
+                        {"reason": result.get("reason")}
+                        if result.get("status") != "ok" and result.get("reason")
+                        else {}
                     ),
-                )
-                return ChatResponse(
-                    reply=final_resp.text or "Đã lấy được dữ liệu nhưng không thể tạo phản hồi.",
-                    tools_called=tools_called,
-                    data_verified=True,
-                )
-
-        return ChatResponse(
-            reply=response.text or "Không nhận được phản hồi từ mô hình.",
-            tools_called=tools_called,
-            data_verified=True,
+                }
+            )
+            results.append((call, result))
+        backend.add_tool_results(contents, turn, results)
+    else:  # pragma: no cover - chỉ xảy ra khi backend giả không kết thúc
+        raise RuntimeError(
+            f"Vượt quá {limit} vòng gọi tool mà model chưa trả lời. "
+            "Kiểm tra lại câu hỏi hoặc tool."
         )
 
-    def _chat_offline_fallback(self, message: str) -> ChatResponse:
-        """Bộ điều phối ngoại tuyến (Offline Test Dev) khi chưa cấu hình API key."""
-        msg_lower = message.lower()
-        tools_called = []
+    if not answer:
+        answer = tool_missing_message([])
 
-        # 1. Tìm kiếm mã SKU dạng (FOODS_x_xxx, HOBBIES_x_xxx, HOUSEHOLD_x_xxx)
-        sku_match = re.search(r"(FOODS|HOBBIES|HOUSEHOLD)_[1-3]_\d{3}", message, re.IGNORECASE)
-        target_sku = sku_match.group(0).upper() if sku_match else None
-
-        # 2. Xử lý yêu cầu về SKU cụ thể (thông số tồn kho, ROP, SS, Q)
-        if target_sku:
-            sku_info = get_sku_info(target_sku)
-            tools_called.append({"tool": "get_sku_info", "args": {"item_id": target_sku}})
-
-            if "error" in sku_info:
-                return ChatResponse(
-                    reply=f"Hệ thống hiện không có dữ liệu cho mã SKU **{target_sku}**. Bạn vui lòng kiểm tra lại danh sách 60 SKU trong tập nghiên cứu.",
-                    tools_called=tools_called,
-                    data_verified=True,
-                )
-
-            # Lấy thông số đặt hàng và tồn kho
-            scenario = "normal"
-            if "tăng" in msg_lower or "đột biến" in msg_lower or "spike" in msg_lower:
-                scenario = "demand_spike"
-            elif "trễ" in msg_lower or "kéo dài" in msg_lower or "lead time" in msg_lower:
-                scenario = "lead_time_extended"
-
-            rec = get_inventory_policy_recommendation(target_sku, scenario=scenario)
-            tools_called.append({
-                "tool": "get_inventory_policy_recommendation",
-                "args": {"item_id": target_sku, "scenario": scenario},
-            })
-
-            reply_lines = [
-                f"### Thông tin & Khuyến nghị Tồn kho cho SKU: **{target_sku}**",
-                f"- **Ngành hàng**: `{sku_info.get('cat_id')}` | **Phân nhóm**: `{sku_info.get('dept_id')}`",
-                f"- **Đặc tính bán**: `{sku_info.get('zero_tier')}` (Nhu cầu trung bình: **{sku_info.get('mean_daily_sales')}** sản phẩm/ngày)",
-                f"- **Kịch bản vận hành**: `{scenario}` (Thời gian giao hàng Lead time: **{rec.get('lead_time_days')} ngày**, Mức dịch vụ: **{int(rec.get('service_level', 0.95)*100)}%**)",
-                "",
-                "**Khuyến nghị tham số đặt hàng từ hệ thống:**",
-                f"1. **Điểm đặt hàng lại (ROP)**: **{rec.get('rop')}** đơn vị.",
-                f"   *(Ý nghĩa: Khi tồn kho khả dụng giảm về mức {rec.get('rop')}, cần phát lệnh bổ sung ngay để không đứt hàng trong {rec.get('lead_time_days')} ngày chờ)*",
-                f"2. **Tồn kho an toàn (Safety Stock - SS)**: **{rec.get('safety_stock')}** đơn vị.",
-                f"   *(Lớp đệm bảo vệ kho trước các biến động ngẫu nhiên)*",
-                f"3. **Lượng đặt bổ sung (Q)**: **{rec.get('order_quantity')}** đơn vị mỗi lần đặt.",
-                f"4. **Tỷ lệ đáp ứng nhu cầu kỳ vọng (Fill Rate)**: **{rec.get('expected_fill_rate') * 100:.2f}%**.",
-            ]
-            return ChatResponse(
-                reply="\n".join(reply_lines),
-                tools_called=tools_called,
-                data_verified=True,
-            )
-
-        # 3. Xử lý câu hỏi về so sánh mô hình dự báo
-        if any(kw in msg_lower for kw in ["so sánh mô hình", "mô hình nào tốt", "forecast", "wape", "mae", "chronos", "lightgbm"]):
-            comp = get_model_comparison()
-            tools_called.append({"tool": "get_model_comparison", "args": {}})
-
-            reply_lines = [
-                "### Kết quả So sánh Mô hình Dự báo qua 13 Folds Backtesting (Hold-out 28 ngày)",
-                "Dưới đây là các chỉ số sai số thực nghiệm được ghi nhận (số đo nhỏ hơn là chính xác hơn):",
-                "",
-                "| Mô hình | WAPE | MASE | MAE | RMSE | Bias |",
-                "|---|---|---|---|---|---|",
-            ]
-            for m in comp:
-                reply_lines.append(
-                    f"| **{m['model']}** | {m['wape']:.4f} | {m['mase']:.4f} | {m['mae']:.4f} | {m['rmse']:.4f} | {m['bias']:.4f} |"
-                )
-
-            reply_lines.extend([
-                "",
-                "**Nhận xét khách quan từ số đo:**",
-                "- **Chronos Zero-shot** và **LightGBM** đạt độ chính xác WAPE tốt nhất (~62.7% - 64.8%), vượt trội so với các baseline cổ điển.",
-                "- **LightGBM** có Bias cân bằng hơn (-0.14) so với Chronos (-0.56) do có tận dụng thêm các biến ngoại sinh (giá, lịch SNAP, sự kiện).",
-            ])
-            return ChatResponse(
-                reply="\n".join(reply_lines),
-                tools_called=tools_called,
-                data_verified=True,
-            )
-
-        # 4. Xử lý câu hỏi về rủi ro thiếu hàng / stress test
-        if any(kw in msg_lower for kw in ["rủi ro", "thiếu hàng", "hết hàng", "stockout", "nguy cơ", "cảnh báo"]):
-            risks = check_stockout_risk_skus(scenario="demand_spike", top_n=5)
-            tools_called.append({"tool": "check_stockout_risk_skus", "args": {"scenario": "demand_spike", "top_n": 5}})
-
-            reply_lines = [
-                "### Cảnh báo Các Mặt hàng Có Nguy cơ Thiếu hàng Cao (Kịch bản Nhu cầu Tăng Đột biến)",
-                "Danh sách Top 5 SKU có tỷ lệ đáp ứng Fill Rate thấp nhất cần chú ý bổ sung đệm an toàn:",
-                "",
-                "| Mã SKU | Phân nhóm bán | Fill Rate kỳ vọng | Tỷ lệ hết hàng | Lượng thiếu hụt ước tính |",
-                "|---|---|---|---|---|",
-            ]
-            for r in risks:
-                reply_lines.append(
-                    f"| `{r['item_id']}` | {r['zero_tier']} | {r['fill_rate']*100:.2f}% | {r['stockout_rate']*100:.2f}% | {r['total_short']} |"
-                )
-
-            reply_lines.extend([
-                "",
-                "💡 **Khuyến nghị vận hành**: Các SKU trên chủ yếu thuộc nhóm nhu cầu gián đoạn (`intermittent`). Khi gặp sốc nhu cầu, nên tăng hệ số an toàn z hoặc xem xét tăng lượng đặt Q.",
-            ])
-            return ChatResponse(
-                reply="\n".join(reply_lines),
-                tools_called=tools_called,
-                data_verified=True,
-            )
-
-        # 5. Xử lý câu hỏi về tổng hợp chi phí mô phỏng chính sách tồn kho
-        if any(kw in msg_lower for kw in ["chi phí", "chính sách", "tồn kho", "fill rate", "mô phỏng", "simulation"]):
-            sims = get_simulation_summary(scenario="normal")
-            tools_called.append({"tool": "get_simulation_summary", "args": {"scenario": "normal"}})
-
-            reply_lines = [
-                "### Tổng hợp Kết quả Mô phỏng Tồn kho (Kịch bản Chuẩn `normal`)",
-                "So sánh hiệu năng giữa các chính sách tiêu biểu:",
-                "",
-                "| Chính sách / Mô hình | Fill Rate Gộp | Tổng Chi phí | Chi phí Thiếu hàng | Chi phí Đặt hàng |",
-                "|---|---|---|---|---|",
-            ]
-            for s in sims[:6]:
-                reply_lines.append(
-                    f"| **{s['model']}** ({s['policy']}) | {s['fill_rate_pooled']*100:.2f}% | {s['cost_total']:,.2f} | {s['cost_shortage']:,.2f} | {s['cost_ordering']:,.2f} |"
-                )
-
-            reply_lines.append(
-                "\n*(Lưu ý: Chi phí được tính toán dựa trên các tham số cấu hình tại `configs/assumptions.yaml`)*"
-            )
-            return ChatResponse(
-                reply="\n".join(reply_lines),
-                tools_called=tools_called,
-                data_verified=True,
-            )
-
-        # 6. Mặc định hướng dẫn người dùng
-        return ChatResponse(
-            reply=(
-                "Xin chào! Tôi là Trợ lý Tối ưu Tồn kho & Dự báo Nhu cầu.\n\n"
-                "Bạn có thể hỏi tôi về:\n"
-                "- Thông số đặt hàng của SKU cụ thể: *'Tính ROP và SS cho SKU FOODS_1_084'* hoặc *'Tồn kho FOODS_1_085 khi nhu cầu tăng đột biến'*\n"
-                "- So sánh độ chính xác các mô hình: *'So sánh mô hình LightGBM và Chronos'*\n"
-                "- Cảnh báo rủi ro: *'Những mặt hàng nào có nguy cơ thiếu hàng cao nhất?'*\n"
-                "- Đánh giá chi phí vận hành: *'Báo cáo chi phí mô phỏng các chính sách tồn kho'*"
-            ),
-            tools_called=[],
-            data_verified=True,
+    ok_count = sum(1 for item in trace if item["status"] == "ok")
+    # Guardrail tầng code: mọi tool đều thất bại thì không cho model "chữa cháy".
+    if trace and ok_count == 0:
+        answer = tool_missing_message(
+            [item["reason"] for item in trace if item.get("reason")]
         )
 
-
-# Global instance
-assistant = InventoryAssistant()
+    return {
+        "answer": answer,
+        "model": backend.model,
+        "tool_calls": trace,
+        "grounded": ok_count > 0,
+        "rounds": rounds,
+        "usage": usage,
+    }

@@ -2,8 +2,8 @@
 
 from typing import List
 from fastapi import APIRouter
-from src.api.repository import repo
-from src.api.schemas import ModelMetric
+from src.demo_api.repository import repo
+from src.demo_api.schemas import ModelMetric
 
 router = APIRouter(prefix="/api/forecasting", tags=["Forecasting"])
 

@@ -2,8 +2,8 @@
 
 from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Query
-from src.api.repository import repo
-from src.api.schemas import SkuDetail, SkuSummary
+from src.demo_api.repository import repo
+from src.demo_api.schemas import SkuDetail, SkuSummary
 
 router = APIRouter(prefix="/api/skus", tags=["SKUs"])
 

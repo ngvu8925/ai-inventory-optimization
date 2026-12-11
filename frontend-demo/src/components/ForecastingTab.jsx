@@ -20,7 +20,7 @@ export default function ForecastingTab() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/forecasting/comparison')
+    fetch('/demo/api/forecasting/comparison')
       .then((res) => res.json())
       .then((data) => {
         setMetrics(data)

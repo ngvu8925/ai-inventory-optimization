@@ -1,110 +1,224 @@
-"""FastAPI Application Entrypoint cho Hệ thống Dự báo & Tối ưu Tồn kho."""
+"""FastAPI app — Phase 6.
 
-from pathlib import Path
-from fastapi import FastAPI, HTTPException
+Chạy dev:
+    $env:PYTHONPATH='.'
+    .\\.venv\\Scripts\\python -m uvicorn src.api.main:app --reload --port 8000
+Swagger: http://127.0.0.1:8000/docs
+
+API đọc số liệu đã tính ở Phase 3–5 (xem `services.py`). Trợ lý lấy
+số liệu từ backend qua tool calling.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Callable, List
+
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from src.api.routers import chat, forecasting, inventory, skus
+
+from src.api import services
+from src.api.schemas import (
+    AskRequest,
+    AskResponse,
+    AssistantStatus,
+    AssumptionsResponse,
+    CompareResponse,
+    ForecastResponse,
+    ModelMetricRow,
+    PolicyParamsResponse,
+    ScenarioInfo,
+    SimulationSummaryRow,
+    SkuProfile,
+    SkuSummary,
+    ZeroTierRow,
+)
+from src.config import PROJECT_ROOT
+from src.demo_api.routes import router as demo_router
+from src.llm.assistant import LLMNotConfigured, LLMUpstreamError, ask as assistant_ask
+from src.llm.config import get_api_key, load_llm_config
 
 app = FastAPI(
-    title="AI Inventory Optimization API",
-    description="Hệ thống Backend cung cấp dữ liệu dự báo nhu cầu, tối ưu tồn kho và trợ lý LLM (Đề tài NCKH ĐH Đông Á)",
-    version="1.0.0",
+    title="Demand Forecasting & Inventory API",
+    version="0.1.0",
+    description=(
+        "API đọc kết quả dự báo (Phase 3–4) và mô phỏng tồn kho (Phase 5). "
+        "Mọi số liệu do backend tính; không có giá trị nào do LLM sinh ra."
+    ),
 )
 
-# Cấu hình CORS để phục vụ Frontend React kết nối
+# Cho phép frontend React (Vite) gọi khi dev.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Đăng ký các Router chức năng API
-app.include_router(skus.router)
-app.include_router(forecasting.router)
-app.include_router(inventory.router)
-app.include_router(chat.router)
 
-DOCS_DIR = Path(__file__).resolve().parent.parent.parent / "docs"
+def _call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Chuyển lỗi nghiệp vụ sang HTTP status phù hợp."""
+    try:
+        return fn(*args, **kwargs)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'")) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
-@app.get("/health", tags=["Health"])
-def health_check():
-    """Kiểm tra tình trạng hoạt động của API server."""
+@app.get("/", tags=["meta"])
+def root() -> dict:
     return {
-        "status": "healthy",
-        "service": "ai-inventory-optimization-api",
-        "version": "1.0.0",
+        "service": "demand-forecasting-inventory-api",
+        "phase": 6,
+        "docs": "/docs",
     }
 
 
-@app.get("/slides", tags=["Reports & Slides"])
-def view_presentation_slides():
-    """Trình chiếu trực tuyến bộ 12 slide báo cáo NCKH (ĐH Đông Á) trên trình duyệt."""
-    slide_file = DOCS_DIR / "Slide_Thuyet_Trinh_UDA.html"
-    if not slide_file.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file slide HTML")
-    return FileResponse(slide_file, media_type="text/html")
+@app.get("/health", tags=["meta"])
+def health() -> dict:
+    return {"status": "ok", "phase": 6}
 
 
-@app.get("/report", tags=["Reports & Slides"])
-def view_full_academic_report():
-    """Xem trực tuyến toàn văn Báo cáo NCKH (ĐH Đông Á) trên trình duyệt."""
-    report_file = DOCS_DIR / "Bao_Cao_Nghien_Cuu_Khoa_Hoc_UDA.html"
-    if not report_file.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file báo cáo HTML")
-    return FileResponse(report_file, media_type="text/html")
+@app.get("/skus", response_model=List[SkuSummary], tags=["skus"])
+def list_skus(q: str | None = Query(None, description="Lọc theo một phần item_id")) -> Any:
+    return _call(services.list_skus, q)
 
 
-@app.get("/download/docx", tags=["Reports & Slides"])
-def download_report_word():
-    """Tải về file Báo cáo NCKH định dạng Microsoft Word (.docx)."""
-    docx_file = DOCS_DIR / "Bao_Cao_Nghien_Cuu_Khoa_Hoc_UDA.docx"
-    if not docx_file.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file báo cáo Word")
-    return FileResponse(
-        docx_file,
-        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        filename="Bao_Cao_Nghien_Cuu_Khoa_Hoc_UDA.docx",
-    )
+@app.get("/skus/{item_id}", response_model=SkuProfile, tags=["skus"])
+def get_sku(item_id: str) -> Any:
+    return _call(services.get_sku_profile, item_id)
 
 
-@app.get("/download/pptx", tags=["Reports & Slides"])
-def download_slides_powerpoint():
-    """Tải về bộ Slide thuyết trình định dạng Microsoft PowerPoint (.pptx)."""
-    pptx_file = DOCS_DIR / "Slide_Thuyet_Trinh_UDA.pptx"
-    if not pptx_file.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file slide PowerPoint")
-    return FileResponse(
-        pptx_file,
-        media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
-        filename="Slide_Thuyet_Trinh_UDA.pptx",
-    )
+@app.get(
+    "/skus/{item_id}/forecast",
+    response_model=ForecastResponse,
+    tags=["forecast"],
+)
+def get_forecast(
+    item_id: str,
+    model: str = Query(..., description="Ví dụ: LightGBM, Chronos2_History"),
+    fold: int = Query(0, ge=0, description="Fold backtest 0..12"),
+) -> Any:
+    return _call(services.get_sku_forecast, item_id, model, fold)
 
 
-@app.get("/download/drawio", tags=["Reports & Slides"])
-def download_drawio_diagram():
-    """Tải về file nguồn Biểu đồ lớp chuẩn Draw.io (.drawio)."""
-    drawio_file = DOCS_DIR / "assets" / "class_diagram.drawio"
-    if not drawio_file.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file class_diagram.drawio")
-    return FileResponse(
-        drawio_file,
-        media_type="application/xml",
-        filename="class_diagram.drawio",
-    )
+@app.get(
+    "/skus/{item_id}/policy",
+    response_model=PolicyParamsResponse,
+    tags=["inventory"],
+)
+def get_policy(
+    item_id: str,
+    policy: str = Query(
+        ...,
+        description=(
+            "baseline | baseline_full_history | point_forecast | "
+            "point_forecast_window_sigma | point_forecast_error_sigma | "
+            "quantile_forecast | quantile_forecast_history_sigma"
+        ),
+    ),
+    fold: int = Query(0, ge=0),
+    model: str | None = Query(None, description="Bỏ qua với chính sách baseline"),
+) -> Any:
+    return _call(services.get_policy_params, item_id, policy, fold, model)
 
 
-# Mount thư mục assets của báo cáo để hiển thị hình ảnh trực tuyến
-assets_dir = DOCS_DIR / "assets"
-if assets_dir.exists():
-    app.mount("/docs-assets", StaticFiles(directory=str(assets_dir)), name="docs_assets")
+@app.get("/simulation/scenarios", response_model=List[ScenarioInfo], tags=["simulation"])
+def list_scenarios() -> List[dict]:
+    return [
+        {"id": sid, "label": label} for sid, label in services.SCENARIOS.items()
+    ]
 
 
-# Tích hợp phục vụ Frontend React (Single Page Application) nếu thư mục dist tồn tại
-dist_dir = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
-if dist_dir.exists():
-    app.mount("/", StaticFiles(directory=str(dist_dir), html=True), name="frontend")
+@app.get(
+    "/simulation/summary",
+    response_model=List[SimulationSummaryRow],
+    tags=["simulation"],
+)
+def simulation_summary(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.get_simulation_summary, scenario)
+
+
+@app.get(
+    "/simulation/compare",
+    response_model=CompareResponse,
+    tags=["simulation"],
+)
+def simulation_compare(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.compare_policies, scenario)
+
+
+@app.get(
+    "/simulation/by-zero-tier",
+    response_model=List[ZeroTierRow],
+    tags=["simulation"],
+)
+def simulation_by_zero_tier(
+    scenario: str = Query("normal", description="normal | demand_spike | lead_time_extended")
+) -> Any:
+    return _call(services.get_zero_tier_breakdown, scenario)
+
+
+@app.get("/models/metrics", response_model=List[ModelMetricRow], tags=["forecast"])
+def model_metrics() -> Any:
+    return _call(services.get_model_metrics)
+
+
+@app.get("/config/assumptions", response_model=AssumptionsResponse, tags=["meta"])
+def assumptions() -> Any:
+    return _call(services.get_assumptions)
+
+
+# ---------------------------------------------------------------------------
+# Trợ lý LLM (tool calling) — mọi số vẫn do services.py cung cấp
+# ---------------------------------------------------------------------------
+
+
+@app.get("/assistant/status", response_model=AssistantStatus, tags=["assistant"])
+def assistant_status() -> dict:
+    cfg = load_llm_config()
+    return {
+        "provider": cfg["provider"],
+        "model": cfg["model"],
+        "configured": bool(get_api_key(cfg)),
+    }
+
+
+@app.post("/assistant/ask", response_model=AskResponse, tags=["assistant"])
+def assistant_question(payload: AskRequest) -> Any:
+    try:
+        return assistant_ask(
+            payload.question, max_tool_rounds=payload.max_tool_rounds
+        )
+    except LLMNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LLMUpstreamError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Provider LLM tạm thời không khả dụng: {exc}",
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+app.include_router(demo_router)
+app.mount(
+    "/docs-assets", StaticFiles(directory=PROJECT_ROOT / "docs" / "assets"),
+    name="docs_assets",
+)
+
+demo_dist = PROJECT_ROOT / "frontend-demo" / "dist"
+if (demo_dist / "index.html").is_file():
+    app.mount("/demo", StaticFiles(directory=demo_dist, html=True), name="store_demo")

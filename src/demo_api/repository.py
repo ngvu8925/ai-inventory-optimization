@@ -5,6 +5,8 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 import yaml
 
+from src.config import PROJECT_ROOT
+
 
 class DataRepository:
     """Repository quản lý việc đọc dữ liệu configs/ và kết quả results/."""
@@ -12,7 +14,7 @@ class DataRepository:
     def __init__(self, root_dir: Optional[Path] = None):
         if root_dir is None:
             # Tự động tìm thư mục gốc repo (chứa configs và results)
-            self.root_dir = Path(__file__).resolve().parent.parent.parent
+            self.root_dir = PROJECT_ROOT
         else:
             self.root_dir = Path(root_dir)
 

@@ -2,9 +2,9 @@
 
 from typing import Any, Dict, List
 from fastapi import APIRouter, HTTPException, Query
-from src.api.repository import repo
-from src.api.schemas import SimulationSummary, SkuInventoryRecommendation
-from src.llm.tools import check_stockout_risk_skus
+from src.demo_api.repository import repo
+from src.demo_api.schemas import SimulationSummary, SkuInventoryRecommendation
+from src.demo_api.tools import check_stockout_risk_skus
 
 router = APIRouter(prefix="/api/inventory", tags=["Inventory"])
 

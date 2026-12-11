@@ -8,6 +8,7 @@ jupyter
 lightgbm
 fastapi
 uvicorn
-pydantic
 httpx
 google-genai
+sqlalchemy>=2.0
+psycopg[binary]>=3.2

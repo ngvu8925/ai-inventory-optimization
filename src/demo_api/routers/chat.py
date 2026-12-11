@@ -1,8 +1,8 @@
 """Router tiếp nhận yêu cầu trò chuyện với Trợ lý LLM."""
 
 from fastapi import APIRouter
-from src.api.schemas import ChatRequest, ChatResponse
-from src.llm.assistant import assistant
+from src.demo_api.schemas import ChatRequest, ChatResponse
+from src.demo_api.assistant import assistant
 
 router = APIRouter(prefix="/api/chat", tags=["LLM Assistant"])
 

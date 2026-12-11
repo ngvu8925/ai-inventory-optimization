@@ -21,7 +21,7 @@ export default function App() {
   // Kiểm tra tình trạng kết nối tới Backend API
   useEffect(() => {
     const checkBackend = () => {
-      fetch('/health')
+      fetch('/demo/health')
         .then((res) => {
           if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) {
             setIsConnected(false)
@@ -39,7 +39,7 @@ export default function App() {
 
   // Đếm số lượng SKU
   useEffect(() => {
-    fetch('/api/skus')
+    fetch('/demo/api/skus')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) setSkuCount(data.length)
